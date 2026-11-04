@@ -1,0 +1,1142 @@
+[
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Web.Release.config",
+    "SHA256": "4A99045B8B799388220F42F1059D390B7707142D94E84C6ED73363E6E5940F82"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Web.Debug.config",
+    "SHA256": "DFDC92D5DE2FCD7EFCACDB768F595A01947C08E93D0BD84AAEB38D5966CC8A05"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Web.config",
+    "SHA256": "1527C806782DE7D71F50A0CF0E9958BA00819E48DAA591A01A5F31637BCF725C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\view_SalesImportNavision.cs",
+    "SHA256": "9241F0944FF99776A50FE187DC72123B27A3975FDF096DCF57E04F73198D7730"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\view_RuleResponsiblesByJobID.cs",
+    "SHA256": "506678C098058F6A8F80C14D7F946405E638E4CB48A18FCA5D941CD30C308CCE"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\view_RuleHeaderHistory.cs",
+    "SHA256": "A1B7E41B08E58B156A0AFCE3AB4D08D8E29402C018DEFB7689B314ECC41A9E7C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\view_RuleBodyHistory.cs",
+    "SHA256": "D54455919331CAFE28A30C6CA2C155784EB1DFF969E19A899EEEC3D6ECBBBA20"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\view_RegisteredUsers.cs",
+    "SHA256": "4803E47CE3B4B83B70761F5ACA39832EEF3E66B84171FB6B889A8E0BD1A45F6F"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\view_loadedBillings.cs",
+    "SHA256": "512DE1030EE2FB50C7F00170942F4ADB87F5D5AD4991E10B18EE10267A1BFE7C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\view_JobListHistory_withNewJob.cs",
+    "SHA256": "2DC1A755E7EBA8F56253595FAF0EC30415E810F0C706796944BAF6DC979543C4"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\view_JobListHistory_new.cs",
+    "SHA256": "B14EE5977A03E067BAA3F822EFA786D0B3A03C9AA0BAB6D7A2F7AF189AAE351D"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\view_JobListForBilling.cs",
+    "SHA256": "B45FD53F01FD8A36327780E3D79D2EA342595879FFFFE4CB9E1F10D5E537ABC7"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\view_JobIDResponsibles_final.cs",
+    "SHA256": "14EFF45BD8B36D3982146C1C59419C1166312F4CD38DB03CB39D7BF3E8F05181"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\view_hrStaffPositionHistory_Actual.cs",
+    "SHA256": "8BFA807BEA196A0692668F185D2B3588DEA1A075C5A87CC8D6684D5108E875D2"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\view_CurrencyHistoriesSeniorPlanning.cs",
+    "SHA256": "601CD97AF0BA2376488EDEBFF409F33B832BB1B2B660D4DF060128057004BCA2"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\VATCodes.cs",
+    "SHA256": "BA89835C43702FF1B7E49A5A353E5F595D09F26BB0D32BBD7CEF14184335DDBF"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\UserRole.cs",
+    "SHA256": "A3B2019BE9AE2A73DA7E6126D11D15D7C44FFF5EDB20956D214204391EEC00AA"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\UserMapping.cs",
+    "SHA256": "44214D3779E3AA6E1CE4E34812EBCEB1AEE64E49C10C9C9024736986A57939E7"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\TSPS_VATPostingGroup.cs",
+    "SHA256": "5E00BF5BA89710EF0D28A2D4A8B202D9F4AA54EB4CE5ABDCF510B81FC24A1A9A"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\TSPS_UnitofMeasure.cs",
+    "SHA256": "A1C80FDB7356BEF98C4320322DD30D74C8A9DD8B70D6BB03E07DF23B1EC772E2"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\TSPS_Resource.cs",
+    "SHA256": "AC986AA805EF77A7522D62533F98F0CDD876A963D7C6757722A1C7C85F35A80E"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\TSPS_Payment_Terms.cs",
+    "SHA256": "8678250D6B441DE35A9A3DD9CD3A3120990514A18526A63E6E2686F8C9E2CB6C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\TSPS_Dimesion_JobNum.cs",
+    "SHA256": "7272243B8ED296202748E5EA8B6B65415CA3AD1E7415038DFAB0506471661E24"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\TSPS_Customers.cs",
+    "SHA256": "19A2DCB03AAA5AD24D996FFF343BAB7FAF8C183FC36DD055588FAE71688A1210"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\TSPS_Currency_Rates.cs",
+    "SHA256": "A010124C2CD406C2D2ED91FA36F6F0CE7D0DC8A0466052A7B43A56B3C0990E05"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\TSPS_Currency.cs",
+    "SHA256": "F29DE9027A522B6FA654673578AE6AB89CFDE539733B1588749AC5B452AE4BD7"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_RuleStatusHistory.cs",
+    "SHA256": "9612B20F66B1AB1751D3254E228855FB8580A4C47B9A64303EF7535793696F50"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_RuleStatus.cs",
+    "SHA256": "4B6A5747F6064CB83301AC600917E9CB2464546EBBC4FA11BC19E479BE72B7E6"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_RuleHeaderHistory.cs",
+    "SHA256": "0DEBB5ECFDDFE82F94E15888C44BB03FA314104823B7853837D1F18C7B6CEBCE"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_RuleHeader.cs",
+    "SHA256": "873C001DF9EE67E33BC2FFFB72FB912216436DC7752AF331490238EEBF78C4CF"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_RuleFrequency.cs",
+    "SHA256": "CF67E2B700E2DE65AC8C4983B6CCD4BD90FD20EEEF53A50D635BADDB044440AC"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_RuleDeadlineFlag.cs",
+    "SHA256": "81E01D83639D8A05E7170982631566DFFCF95AD2695D2C9CACD25D41116E16B8"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_RuleBodyHistory.cs",
+    "SHA256": "9605AA56902EEAD3456533F8F3A471BDD9DFC98EB35FAEE88B5571973E55D8B1"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_RuleBody.cs",
+    "SHA256": "0B0179E1BA89CD3B708D9ABE8CD8ABA9ED272E798BDE0AB11B9152535B004872"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_Notification.cs",
+    "SHA256": "D71419E606D455F386C685F33C6626201BF4EF1F6443AE9EB418B184E51D826A"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_JobList.cs",
+    "SHA256": "8CA1B37AC09FDEBCA7B54C913A38D9294F76DBB1B6F7399E0A89216A04E5A4CE"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_hrStaff.cs",
+    "SHA256": "5ED50F9B8CD7CFADC94A530956E3A84659A132FA00E3A97EF547FEF780B054E0"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_genZipCodeMapping.cs",
+    "SHA256": "42D9C8F07DCC4FC13E2D3B79523E5C52E9E39448E249555DC8F63B5127EC98AC"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_genWebLocalStorage.cs",
+    "SHA256": "F3E477F7881FDC577F414F932EF38E8FD4323600C4C0FF395BE7F2A83871D382"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_genSalesCategory.cs",
+    "SHA256": "515308C7966A9307AA98C38967345AE409BBCA8E492015D963FFB5E61F6D08CD"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_genJobType.cs",
+    "SHA256": "F864044C6E1DCB8E5BD4B59ABCD5F9C2023A5F8742D5146FAE0217020DFAAC14"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_genJobList.cs",
+    "SHA256": "A22B0FF1A468D38AB5A1AD4E58D16C3C8942C6E32E1D05C1EE468413457DA079"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\tbl_genChNchOff.cs",
+    "SHA256": "E1FE505F57C8F187ADFF744365A902606FBD0931EB943CDEB2985481F7ED4788"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\StatusHistory.cs",
+    "SHA256": "C398A95C17A0DDB8204BB886BA268FA71F7B40FD6EC5E2E7A7E88FDF4755B437"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Statuses.cs",
+    "SHA256": "EF3BB9D8223B752CDE8FFE829CC18B8072527C074A0DD825BCB9A1DEADE3629D"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\sp_GetImportedBillings_Result.cs",
+    "SHA256": "C0CD2CFE6705B072C8A9027DEA15D428FE6736CCBCC820620C44AC40A673A3A5"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\sp_GenerateCalendarRuleFromInvoice_Result.cs",
+    "SHA256": "886A4BA4D5D3B23EE3875DEA740A4C5DCC50D6B64D450A8D3D846C902E03EA3A"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\AAPS_Resource.cs",
+    "SHA256": "532E83E66A33834881D49E09B0174C35EE4E55BD155993BB3BD59A043588322F"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\AAPS_Payment_Terms.cs",
+    "SHA256": "73C2E265F82E8A8EB8E2B9E85483A39671A093860C14F5253CB4833CFD9FC8D7"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\AAPS_Dimesion_JobNum.cs",
+    "SHA256": "7E65F49133D88430560C81FC2304B5347B1257AF9FC93C718BB4FFE21F250BF8"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\AAPS_Customers.cs",
+    "SHA256": "630A557DBEFFFA4A338421D678C352A8C6AE9F081FCF8C50B2AEAFBFAA281169"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\AAPS_Currency_Rates.cs",
+    "SHA256": "C43B386E0DD6E06146BFA0955158A73B018FFADB7D52F0351848DBD8280A2E2C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\AAPS_Currency.cs",
+    "SHA256": "6DAA7B4B73B62C8BECDB2586EC1C911B19ADD910636E731C27AF4BCFDE121795"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\InvoiceHeaderHistory.cs",
+    "SHA256": "38846935A7A8C6BEF6E371093F1754A1E7D6BDBA70F7B3FF6E847758BB58E16B"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\InvoiceHeader.cs",
+    "SHA256": "A2C3718FA86AC1120796BB7A640FBADB60458175A7E85EE105AB65C920EE2814"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\InvoiceBodyHistory.cs",
+    "SHA256": "2EA37447345DEFDD87991961C3CF795D3EA7EA7F40F1D064B453C2AE63E741BF"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\InvoiceBodyAdminCostHistory.cs",
+    "SHA256": "F0F0C4023452E9C1519D410B4990BABB8A0BCF28C19DD659DA23AF0062DDE21A"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getAllForms_phase2_Result.cs",
+    "SHA256": "B14A5159815D588BF386FD96A0E40253B4543F1B5ED7714892011D07990964A0"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\BillingAdminCostModel.cs",
+    "SHA256": "049DAC96E1D066FD48534952A55E53CEEED5F366F016623F8477105D636518B9"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\InvoiceBodyAdminCost.cs",
+    "SHA256": "06EA9C180FB11EF90439D6FACC4579FA0819F7EC7054BCA992D510AA310C4FEF"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\InvoiceBody.cs",
+    "SHA256": "E203E22F7EF12DF701878DB9227A5F374C0E7B7B26BF9B85DE594FA3DF5FD0B4"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\InvoiceAttachments.cs",
+    "SHA256": "658C67FA45748B8E18D2428B8389514C51FF648EE87582F8792839C078B25BCD"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\ic_RuleActulaAndFollowingStatus.cs",
+    "SHA256": "59EE6B458A9E9FABE08F8F153F71FD2715B1A2D9F41C7EDA9687F0E4B26F8F95"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\BillingAdminCostModel.Context.cs",
+    "SHA256": "E0A0961A7B4320CB30A6DB0D715EBE4112171AC679D61D8EB31F6557C35A2B6B"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\ActiveJobsOnRule.cs",
+    "SHA256": "D7219118346D3B25A3FDA05AAAD583347232B18DDE3AD706768FFC66241B4D09"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\AAPS_VATPostingGroup.cs",
+    "SHA256": "76CE810ADD62A424D863CCC73844DEA16B19DFDD9F5CE3E29E1707121CA0E5A9"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\AAPS_UnitofMeasure.cs",
+    "SHA256": "89CF20EBD54AA65426E990B0A7CCE508B955235FDFA3BC9F9F6A5D4B72893A22"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getAllEmailForms_phase2_Result.cs",
+    "SHA256": "A6849C50BA8BE81D87F81966408EA13B6C67D82B775C913D9B05964F4CC2CC5D"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\PS_Dimension_BUDGET_CAT.cs",
+    "SHA256": "7208C8699C5C18E4A210CE67F1C1C521F67D0F32C8784393077C509CF5F1F8B2"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\PS_Customers.cs",
+    "SHA256": "386EFB32721F33A0D314DCC0B1853160E57A519189E17DB83578680AF0E59771"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\PS_Currency_Rates.cs",
+    "SHA256": "7EDD0DA02C0135BD3139B9AAC9F63317088D784EC47EDF5D544D3D1D5EDBF201"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\PS_Currency.cs",
+    "SHA256": "430DD5AB69939DE6E47D5BCF2A89438AECEF67D70356FF845AF5148D7AB802FD"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\PSIntranet_Model.Designer.cs",
+    "SHA256": "0F24E8221C1C4FAABC117632C5F14B7629A02A75B55B6CBAE598B18C908619AB"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\PSIntranet_Model.cs",
+    "SHA256": "049DAC96E1D066FD48534952A55E53CEEED5F366F016623F8477105D636518B9"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\PSIntranet_Model.Context.cs",
+    "SHA256": "28AAD3B64FBCE51D95EB74FEA0F6DAD69F84BA32F05BA8A131631D5B1CDA934F"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Navision_MasterData_Model.cs",
+    "SHA256": "049DAC96E1D066FD48534952A55E53CEEED5F366F016623F8477105D636518B9"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Navision_MasterData_Model.Context.cs",
+    "SHA256": "7ACBCD522E03A5F52B94E13C2D35EFE5277C13D36F3977178680C2C248DF040C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Navision_MasterDataEntities.cs",
+    "SHA256": "03CCEE874487C5BDFA64F94DBCFDB40DEBF100C27873B913E76D5013260385CF"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Navision_MasterData_Model.Designer.cs",
+    "SHA256": "CA59B193BFF0378DD5EEF1D337290840A5676640C5A574688B53205A57AA5888"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\packages.config",
+    "SHA256": "385438F908B989CFB006177B1F2A8F0A2D7F001FAA9479073F603A8EAAF7C8C2"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\PS_Resource.cs",
+    "SHA256": "02DA4F38353D6C29CE7BB73345496CE50FDB9ADD4B004C78DBDFF174B445B888"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\GetRuleByID_Result.cs",
+    "SHA256": "59C6DC7D4466C0ECE9B87A841F9EEA0910F75A43B795BE0FCA4FDB728360014C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\PS_Payment_Terms.cs",
+    "SHA256": "2858F1A4E8460E0A3E422CBF67B878912C79F5DBC76E59FF8605CD329DDBBF5E"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\GetMailData_Result.cs",
+    "SHA256": "DD1F8CC72B562D919BB3402338FEA658EECB1A602253FB9847BB323FDF22FA00"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\PS_Dimension_JobNum.cs",
+    "SHA256": "48B8E540BBA68B2544A1DCF611ADB1AD3770A716F913F1D0B0F9EECB5AD8B321"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\GetLogs_Result.cs",
+    "SHA256": "5C625EF7E4B2A9EDFBFB60C369CD0944831FA7BE8C93508305F5FA8FCC81A107"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\PS_UnitofMeasure.cs",
+    "SHA256": "DB7D04951188B74932010A4396C49FA86ECE6335F4A188626C9FA843BAF0BC9C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getJobKeyManagers_Result.cs",
+    "SHA256": "E029D67F40004E460DF35CC4F6450E50CBE0FF9D7D800A6421E66288B1A7EA5E"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\PS_VATPostingGroup.cs",
+    "SHA256": "0FB2314965BD73EB2936960A0D49C0E5A0554E8A16E22F8E3360936F8B9808C8"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getFormsByFileName_Result.cs",
+    "SHA256": "8DF0F9DF8BFCDB4995E6C1A09ECBEC937046BA02ACEC26C79CFD75537EBE65CE"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\GetBillingFormReportForUser_Result.cs",
+    "SHA256": "8FCDB8E4708DE79F967324BBDB24D06140DDFF48F1C6521A1DB805664F76D20B"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getAllRules_phase2_Result.cs",
+    "SHA256": "BA85E96F4B2A0D4CF50F9EA8543E31E8728F97A9122ADC0CE10B7B4EF58EC1FA"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getAllPostForms_phase2_Result.cs",
+    "SHA256": "8F05E676A5C7B58D84CE9D7BADBA64407B335F68F71E508D72D044C52A3B69F8"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getAllManager.cs",
+    "SHA256": "B887EF600D9DF5E4CDD40CC3FA4FF91AD2873568CED80AA368284127855BB222"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getSortedRulesByIDForAssistant_new_phase2_Result.cs",
+    "SHA256": "737E8FBFF016286BA3607FB87F1A8F9294FD336A0F58E776871CA92639E72CDE"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getSortedBillingsByIDForAssistant_phase2_Result.cs",
+    "SHA256": "912CFF0AEA4C8F671C5414F65A0ABBAD44638693400D5BDE537EDD463AC24FE0"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\GetSeniorsByManagerID_Result.cs",
+    "SHA256": "CB428C4470F8AB06A908981DA039F333C2174108337CA07A681BEA8C9FDFC043"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getSeniorPlanningDataForInvoice_WithResurce_Result.cs",
+    "SHA256": "FCE39753A0746E5EB32E884132B85CF1F8C6A4846294C8B5EE7382908814FD7F"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getSpDataForBillingResurceCode_WithCurrency_Result.cs",
+    "SHA256": "150B069EB3D07A180E6D28EEBEB8A0CD207BA498CAB5C509EC98938B4BC1A481"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getSpDataForBillingResurceCode_WithCurrency_2_Result.cs",
+    "SHA256": "F7E88BAB6BC9F35019C889D5D045FBCACC05806D2E1B677A6B4EBA61EA5964BE"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getSpDataForBilling_Result.cs",
+    "SHA256": "AB39FBDAB78557AB9A3B87D089D5C3A701A8A55EDA784537B7F29BB1CFBB0F50"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\getSpDataForBilling_WithCurrency_Result.cs",
+    "SHA256": "D037A73864369D66DC03D53DA681B8976728CE297536AA819D7E0FD55CCF9BE8"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\CountryNames.cs",
+    "SHA256": "A9B283F3067BC8A9393DA7A14A05507F714EA123548900C0CC2EF86CE77D9700"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\BillingAdminCostModel.Designer.cs",
+    "SHA256": "49AB58EF15FC92D00B636663A048F828652D838EC656E27BBBDDE553C3095454"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Features\\Environment.cs",
+    "SHA256": "F7A265B085D2DC4BD64EA1101E556C26A609ACD7B166810CC008E3350A5793F5"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Features\\AuthManager.cs",
+    "SHA256": "C5563D7059F4CA9BC8F9F10ECFB3E9CE2A3D59B45A31303BF641B625ABBD77F8"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Features\\AuthenticationInterceptor.cs",
+    "SHA256": "9D74E2F3B5DB4591B754D7132091F8A8539A4974D3762CC97896A7DA185F4330"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\RoleType.cs",
+    "SHA256": "1C591CDFB803DA7DDCF251CDFACBB545DEB9761EB5778B4D505A87A46DDAE6D8"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\SAjax.svc.cs",
+    "SHA256": "901651D195D3DD06148144D19AF6DCF4186316CA4CB5BDDE10EF5A1E5BC04F7A"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\SeniorPlanningIncomeActualPlanByResourceCode2.cs",
+    "SHA256": "03BA1B57FD1F8FA7C7797BEED54A73602F04EF06B675C8AF9CFAB8096E291E2F"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\SeniorPlanningForecast.cs",
+    "SHA256": "A5A19D4B6420F12C1CB7651DA5E810E59EBDC9670AB63CC1E9821380AD5AFA52"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Server.csproj",
+    "SHA256": "17B529DCD0E037D62DE5723EEB5E74F15C2142C259AA7D76D18F251F278BD890"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Reporting\\Helpers.cs",
+    "SHA256": "4077014EC3627BAF5740C52B15EF4378CDA676CC355CBC8EC905A057BB96C4D2"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Reporting\\ExcelReportGenerator.cs",
+    "SHA256": "A50ECAB45C293042A103C37BF2F88D19CEEACF7736D6C28DB20CFABF6B20306C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Properties\\AssemblyInfo.cs",
+    "SHA256": "2729298ABCD0CB66AC960604AE591C9CB7F60D48D43B334BACBAA9DB4A1CEEDF"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\AdminFee.cs",
+    "SHA256": "067A41FD42371158901C750B4157659204CD5E37B89DA27A3532508B0D7EB7A6"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Properties\\Settings.Designer.cs",
+    "SHA256": "2CB148D7A015CD203180A2B36DF287CC1AF2B009FC03AF55437D8C01784BC713"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceBodyAdminCostHistory.cs",
+    "SHA256": "56FE6D2999BCEF479CC0B6AE315348AB7C397B9FFA712AC4D8B7CEFB12639B14"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceBodyAdminCost.cs",
+    "SHA256": "D8B824445E96AF0C2F92D59CB2436D3422D0C219330F8B3A4C6A9D4433169F90"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceBody.cs",
+    "SHA256": "3864DCE112962CBD22ADB9D451457C7A53403ED6BF3996148EF019C8631A48FE"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\ImportFile.cs",
+    "SHA256": "CB8C87F05ACEE9EDE30B9151447F2B2D4C92E1AEE3B35BA42872B17DA7072CB6"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\HeaderLogs.cs",
+    "SHA256": "2A0FB9420BFC9C6A9993CD003501FB199A62C4A04356DF912C1E4E6A8429A29F"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\GetForms.cs",
+    "SHA256": "601986F914DE03420DF732C6AD7FB1A4FD774F1F1B3E8AB5DF112B509097FCA7"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\FormsWithManagers.cs",
+    "SHA256": "7B2DCB52156FDD8A842BB6879FD5B8A8FE8D59779B72447E3813EAACA51C8A84"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\FileToken.cs",
+    "SHA256": "71795527097DA0474EDD7587B0D15D2B9F56F06E97F08FFE47D27A09DEF6117B"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\User.cs",
+    "SHA256": "E0D6E4899AD195AFE1354F1A1E9C88B617436F8795956FF0873F852F05CF0258"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Status.cs",
+    "SHA256": "49377A91B62056911659AEA347A26A58C355F75CD596C7CEE59A5E5AABCB93C9"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\SortedForms.cs",
+    "SHA256": "D1336A2F8ABAD69E501E322ABC7D2088BBA863F38B650410116E801CB2E3E2DB"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\MailRecipient.cs",
+    "SHA256": "27AC722C03FD3568E511CC3CA403C4CD6314BAE188FA01E95655806AD56EA0A8"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\ListForm.cs",
+    "SHA256": "076B1691044F26D244E7134CA61744771FD6F060321B5CEE8DC627044768016E"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\JobNumber.cs",
+    "SHA256": "6A69C739CE757E6D44C54D879EAE213F075F45DF4F27CC51A7F7792625CF3CB5"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceHeaderTemplate.cs",
+    "SHA256": "D9B50EEC54A3E26ED35C80C446D300707D5BF0E931E6BDB275956DDC534854CC"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceHeaderRefresh.cs",
+    "SHA256": "50136EA06E281E0FBB9A8C28A9A6B2354FF369EE1C7248D3574CE5742576DEF4"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceHeaderHistory.cs",
+    "SHA256": "D0E9E2769060100AF36B25B50A3B2C6E4C38BAB55A63DEEAF9401309D1BEBE91"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceHeader.cs",
+    "SHA256": "C70D613841A71CFE8E41C2B08506A242DD74BF38B1A9703BF3BB4B4114EC4601"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceBodyHistory.cs",
+    "SHA256": "98828321EA9AF3A5597F17A1C11C07837AA43387348334EFC629945AA30D4585"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\NotificationTemplate.cs",
+    "SHA256": "AAD6AF47A196AD1CBBAE28F096D01DC1EF93D981DB53D35BCCB456ABEA29B3BF"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\NotificationManager.cs",
+    "SHA256": "9BFD29F2A7DE3961F45C8FC74F5FC78B1C40AC3A1F2BF44F8800DE7C8E770454"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\MultiPartParser.cs",
+    "SHA256": "2CFE08CEDE290FD2D18C3B47814C866213F3A5BBABAF82F2F7B5FC4ECC0DC003"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\MD5Hash.cs",
+    "SHA256": "509BD5786F63573A9CDCDEDA876A272A495873AED49442F4D687A8407789E97C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\DTO\\MeasureDTO.cs",
+    "SHA256": "DD1A32E22B5098D0533C01E2F33F1128CBE16278AC0ECDEB769A79DEB153B7A4"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\SeniorPlanning\\ToHUFChangeableJob.cs",
+    "SHA256": "FB945CAB115807E92E79F999FC55F2DEA85957EF902DA2012E12C3083997AC2D"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\SeniorPlanning\\SortFormToSP.cs",
+    "SHA256": "D1722A67E5D36BC352706FDA345F6946BE93C3111B8921EFA0A60BD365F40723"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\SeniorPlanning\\SeniorPlanningConnection.cs",
+    "SHA256": "0FDCF5D23EFE6727766C3D7EF8519E49C8C3648EF3DED28B5865AB76D45E802C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\SeniorPlanning\\Forecast.cs",
+    "SHA256": "FA65AEEB0B05400DCF41BAF61DF5E35A284F4AD09C5006CCDB68D75BCF806748"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\ResponsiblePersons.cs",
+    "SHA256": "D07E609CD1191905A98443128DAE554A267D3A25FA6452B04F070617ED94CE4E"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Response.cs",
+    "SHA256": "EF6BD77444EBAF79672B22DBBC0ABBA7985921E4D90B18DC045BAEEDFDD06D05"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\BillingRequest.cs",
+    "SHA256": "88E4E0B425D11920DA73F179CF878E8CC8B480721EEE4DFC46A35720A681C667"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\DTO\\Mapping\\MappingProfile.cs",
+    "SHA256": "1822514D8E40E227DA5A762D97C27ED0B7339253DDAACAA60F867D34B78F1B03"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Customer.cs",
+    "SHA256": "15A4B0C1AC5285AD1B6BE8F56C2908B946A7C0F3653E0BE35234D5F81CFFCD66"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\PaymentTerm.cs",
+    "SHA256": "848C32CCD39B740EDADDCA523118819921FDEA20276DB2E08808903A2F9FDA2B"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\Service References\\PSIntranetService\\Reference.cs",
+    "SHA256": "0377FC17109128E82E4778E682CB3C7E2B0E81C0BA0A1C9DB21D80B3023DBE95"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceCalendar\\Editablejob.cs",
+    "SHA256": "0EB526A2C30D37ADBB7EFE66F03794D1ABABA5BD59ACB7E26AEDE232D6F9D58F"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceCalendar\\EasyItems.cs",
+    "SHA256": "9D47D2478B1C4CD39ADE80176BE64B90465E154D0792E27CB906CCEF9FA648B0"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceCalendar\\EditableRule.cs",
+    "SHA256": "ADD97A9AF9DE20DEF3BD3CC19E868928F5480FC67B6FE6F46D13C92616D1A8A5"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceCalendar\\Frequency.cs",
+    "SHA256": "BA214BAC551E213C05A8872960D336988B42C2919B1272BA2C600A9560F2A324"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceCalendar\\IEditableRule.cs",
+    "SHA256": "64B10DB9D3592955561E8CA12D4D63AA0AC36AF429BD996A00107EF88F42C75B"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceCalendar\\JobResponsiblePeople.cs",
+    "SHA256": "95302FBD334816166164A9B7BE100240020DE1AC56E79466541EC8E8E1B3F23A"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceCalendar\\RuleProperties.cs",
+    "SHA256": "490AAE5C4B613DB49E9B832290306FF4F8A10DB5D00D3A13F7A840865A9B3513"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceCalendar\\RulesList.cs",
+    "SHA256": "CCC92361BA26DEEE5E7A9860B5F15BABABCD41A1452B76E961DD2E2A7442097A"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceCalendar\\SortFormsForRule.cs",
+    "SHA256": "F30CE414DF71FD61175CCEC31197891BEDFDFC57C5CDC447BC9A0440F246B3A6"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceCalendar\\SortedRules.cs",
+    "SHA256": "E33AFA73E77FBCE442B630F06CDA06F368CE75FF2B9A70380DF63A8E45CCE4B2"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\InvoiceCalendar\\RulesWithManagers.cs",
+    "SHA256": "C5B338CA53024B7D2F818D3FF68F48726C067119F82D4DCF8EE3E0F494B94A1D"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Phase2\\RulesAndFilterChoice.cs",
+    "SHA256": "FC336A53FDB7C266CE00689E162CA1096E601D6C39A89AF887B71D6628F6EE84"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Phase2\\RuleListElement.cs",
+    "SHA256": "B793B4FF69017E18F09E39E80C19170622201797CCFF13562775E893A321E8EF"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Phase2\\ListFormWithResponsibles.cs",
+    "SHA256": "16ABED2FE4C3CBFC664A714DD113FFB1B1A67E7DABEAE5808254C9D429DD4CE3"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Phase2\\iSearchable.cs",
+    "SHA256": "1766D4E6B5BE00A31BEDA41BDF59484EFE72BA28C010EEAD28FF920CB0B2C314"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Phase2\\iRuleList.cs",
+    "SHA256": "6A1B45D78E557A57102329415EF863F0E510C86BE720838308D751388FE6A917"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Phase2\\iResponseToSearchableList.cs",
+    "SHA256": "559A1B670A3A4624AA636BF623A7483C3648C2E6FECC9ED642BCEE3536480D59"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Phase2\\iListableItem.cs",
+    "SHA256": "5C99AA66BC375EA679461DAC5624032D38B777BD22473638D0D932CBDFB8ED66"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Phase2\\FormsAndFilterchoice.cs",
+    "SHA256": "EC0341A4025D2761D0103E481ED0C78B467392107844DEF0E63D33EE61BB8344"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Phase2\\FormListElement.cs",
+    "SHA256": "371A2CC641589D8752F4463C2EF683DA4E6F8A537D0A0EC0A9AD1A4090D3B929"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Phase2\\FormListBaseElement.cs",
+    "SHA256": "85B91259625CF8EA54B3E4274B4E8664C65E5943048EE44C9FFD6162D7E728D0"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Azure\\CurrencyExchangeRates.cs",
+    "SHA256": "3342F2A50519419D8AB7247DB6503B6B9224B3CF172C9810A4A11070E9547F0F"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Azure\\AzureSynapseHandler.cs",
+    "SHA256": "ED310F8F661CB8F16FE5BE6E0264942B687BF270E42D3CBB5BE17C476146877C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Azure\\AzureEFContext.cs",
+    "SHA256": "7BB5C634E974521AE9733930D07DC49FC034759DD4A635CEAE2F8280E5116179"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Azure\\CustomerLedgerEntries.cs",
+    "SHA256": "552677CEC93F81D8478AD977B665C2F6DAEFBBE4556FFD131E1569F869AC0520"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Azure\\DimensionValues.cs",
+    "SHA256": "1C8C8B9E30B4AC9802E5D3F1622CAD813D3B7364870FA58BE523A64462933BC3"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Azure\\UnitsOfMeasure.cs",
+    "SHA256": "D30687242C7D7CAE21F21AAA73472100FFE6366C1C4273676D1820009E73EAB5"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Azure\\Resources.cs",
+    "SHA256": "8C201623F5E07D1CAC5D534FFF3211DFEB6DF5AFEF73548BF9E7EBC52DC48327"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Azure\\PaymentTerms.cs",
+    "SHA256": "59CD7AD725F09765C3930D7414DF897471BC5C4FE400A8E59CAF095E63876BF9"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestService\\Server\\HelperClasses\\Azure\\HU_Customers.cs",
+    "SHA256": "4039611DAFD6E0BDF02AAA6D95DBF612F656072B93EC67C2E1909A7C79A5C387"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\web.config",
+    "SHA256": "B74CA99B6AAE912CA06114B2B336E7E48B3547CC600CA7154A1405DE5EA482D1"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\test.ts",
+    "SHA256": "48E988708C10BFA807BB023F0784A5E9458F57E4C7A2BA551305E6E24C8BAB62"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\silent-refresh.html",
+    "SHA256": "1709255435D1A2B79CF3C2FF13F0A635ABB93A53489B77117875C417C4E48DF0"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\polyfills.ts",
+    "SHA256": "AFC5E0A22EA48F7A8D9D824FB3B4AFCB3443C394457CBDFA010E552234A43956"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Budget.ts",
+    "SHA256": "752D2B2A9465BAD18C27A9717EC1161388F6886B440380E524196BF9537A9686"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\index.html",
+    "SHA256": "1535C330CA7AA823C395B1E3A6DC2E31BF3BC29DB3138A098AF300F99B47BF18"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\main.ts",
+    "SHA256": "90C61543E6C7996CD52A0C6F91787D55FA16E7BCBDA3E704C986A6C69AA12959"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\environments\\environment.ts",
+    "SHA256": "E26BB72C70FACE0F6B65D5E1A653B851735A5032B3E6712634F82B11BD44A9DF"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\environments\\environment.test.ts",
+    "SHA256": "588C8FB0D993BAA2D700DEF347122E1AE88EB5998B3F50DDF42D0B2B7A1FD778"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\environments\\environment.prod.ts",
+    "SHA256": "80350E58B94C193F018A6F727FF00D1202D77C5375DAAE8D9A430F5DD7D4AB91"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\VatTotals.ts",
+    "SHA256": "BCCFB3999F438AA7759E5C503825F337C64425E0628C6286043713AC13176DC8"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\vatcode.ts",
+    "SHA256": "AEDBFD2BD06086155583DCA429806187CC00591C169BDB97AEA5261CD30945E0"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\Status.ts",
+    "SHA256": "C91079784827CCF68D27203EE5429D5C0777D7952B5CF32F6F77F2525D7325B9"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\SPJobName.ts",
+    "SHA256": "664120643B49F3C1EF4C8DDC0C03BF9FBE2CADC1F537D4D120317855C3DF7C2B"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\ShortGeneratedForm.ts",
+    "SHA256": "FDCC7B77A45D504DB398553F0B2533FF854369F7D950AF304751635DA1CECC07"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\seniorPlanning.ts",
+    "SHA256": "F77BDBDF1AA511CDFC95BDEF858034215D42C0323C8628F4F404D7C08CBECD93"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\RuleListElement.ts",
+    "SHA256": "84CCEC3D2B7662732F714CB04A71A9BCFA976C49CA8F4601F3E088BDA678DAF0"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\RuleHistory.ts",
+    "SHA256": "E706FB9633A2C4A9F06231EA919FD784E509345EDE3F8A15459EC5DFA4CFF71A"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\RuleHeader.ts",
+    "SHA256": "DC40D51D4383C20F52C75D0D8F36E017D72FDC6D5AF3932EA4E1E651C59AED0A"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\RuleBodyHistory.ts",
+    "SHA256": "B0E188D0FB225B2856A81F57F1A5953B0847C0D9C576410AAB5EFB6E7E9957F4"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\RevertForm.ts",
+    "SHA256": "621E8C731E90D4FC0F3506B75603F1DA9D6FF9A95B934EE3DDFA77A3B299DA18"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\resourcecode.ts",
+    "SHA256": "43DC65CFEA20F08636A85FD8E43A86C966F4AEF2AC8FE6975019115FB7E20B4A"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\printbody.ts",
+    "SHA256": "F01ABAB2AC2401DA195BB2D2B5F82DCE1547CED5653C08E349257D1B1961781B"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\prefabbody.ts",
+    "SHA256": "5263963F7F0F9F822B816D19516B50E3F2D56F2A5FFE2D6CF3EBB2C69634D727"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\Persons.ts",
+    "SHA256": "E272C1DF0C84876BA9C6250C9BE6A5266ACD58DE239591FED0FCF2A806416BEA"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\paymentTerm.ts",
+    "SHA256": "1F2070006AA92BDE70438DA1D358775A7B3D01C7E6C0343DDA7F47AAC6436B0D"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\measure.ts",
+    "SHA256": "434B213F991BAEC84549AF5057F05928F255A006FEE74ACD43E87094C98355D9"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\Managers.ts",
+    "SHA256": "8C9C336F5D38588DE05A61E1F7436F5B7973757130E59A1705742C99F6FF7046"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\mailRecipient.ts",
+    "SHA256": "47C1E7234571BDBD6F9FAADA29E09FC45344AC19200D036113B9D77E9425450D"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\logs.ts",
+    "SHA256": "A502540D0D2E06707966CF55B76F8CA7B282897F248FF03466FA1B5A365A3FC7"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\listRule.ts",
+    "SHA256": "5B812193EA9BC926D819163E2DB070647AA73596D64D8B98DE342A7914D6981F"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\listForm.ts",
+    "SHA256": "6191D396A9B42330160E0590927FE93BB25FFFF6B99F5FAC7FE9737183DCA9F2"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\JobResurce.ts",
+    "SHA256": "796D0A3AB5282DE27A3A9809B8468F56D2C16987B4CD32E05DC6EB9E4F341E8C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\jobnumber.ts",
+    "SHA256": "8F48AFED883A64CC5EDE71404C4ED2BE95043DF8ADE01928E8829D4ACC1C2157"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\invoiceHeader.ts",
+    "SHA256": "7423DC7C0B3844AFC62A2B6DFC35B161BB02CA40C1CD8A30E7676D46AF636C99"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\invoiceBodyAdminCost.ts",
+    "SHA256": "FC500B8F164A317DEF7EA0E06435B8B4E0243896253A07E7F58D22F3A5FC1F6C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\invoicebody.ts",
+    "SHA256": "DDD6C54DCCDC89AB554771A3B1570DC95251249EA3F63BE9C3CDBF6094EE6774"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\interfaces.ts",
+    "SHA256": "EAC1745BC4576A79766D490C46636576B2109044C13FFA9AFEC689CF036247E5"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\IdAndNameElement.ts",
+    "SHA256": "26187E4318781B5D8DA814CAFFDC936839E6446CE0E58C870F256827E50442BF"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\FormListElement.ts",
+    "SHA256": "317B83F492F69822E2FB0C74BE47D54B79C1D3229D6FB4ED9D19E1B1E95DCEE4"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\Form.ts",
+    "SHA256": "5A56187638F9A6C54E5399317CE434852556259165EA8795E8B69BBCA1E20A12"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\customer.ts",
+    "SHA256": "8CAF0607156F67434A512FB91F004C052FDD001F7F35E7A0E5FB26239D761EEE"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\CUser.ts",
+    "SHA256": "C006E75C2DA98F992B945F7A1CE1C1C90FCD778DFF3D6C26402E97A2382C63E0"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\country.ts",
+    "SHA256": "C06073C4269B222015F4108EB73CD496D82A60757E98459DF982858B6B8C19E5"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\attachment.ts",
+    "SHA256": "ACF2BFCF42276AFDD8EAB78F48B3C30804A19EF1C21AC4E51490468F83295540"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\Models\\adminFee.ts",
+    "SHA256": "1E1DDCDC00047989996D8E02AA9B6ED3234D401CB0328661F4E611DF37DB2DAB"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\global.service.ts",
+    "SHA256": "3F6B054C0CF6147B2FEE238BB0F3EA88234D8B3B4AF1349E9BE6CCE30E507672"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\Features\\unauthenticated-interceptor.ts",
+    "SHA256": "EA4E4A6E6F1344E958B3DBC954905753A89F43663726875A9FCAD1A6D5F30AED"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\Features\\auth.service.ts",
+    "SHA256": "74BEE5E71240816BEA998ECE29E8B942FF35BD29DB941F37941511675C82F2E4"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\Features\\auth.interceptor.ts",
+    "SHA256": "2488316FDCF33F81114FBC7807DAE82D5C5F0DD70AC3897144D12E62F568976C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\Features\\auth.guard.ts",
+    "SHA256": "3367F7936B77B27FD0F5F35E5C2243EC73B6C62105730367FA864554D565D3C4"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\reporting\\reporting.service.ts",
+    "SHA256": "1BBD8505A204996F49F0ECAA638FFBBB802196CF6A56993C530B93C3433B249E"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\reporting\\reporting.component.ts",
+    "SHA256": "E9FC1B278C77D5BA409C166467AB58BDBFF295A5B9B5F00B26185E4D220B0769"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\reporting\\reporting.component.html",
+    "SHA256": "27712FE7CAFDA262BAFA4C14E688678FB14CFE523212A721ABA178A3DC463921"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\reporting\\excel.service.ts",
+    "SHA256": "292527676D70AB5BA8D0BD6987F3B75C25BD84399F651EAFF9609F86717B3B28"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\shared\\validators.ts",
+    "SHA256": "71A76F3B7334F8D8D352E5ABDBB0FA27E368D6631EAE500587A3295FAB6F4D84"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\Features\\auth-callback\\auth-callback.component.ts",
+    "SHA256": "FE5B8D13C5969A0B63E769C5CE50B81239964D56FF6DFF768BC774233BF5DBCD"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\Features\\auth-callback\\auth-callback.component.html",
+    "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\shared\\spinner\\script.ts",
+    "SHA256": "1FD92A9CE2DA0437AE75AA6F4B5361C73B1B0DBCBADF8427475403CCF660C7DA"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\shared\\spinner\\dom.html",
+    "SHA256": "5410923258C5F1DF5A9CC8FD82096070844022F125C4D7B8B0C9966827137104"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\print-dialog\\print-dialog.component.ts",
+    "SHA256": "9CF0890BD66FA01B25732E1B16D7A3A2C9921B374B7753446923932CDF9A59A9"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\print-dialog\\print-dialog.component.html",
+    "SHA256": "54A93C78A2E1E6754048E30F944B376F2C1F92A040E124EEC868DE2B7C4FC95B"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\email-list\\email-list.service.ts",
+    "SHA256": "322EECB315449B7FE4827EE8D7373C3739F28D9F6D93DE53542EA08A2EEB11A5"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\email-list\\email-list.component.ts",
+    "SHA256": "99F6C16F6B9C0FD8CE4D9B8F68CAA1EF67D5A1973F5C09CD09417942972BA513"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\email-list\\email-list.component.html",
+    "SHA256": "209B31A9FF76BDB05B75A46BCD97C0FA4513D4A0D83462CBE8EB2A5A3D0F1E3A"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\data-collector.service.ts",
+    "SHA256": "77395F2FD1A3D12B6785660FCE1307B66B531A257663280CACBC626FE73F55FF"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\shared\\rule-needed-warning\\rule-needed-warning.service.ts",
+    "SHA256": "997D0BE4C0ABD49EEC99FD64CD98E0B82E47E024D22F320555C6530639FFE41E"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\shared\\rule-needed-warning\\rule-needed-warning.component.ts",
+    "SHA256": "0CBBB009D6B33D95094C8EFA0DF7734D96F0BA8BDDDDA2C4C4BE43A789350EE9"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\shared\\rule-needed-warning\\rule-needed-warning.component.html",
+    "SHA256": "6DE741DE0E7C619219CFBCE6FB732F6741E4013178A565FE6F5148A2470DEF82"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\shared\\responsiblesPipe.ts",
+    "SHA256": "AD0FEB2226B19A717E61241013448C0479824227F0CCDB8D44CE0BD5F74CF85A"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\post-list\\post-list.service.ts",
+    "SHA256": "C0C0331F9807357D06C73B20C8386036E933FC6893B2810CEB231EB1D3A6A16D"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\post-list\\post-list.component.ts",
+    "SHA256": "C767FD4161EE5976ADB936FD894A29E76DF3F4C8865B6384189B87E89EEAE617"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\post-list\\post-list.component.html",
+    "SHA256": "7CAD32CFF24A1FE54CCB5095CA30923984005AD58745AAB9DF92E3F5B69C76C3"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\police.service.ts",
+    "SHA256": "5C50ABA886A41FC3ED7C66875B4D9A17D41F1432EF7BBD9586A56D1E165869FA"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\billing-form\\billing-form.service.ts",
+    "SHA256": "0C08DDA43A0BB7080CEDBF839954130B42083B9B806AABC357ADFDCFAA97C68F"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\billing-form\\billing-form.component.ts",
+    "SHA256": "CEC5D6AAA93726214319725EB90E90005C231A1D009FBF3AE12A49EF776BEDA2"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\billing-form\\billing-form.component.html",
+    "SHA256": "918E99E60EC96E8EDD6D54498BBDBFE8445537E8D2C2300AACD06AE14F02255B"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\app.module.ts",
+    "SHA256": "D0BFB1E3149AF29CEA067AE9A9BA74480A36AA225A79DCC3ECF35DC7AA9516AE"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\app.component.ts",
+    "SHA256": "260C59B40F3A869D0796B8C5D7B00A53F8A582F6872C1B895D99B5BF089C5577"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\app.component.html",
+    "SHA256": "E6D2A6C6A074501571C45CE4DCD29FE26F35A282483FC46FBAEE2A67C3780BFB"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\shared\\inner-spinner\\script.ts",
+    "SHA256": "82A8B7FA7F95D827428A50AEFA355240621F884BCA0170254CC9089BB00F3C9D"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\shared\\inner-spinner\\dom.html",
+    "SHA256": "1A5F354FECB3D34EFB3F7463EBC3814DF402A292529E3EBAACF78BBC23A1B296"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\not-found\\not-found.component.ts",
+    "SHA256": "A80A5AC8D0DD1352A77E910B02F5B2A7FE81F83758DE4BEF99937A67777A1BA3"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\not-found\\not-found.component.html",
+    "SHA256": "2E2438402F765E7FC7E0690804784F5D860E6A4C8A41EADA80CB150C00197247"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\access-denied\\access-denied.component.ts",
+    "SHA256": "9F1CE14DA9C969452E0A079C64865B7D80E12522B648164C0611B1F1A16A8C00"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\access-denied\\access-denied.component.html",
+    "SHA256": "D6A9EF65A733715B161FF19B2ACC07D7440E368A70202A7AFBAF81891192F013"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\revert-export\\revert-export.component.ts",
+    "SHA256": "7D2C75E31AF5EBDFE9CCD6C8EAB0A7850FC0B6FCAD55C59CB4E431D5DD5219B6"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\revert-export\\revert-export.component.html",
+    "SHA256": "30BF864F50CDC8073D72EB10AC13D1ED698382B58271614DEA82EF6BD9FEA382"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\request-list\\request-list.service.ts",
+    "SHA256": "2EF320BBF3CA0ABC168DF2074C3BCC56DBE14989D6266DC4999C09417DF0D890"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\request-list\\request-list.component.ts",
+    "SHA256": "1D4A8B757BA136CD9741572276E9B65A0A60C902E33176F18D2B1794E7DCDB5D"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\request-list\\request-list.component.html",
+    "SHA256": "5DCB347723F96DE03F3B1E9EB21800E9EFC3E4BADB1AB81A10FE695FC28DDA6C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\shared\\dropdown\\error-text\\error-text.component.ts",
+    "SHA256": "0EDB99DA544734A49759AFB19EB3BAB88286610D737A3BCD25151A527A938C5D"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\shared\\dropdown\\error-text\\error-text.component.html",
+    "SHA256": "FA491F4F65BBCDAB81EED38A41CAE320620ACF5F4011F6768D59EF4177757D7E"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\shared\\containssemicolom.ts",
+    "SHA256": "A2317600E02374C161CF7DA7F37A8362F0DAADEE7F2D4B4213D39DB36B437B2C"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\response-dialog\\response-dialog.component.ts",
+    "SHA256": "B82710E25262EF89CE23A2374891C6C8FA5C29046A6B57D08E0C3FD54035C1D6"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\response-dialog\\response-dialog.component.html",
+    "SHA256": "999E7CCBD7202C8D0E1012466ADF8FF7B1EA76122E614740304CC931EE2C5124"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\rule-list\\rule-list.service.ts",
+    "SHA256": "E5A311D30C0E286BA5DEA0ADD00BA20033C0F73A94E44C3A33C3A9AA126C4A7B"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\rule-list\\rule-list.component.ts",
+    "SHA256": "189087006E4A822671F3A9B0F80914405B959376CC901C8EAA7D8896224B4E52"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\rule-list\\rule-list.component.html",
+    "SHA256": "3BBC45DDEC1F689FA06F2B7499196D8D0CFC84FC97C8FB719771DAC6D5E9BBB1"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\rule-editor\\rule-editor.service.ts",
+    "SHA256": "A2BE8EAAD4F621EF3B240CE821540DDD92959DC9BC3223BEE4904336BFF4E451"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\rule-editor\\rule-editor.component.ts",
+    "SHA256": "E605F62A3F9512E62D2120B64DF1881C4E1F39EED3D2DA7532F4622939D9B72E"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\GitHub\\BillingRequestFormClient\\src\\app\\rule-editor\\rule-editor.component.html",
+    "SHA256": "4624F8B0D3C5643846AE336F954A6F0414ACCD43417E60C76D075B943C96F0D9"
+  },
+  {
+    "Path": "C:\\Users\\havasir\\Documents\\Billingrequest.sql",
+    "SHA256": "7646E7113052E5D7249B2B9C2EBD29A072062212C2BA476971AA5D201F5B81D2"
+  }
+]

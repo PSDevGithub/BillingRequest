@@ -1,0 +1,95 @@
+.container {
+    overflow-y: auto;
+    height: 100vh;
+    width: 90.1%;
+    margin-left: 0;
+    @media(min-width: 100px) {
+        max-width: 100%;
+    }
+    transition: .25s;
+}
+
+.sidebar{
+    background-color: rgba(#0063B6,.75);
+    position: fixed;
+    right: 0;
+    width: 10%;
+    position: fixed;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-dark);
+    margin-top: 55px;
+    height: 100%;
+    z-index: 1000;
+    transition: .25s;
+}
+.content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0;
+    margin-top: 55px;
+}
+
+.basicHolder {
+    padding: 0rem 0rem 2rem 1rem;
+    flex-direction: column;
+    flex-wrap: wrap;    
+    justify-content: flex-start;
+    background-color: white;
+    box-shadow: var( --shadow-dark);
+
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        padding: 0.5rem 0 .5rem 0;
+
+        &--admin {
+            height: 60px;
+        }
+
+        &--period {
+            height: 60px;
+        }
+
+        &--date {
+            height: 70px;
+        }
+    }
+
+    &__deleted {
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0s 2s, opacity 2s linear;
+    }
+
+    &__column {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__space {
+        min-height: 50px;
+    }
+}
+
+.total-row{
+    margin-bottom: 50px;
+}
+.hist-list {
+    overflow-y: scroll;
+    max-height: 200px;
+}
+
+.testa {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 100vh;
+    width: 100vw;
+}
+
+.strong{
+    font-weight: bold;
+    font-size: 13px;
+}

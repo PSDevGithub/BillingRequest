@@ -1,0 +1,32 @@
+@inject BrowserSession Session
+@inject NavigationManager Navigation
+
+@if (Ready)
+{
+    <Routes />
+}
+else if (Error != null)
+{
+    <div class="notice error" role="alert">@Error <a href="">Oldal újratöltése</a></div>
+}
+else
+{
+    <div role="status" aria-live="polite">Billing Request betöltése…</div>
+}
+
+@code {
+    private bool Ready;
+    private string? Error;
+    protected override async Task OnInitializedAsync()
+    {
+        try { await Session.Initialize(); Ready = true; }
+        catch (HttpRequestException exception) when (exception.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+        {
+            Navigation.NavigateTo("login", forceLoad: true);
+        }
+        catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+        {
+            Error = "Az alkalmazás nem tud kapcsolódni a szolgáltatáshoz.";
+        }
+    }
+}

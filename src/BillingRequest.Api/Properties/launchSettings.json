@@ -1,0 +1,22 @@
+{
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5180",
+      "commandLineArgs": "--environment Development"
+    },
+    "legacy-auth": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5180",
+      "commandLineArgs": "--environment Development --BillingRequest:SettingsProfile=LegacyAuth"
+    },
+    "sqlite": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5180",
+      "commandLineArgs": "--environment Development --BillingRequest:SettingsProfile=Sqlite"
+    }
+  }
+}

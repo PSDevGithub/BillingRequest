@@ -1,0 +1,234 @@
+[
+  {
+    "Name": "GetOptions",
+    "Line": 83
+  },
+  {
+    "Name": "GetAccessToken",
+    "Line": 92
+  },
+  {
+    "Name": "GetAllPaymentTerms",
+    "Line": 111
+  },
+  {
+    "Name": "GetCustomers",
+    "Line": 135
+  },
+  {
+    "Name": "GetJobNumbers",
+    "Line": 161
+  },
+  {
+    "Name": "GetCountries",
+    "Line": 210
+  },
+  {
+    "Name": "GetMatchingJobs",
+    "Line": 229
+  },
+  {
+    "Name": "CheckFormName",
+    "Line": 275
+  },
+  {
+    "Name": "GetFormListHandler",
+    "Line": 308
+  },
+  {
+    "Name": "GetFormsByFilename",
+    "Line": 342
+  },
+  {
+    "Name": "GetAllResponsibles",
+    "Line": 362
+  },
+  {
+    "Name": "GetSimilarForms",
+    "Line": 380
+  },
+  {
+    "Name": "GetFormbyID",
+    "Line": 424
+  },
+  {
+    "Name": "GetAllResources",
+    "Line": 639
+  },
+  {
+    "Name": "GetAllCurrency",
+    "Line": 665
+  },
+  {
+    "Name": "GetCurrencyRatebyDateandCurrency",
+    "Line": 694
+  },
+  {
+    "Name": "GetVATCode",
+    "Line": 720
+  },
+  {
+    "Name": "GetCitybyZipCode",
+    "Line": 784
+  },
+  {
+    "Name": "TRS_GetWebLocalStorage_ByID",
+    "Line": 816
+  },
+  {
+    "Name": "GetResCodes",
+    "Line": 906
+  },
+  {
+    "Name": "GetAllVatCode",
+    "Line": 934
+  },
+  {
+    "Name": "GetVATPercentbyCode",
+    "Line": 961
+  },
+  {
+    "Name": "GetAllMeasure",
+    "Line": 987
+  },
+  {
+    "Name": "GetNavisionImportData",
+    "Line": 1007
+  },
+  {
+    "Name": "GetStatuses",
+    "Line": 1034
+  },
+  {
+    "Name": "GetInvoiceCalendarJobsbyPerson",
+    "Line": 1061
+  },
+  {
+    "Name": "GetAllRules",
+    "Line": 1114
+  },
+  {
+    "Name": "GetRuleByRuleHeaderID",
+    "Line": 1153
+  },
+  {
+    "Name": "GetRuleProperties",
+    "Line": 1403
+  },
+  {
+    "Name": "GetGeneratedRuleByInvoiceHeader",
+    "Line": 1447
+  },
+  {
+    "Name": "CheckRuleName",
+    "Line": 1499
+  },
+  {
+    "Name": "GetGeneratedDatesfromEnableDateToToday",
+    "Line": 1532
+  },
+  {
+    "Name": "GetNextGeneratedDates",
+    "Line": 1611
+  },
+  {
+    "Name": "GetSeniorPlanningDataWithResurce",
+    "Line": 1650
+  },
+  {
+    "Name": "GetRuleHeaderHistory",
+    "Line": 1716
+  },
+  {
+    "Name": "GetRuleBodyHistory",
+    "Line": 1740
+  },
+  {
+    "Name": "GetHUFValueFromOtherCurrency",
+    "Line": 1762
+  },
+  {
+    "Name": "isPropertySameOnRuleAndBaseInvoice",
+    "Line": 1819
+  },
+  {
+    "Name": "GetBillingFormReport",
+    "Line": 1858
+  },
+  {
+    "Name": "ResetFormStatus",
+    "Line": 1913
+  },
+  {
+    "Name": "ResetRevertedForms",
+    "Line": 1954
+  },
+  {
+    "Name": "DeleteForm",
+    "Line": 2019
+  },
+  {
+    "Name": "SaveForm",
+    "Line": 2048
+  },
+  {
+    "Name": "UploadFile",
+    "Line": 2401
+  },
+  {
+    "Name": "DownloadFile",
+    "Line": 2444
+  },
+  {
+    "Name": "SetExportStatus",
+    "Line": 2476
+  },
+  {
+    "Name": "CompleteForm",
+    "Line": 2554
+  },
+  {
+    "Name": "PostForm",
+    "Line": 2593
+  },
+  {
+    "Name": "SendMails",
+    "Line": 2643
+  },
+  {
+    "Name": "SaveRule",
+    "Line": 2742
+  },
+  {
+    "Name": "DeleteRule",
+    "Line": 3049
+  },
+  {
+    "Name": "SendRevertNotification",
+    "Line": 3769
+  },
+  {
+    "Name": "GetBudgets",
+    "Line": 4653
+  },
+  {
+    "Name": "CreateFileToken",
+    "Line": 4699
+  },
+  {
+    "Name": "DownloadDocument",
+    "Line": 4746
+  },
+  {
+    "Name": "GenerateInvoicesFromRuleDaily",
+    "Line": 4801
+  },
+  {
+    "Name": "GenerateInvoicesFromRuleByDate",
+    "Line": 4847
+  },
+  {
+    "Name": "DeleteKurvasokSzamla",
+    "Line": 4882
+  }
+]

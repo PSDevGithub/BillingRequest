@@ -1,0 +1,22 @@
+@page "/planning"
+@inject BillingApi Api
+<SectionContent SectionName="Title">Planning</SectionContent>
+<SectionContent SectionName="Actions"><li class="side-nav__item"><a href="list" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i>Form List</a></li></SectionContent>
+<PageTitle>Tervezés</PageTitle>
+<div class="page-heading"><div><p class="eyebrow">TERVEZÉS</p><h1>Senior Planning Forecast</h1><p>A job/resource havi budget és actual adatok összevetése.</p></div><button disabled="@Busy" @onclick="Synchronize">SeniorPlanning betöltése</button></div>
+@if (Error != null) { <div class="notice error">@Error</div> }
+@if (Message != null) { <div class="notice success">@Message</div> }
+<section class="card"><div class="filters"><label>Cég<select @bind="Company"><option>HU_PS</option><option>HU_AAPS</option><option>HU_TSPS</option></select></label><label>Ettől<InputDate @bind-Value="From" /></label><label>Eddig<InputDate @bind-Value="To" /></label><button @onclick="Load">Refresh Senior Planning forecast</button></div><div class="forecastTable"><table class="SpForecastTable"><thead><tr><th>Job number</th><th>Resource</th><th>Currency</th><th>Budget</th><th>Senior Planning Actual</th><th>Remaining forecast</th><th>Actual %</th></tr></thead><tbody>@foreach (var row in Report.Series) { <tr><td class="JobResource">@row.JobNumber</td><td class="JobResource">@row.ResourceCode</td><td>@row.Currency</td><td class="SeniorPlanningNumbers">@row.Budget.ToString("N2")</td><td class="SeniorPlanningNumbers">@row.Actual.ToString("N2")</td><td class="SeniorPlanningNumbers">@row.Remaining.ToString("N2")</td><td class="SeniorPlanningNumbers">@(row.AchievementPercent?.ToString("N2") ?? "—")</td></tr> }</tbody></table></div></section>
+<section class="card"><h2>Havi terv/tény adat rögzítése</h2><div class="form-grid"><label>Job szám<input @bind="Job" /></label><label>Resource kód<InputNumber @bind-Value="Resource" /></label><label>Hónap első napja<InputDate @bind-Value="Month" /></label><label>Pénznem<select @bind="Currency"><option>HUF</option><option>EUR</option><option>USD</option></select></label><label>Terv<InputNumber @bind-Value="Planned" /></label><label>Tény<InputNumber @bind-Value="Actual" /></label></div><div class="actions"><button @onclick="Save">Mentés</button></div><p class="muted">A kézi adat és a forrásból betöltött adat eredete elkülönül; a szinkronizált sor csak a forrásból módosítható.</p></section>
+@code {
+    private string Company = "HU_PS", Job = "", Currency = "HUF";
+    private DateOnly From = new(DateTime.Today.Year, 1, 1), To = new(DateTime.Today.Year, 12, 31), Month = new(DateTime.Today.Year, DateTime.Today.Month, 1);
+    private int Resource;
+    private decimal Planned, Actual;
+    private ForecastReport Report = new("HU_PS", default, default, []);
+    private string? Error, Message; private bool Busy;
+    protected override Task OnInitializedAsync() => Load();
+    private async Task Load() { Error = null; try { Report = await Api.Get<ForecastReport>($"planning/detail?company={Company}&from={From:yyyy-MM-dd}&to={To:yyyy-MM-dd}"); } catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { Error = e.Message; } }
+    private async Task Save() { Error = null; try { await Api.Post("planning", new ForecastInput(Company, Job, Resource, Month, Currency, Planned, Actual)); await Load(); } catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { Error = e.Message; } }
+    private async Task Synchronize() { Busy = true; Error = null; Message = null; try { var result = await Api.Post<IntegrationRunDetails>("external-operations/load", new { }); Message = result.Run.Message; await Load(); } catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { Error = e.Message; } finally { Busy = false; } }
+}

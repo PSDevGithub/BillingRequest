@@ -1,0 +1,17 @@
+<AppErrorBoundary>
+    <ChildContent>
+        <Router AppAssembly="typeof(Routes).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+            <Found Context="routeData">
+                <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+                <FocusOnNavigate RouteData="routeData" Selector="h1" />
+            </Found>
+        </Router>
+    </ChildContent>
+    <ErrorContent Context="error">
+        <LayoutView Layout="typeof(Layout.MainLayout)">
+            <div class="notice error" role="alert">
+                Az oldal feldolgozása közben hiba történt. <a href="">Oldal újratöltése</a>
+            </div>
+        </LayoutView>
+    </ErrorContent>
+</AppErrorBoundary>

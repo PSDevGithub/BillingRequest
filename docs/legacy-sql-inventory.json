@@ -1,0 +1,1530 @@
+[
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "FillingWithZeros",
+    "Line": 329,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "fillSeniorPlanningDataForInvoice_WithResurce",
+    "Line": 363,
+    "Status": "Hianyzik",
+    "Target": "SeniorPlanning adapter and application calculations; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "fillSeniorPlanningDataForInvoice_WithResurce_2",
+    "Line": 503,
+    "Status": "Hianyzik",
+    "Target": "SeniorPlanning adapter and application calculations; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetCurrencyRate",
+    "Line": 644,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetMaxResource",
+    "Line": 681,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetSeniorPlanningCurrencyChangeRate",
+    "Line": 701,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetSeniorPlanningCurrencyChangeRate_2",
+    "Line": 769,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getSeniorPlanningDataForInvoice",
+    "Line": 803,
+    "Status": "Hianyzik",
+    "Target": "SeniorPlanning adapter and application calculations; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getSeniorPlanningDataForInvoice_WithResurce",
+    "Line": 934,
+    "Status": "Hianyzik",
+    "Target": "SeniorPlanning adapter and application calculations; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetSeniorPlanningPeriod",
+    "Line": 1034,
+    "Status": "Hianyzik",
+    "Target": "SeniorPlanning adapter and application calculations; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getSortedRulesByIDForAssistant_new_DELETABLE",
+    "Line": 1060,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "SpecifingInvoiceDayByRule",
+    "Line": 1145,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "splitstring",
+    "Line": 1229,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "InvoiceHeader",
+    "Line": 1260,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "InvoiceBody",
+    "Line": 1329,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetFormsByResponsibles_DELETABLE",
+    "Line": 1368,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "StatusHistory",
+    "Line": 1422,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_BillingFormReport",
+    "Line": 1442,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetJobNumbersForUser",
+    "Line": 1494,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetBillingFormReportForUser",
+    "Line": 1527,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_RuleStatusHistory",
+    "Line": 1578,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "ic_RuleActulaAndFollowingStatus",
+    "Line": 1596,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_RuleBody",
+    "Line": 1650,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "ActiveJobsOnRule",
+    "Line": 1674,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_SalesImportNavision",
+    "Line": 1689,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_RuleFrequency",
+    "Line": 1719,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_RuleHeader",
+    "Line": 1741,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "fn_ListOfFollowingInvoiceDateByRuleByDate",
+    "Line": 1779,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "TSPS_Currency_Rates",
+    "Line": 1824,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "PS_Currency_Rates",
+    "Line": 1838,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "AAPS_Currency_Rates",
+    "Line": 1859,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "BillingCurrencyDataFor_SeniorPlanning",
+    "Line": 1872,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobKeyManagers_DELETABLE",
+    "Line": 1938,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "fn_InvoicesToBeGeneratedAnyDay",
+    "Line": 1959,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "ic_ListOfFollowingInvoiceDateByRule",
+    "Line": 1984,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "ic_InvoicesToBeGeneratedToday",
+    "Line": 2026,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobKeyResponsibles_new_DELETABLE",
+    "Line": 2042,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "CountryNames",
+    "Line": 2076,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "TSPS_Customers",
+    "Line": 2095,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobListHistoryBase",
+    "Line": 2151,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "job",
+    "Name": "view_JobIDResponsiblesWithName",
+    "Line": 2183,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobIDWithJobIDResponsibles_final",
+    "Line": 2239,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobKeyResponsiblesFinal_Historical",
+    "Line": 2306,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "PS_Customers",
+    "Line": 2345,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "AAPS_Customers",
+    "Line": 2391,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_FormCurrenciesForControlling_DELETABLE",
+    "Line": 2459,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobIDResponsibles_final",
+    "Line": 2485,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobKeyResponsiblesToRules_new_DELETABLE",
+    "Line": 2545,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_NotificationCreatedData_DELETABLE",
+    "Line": 2576,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_RuleCurrenciesForControlling_DELETABLE",
+    "Line": 2613,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_reportGroupByData",
+    "Line": 2649,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_RuleResponsiblesByJobID",
+    "Line": 2698,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getReportByCustomerID",
+    "Line": 2754,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetPersonManagers",
+    "Line": 2793,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getSortedBillingsByID_DELETABLE",
+    "Line": 2831,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_SentBRFormsToClient",
+    "Line": 2859,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_InvoiceIsseSentOnTime",
+    "Line": 2881,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetSeniorsByManagerID",
+    "Line": 2904,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getSortedBillingsByIDForAssistant_DELETABLE",
+    "Line": 2925,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobKeyResponsibles_new_new_DELETABLE",
+    "Line": 2968,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_InvoiceIsseSentOnTimeWithSource",
+    "Line": 3005,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobKeyResponsibles_final_DELETABLE",
+    "Line": 3032,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "CheckRuleExist",
+    "Line": 3074,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "Statuses",
+    "Line": 3105,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getAllForms_phase2",
+    "Line": 3132,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobKeyResponsiblesData",
+    "Line": 3233,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getCurrenciesForControlling_DELETABLE",
+    "Line": 3287,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getCurrenciesForControllingInForms_DELETABLE",
+    "Line": 3333,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "ListOfExactInvoiceDateByRule",
+    "Line": 3369,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getSortedRulesByIDForAssistant_DELETABLE",
+    "Line": 3391,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "RoleType",
+    "Line": 3451,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "UserRole",
+    "Line": 3475,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_RegisteredUsers",
+    "Line": 3499,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_RuleStatus",
+    "Line": 3511,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobsWithRulesAndJobStatus",
+    "Line": 3529,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_KPI_MissedBillingsFromReport",
+    "Line": 3569,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_RuleHeaderHistory",
+    "Line": 3592,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_RuleDeadlineFlag",
+    "Line": 3624,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_RuleHeaderHistory",
+    "Line": 3646,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "fn_KPI_MissedBillingsFromReport",
+    "Line": 3677,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_RuleBodyHistory",
+    "Line": 3706,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_RuleBodyHistory",
+    "Line": 3731,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_invoiceCalendarNeedJobsWithResponsibles",
+    "Line": 3743,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getAllEmailForms_phase2",
+    "Line": 3766,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobKeyResponsibles_DELETABLE",
+    "Line": 3853,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "InvoiceAttachments",
+    "Line": 3878,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getAllPostForms_phase2",
+    "Line": 3901,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getSortedBillingsByIDForAssistant_phase2",
+    "Line": 3973,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getAllRules_phase2",
+    "Line": 4109,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getSortedRulesByIDForAssistant_new_phase2",
+    "Line": 4217,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_allRuleDataForControlling",
+    "Line": 4309,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetLogs",
+    "Line": 4430,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetMailData",
+    "Line": 4457,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getAllRules_DELATABLE",
+    "Line": 4559,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "ic_ListOfFollowingInvoiceDateByRuleMinusTwoWeeks",
+    "Line": 4621,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "BR_FromsWithResponsiblesAndPositions",
+    "Line": 4655,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobKeyResponsiblesToRules_DELETABLE",
+    "Line": 4695,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobsWithRules",
+    "Line": 4727,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetRuleByID",
+    "Line": 4769,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetJobsByRuleID",
+    "Line": 4813,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "GetBillingFormReportForAdmin",
+    "Line": 4851,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "ListOfExactInvoiceDateByRule_Date",
+    "Line": 4903,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_loadedBillings",
+    "Line": 4932,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobIDResponsibles_DELETABLE",
+    "Line": 4951,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "CheckFormExist",
+    "Line": 4969,
+    "Status": "Atvezetve",
+    "Target": "BillingService.CheckName; implemented for new schema"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getAllForms_DELETABLE",
+    "Line": 4999,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getAllEmailForms_DELETABLE",
+    "Line": 5032,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getAllPostForms_DELETABLE",
+    "Line": 5064,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "getFormsByFileName",
+    "Line": 5099,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "ic_InvoicesToBeGeneratedLast9Days",
+    "Line": 5127,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_BRForms_ByCentralEmailSending",
+    "Line": 5200,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_JobsWithRulesAndJobStatusForSharepointOnline",
+    "Line": 5245,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "UserMapping",
+    "Line": 5288,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "FUNCTION",
+    "Schema": "dbo",
+    "Name": "InvoicesFromFirstEnableRules",
+    "Line": 5306,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "AAPS_Currency",
+    "Line": 5354,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "AAPS_Dimesion_BUDGET_CAT",
+    "Line": 5392,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "AAPS_Dimesion_JobNum",
+    "Line": 5420,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "AAPS_Payment_Terms",
+    "Line": 5447,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "AAPS_Resource",
+    "Line": 5469,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "AAPS_UnitofMeasure",
+    "Line": 5486,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "AAPS_VATPostingGroup",
+    "Line": 5497,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "getAllManager",
+    "Line": 5521,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "PS_Currency",
+    "Line": 5535,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "PS_Dimension_BUDGET_CAT",
+    "Line": 5552,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "PS_Dimension_JobNum",
+    "Line": 5568,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "PS_Payment_Terms",
+    "Line": 5583,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "PS_Resource",
+    "Line": 5602,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "PS_UnitofMeasure",
+    "Line": 5616,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "PS_VATPostingGroup",
+    "Line": 5628,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "SeniorPlanningIncomeActualPlanByResourceCode",
+    "Line": 5644,
+    "Status": "Hianyzik",
+    "Target": "SeniorPlanning adapter and application calculations; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "SeniorPlanningIncomeActualPlanByResourceCode2",
+    "Line": 5663,
+    "Status": "Hianyzik",
+    "Target": "SeniorPlanning adapter and application calculations; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "SeniorPlanningMarginPlanActual",
+    "Line": 5689,
+    "Status": "Hianyzik",
+    "Target": "SeniorPlanning adapter and application calculations; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "TR_Months",
+    "Line": 5703,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "TSPS_Currency",
+    "Line": 5729,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "TSPS_Dimesion_BUDGET_CAT",
+    "Line": 5743,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "TSPS_Dimesion_JobNum",
+    "Line": 5759,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "TSPS_Payment_Terms",
+    "Line": 5774,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "TSPS_Resource",
+    "Line": 5796,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "TSPS_UnitofMeasure",
+    "Line": 5814,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "TSPS_VATPostingGroup",
+    "Line": 5829,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "dbo",
+    "Name": "view_CurrencyHistoriesSeniorPlanning",
+    "Line": 5853,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "VIEW",
+    "Schema": "wb",
+    "Name": "view_NotificationType",
+    "Line": 5874,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "InvoiceBody_Staging",
+    "Line": 5885,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "InvoiceBodyAdminCost",
+    "Line": 5920,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "InvoiceBodyAdminCostHistory",
+    "Line": 5946,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "InvoiceBodyHistory",
+    "Line": 5972,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "InvoiceHeader_backup20190903",
+    "Line": 6011,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "InvoiceHeader_Staging",
+    "Line": 6071,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "InvoiceHeaderHistory",
+    "Line": 6136,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "SeniorPlanningForecast",
+    "Line": 6205,
+    "Status": "Hianyzik",
+    "Target": "SeniorPlanning adapter and application calculations; pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "SentBRFormsToClient_Staging",
+    "Line": 6223,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "SharepointTest",
+    "Line": 6241,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_BillingDispatchAdmin",
+    "Line": 6255,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_InvoiceDispatchEvidence",
+    "Line": 6277,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_KPI_Log",
+    "Line": 6315,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_kpi_Report_JobNumberExceptionAtPeriodValidation",
+    "Line": 6336,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_SeniorPlanningIncomeActualPlanByResourceCode2",
+    "Line": 6351,
+    "Status": "Hianyzik",
+    "Target": "SeniorPlanning adapter and application calculations; pending"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_SentBRFormsToClient_NEW",
+    "Line": 6381,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "tbl_SentBRFormsToClient_Test",
+    "Line": 6401,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "dbo",
+    "Name": "VATCodes",
+    "Line": 6422,
+    "Status": "Hianyzik",
+    "Target": "Data mapping required; no source data copied"
+  },
+  {
+    "Type": "TABLE",
+    "Schema": "wb",
+    "Name": "tbl_Notification",
+    "Line": 6447,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "clearBillingData",
+    "Line": 6525,
+    "Status": "Elhagyasra javasolt",
+    "Target": "No destructive replacement; retention policy requires separate design"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "get_BR_KPI_DATA",
+    "Line": 6545,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "get_BR_KPI_DATA_Full",
+    "Line": 6724,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "get_BR_KPI_DATA_Full_NEW",
+    "Line": 6919,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "get_BR_KPI_DATA_Full_Separated",
+    "Line": 7070,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "get_BR_KPI_DATA_Full_Separated_Refreshed",
+    "Line": 7216,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "getSpDataForBilling",
+    "Line": 7354,
+    "Status": "Hianyzik",
+    "Target": "SeniorPlanning adapter and application calculations; pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "getSpDataForBilling_WithCurrency",
+    "Line": 7459,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "getSpDataForBillingResurceCode_WithCurrency",
+    "Line": 7588,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "getSpDataForBillingResurceCode_WithCurrency_2",
+    "Line": 7837,
+    "Status": "Hianyzik",
+    "Target": "Currency/master-data adapter; pending parity"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "removeOldHistories",
+    "Line": 8145,
+    "Status": "Elhagyasra javasolt",
+    "Target": "No destructive replacement; retention policy requires separate design"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sendMails",
+    "Line": 8161,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_CreateInvoiceFromRule",
+    "Line": 8216,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_CreateInvoiceFromRule_Daily",
+    "Line": 8556,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_CreateInvoiceFromRule_Daily_CheckJobStatus",
+    "Line": 8602,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_CreateInvoiceFromRule_SpecificDay",
+    "Line": 8646,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_GenerateCalendarRuleFromInvoice",
+    "Line": 8691,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_GetCalendarJobs_DELETABLE",
+    "Line": 8928,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_GetImportedBillings",
+    "Line": 8956,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_GetRulesByStaffId_DELETABLE",
+    "Line": 8980,
+    "Status": "Hianyzik",
+    "Target": "Master-data and scoped authorization adapters; pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_GetTodayFormGeneratorRules",
+    "Line": 9026,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_InvoicesFromFirstEnableRules",
+    "Line": 9117,
+    "Status": "Reszleges",
+    "Target": "RecurrencePolicy/BillingService.Generate; partial, explicit new calendar semantics"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_KPI_MissedBillingsFromReport",
+    "Line": 9197,
+    "Status": "Reszleges",
+    "Target": "Application reporting; basic invoice report implemented, legacy reports pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_MissedBillingsNotification",
+    "Line": 9238,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "sp_MissedBillingsNotification_NCH",
+    "Line": 9392,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "updateLoadedBilling_ByID",
+    "Line": 9554,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "updateLoadedBillings",
+    "Line": 9575,
+    "Status": "Hianyzik",
+    "Target": "Application query/policy; pending parity"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "usp_BillingDispatchExportBody",
+    "Line": 9620,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "usp_BillingDispatchExportHeader",
+    "Line": 9651,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  },
+  {
+    "Type": "PROCEDURE",
+    "Schema": "dbo",
+    "Name": "usp_BillingDispatchExportSent",
+    "Line": 9676,
+    "Status": "Hianyzik",
+    "Target": "Application dispatch/outbox and external adapter; pending"
+  }
+]

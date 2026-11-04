@@ -1,0 +1,37 @@
+@page "/developer/audit-log"
+@inject BillingApi Api
+<SectionContent SectionName="Title">Audit log</SectionContent>
+<SectionContent SectionName="Actions"><li class="side-nav__item"><a href="list" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i><span>Form List</span></a></li></SectionContent>
+<PageTitle>Audit log</PageTitle>
+<div class="developer-page">
+<div class="page-heading"><div><h1>Audit log</h1><p>Oldalmegnyitások és API-műveletek felhasználó, időpont és célrekord szerint.</p></div></div>
+@if (Error != null) { <div class="notice error" role="alert">@Error</div> }
+<section class="card"><div class="toolbar">
+    <label>Felhasználó<input @bind="Actor" /></label><label>Művelet<input @bind="Action" /></label>
+    <label>Céltípus<select @bind="TargetType"><option value="">Mind</option><option>Form</option><option>Rule</option><option>User</option><option>Generation</option><option>Audit</option></select></label>
+    <label>Célazonosító<input @bind="TargetId" /></label><label>Ettől<InputDate @bind-Value="From" /></label><label>Eddig<InputDate @bind-Value="To" /></label>
+    <button disabled="@Busy" @onclick="Search">Keresés</button>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Időpont</th><th>Felhasználó</th><th>Művelet</th><th>Cél</th><th>HTTP</th><th>Útvonal</th><th>Idő</th></tr></thead><tbody>
+@foreach (var item in Items)
+{
+    <tr><td>@Local(item.At)</td><td>@item.ActorName<br /><small>@item.Actor</small></td><td>@item.Action</td><td>@item.TargetType @item.TargetId</td><td>@item.StatusCode</td><td>@item.Method @item.Path</td><td>@item.DurationMs ms</td></tr>
+}
+</tbody></table></div>
+<div class="actions"><button disabled="@(Page <= 1 || Busy)" @onclick="Previous">Előző</button><span>@(Total == 0 ? 0 : (Page - 1) * PageSize + 1)–@Math.Min(Page * PageSize, Total) / @Total</span><button disabled="@(Page * PageSize >= Total || Busy)" @onclick="Next">Következő</button></div>
+</section></div>
+@code {
+    private List<AuditLogDto> Items = [];
+    private string Actor = "", Action = "", TargetType = "", TargetId = "";
+    private DateOnly? From, To;
+    private int Page = 1, PageSize = 100, Total;
+    private bool Busy;
+    private string? Error;
+    protected override async Task OnInitializedAsync() { try { var session = await Api.Get<SessionDto>("session"); if (session.Role != UserRole.Developer) { Error = "Developer jogosultság szükséges."; return; } await Load(); } catch (HttpRequestException e) { Error = e.Message; } }
+    private async Task Search() { Page = 1; await Load(); }
+    private async Task Previous() { if (Page > 1) { Page--; await Load(); } }
+    private async Task Next() { if (Page * PageSize < Total) { Page++; await Load(); } }
+    private async Task Load() { Busy = true; Error = null; try { var result = await Api.Get<PagedResult<AuditLogDto>>(Query()); Items = result.Items.ToList(); Total = result.Total; } catch (HttpRequestException e) { Error = e.Message; } finally { Busy = false; } }
+    private string Query() { var values = new List<string> { $"page={Page}", $"pageSize={PageSize}" }; Add("actor", Actor); Add("action", Action); Add("targetType", TargetType); Add("targetId", TargetId); if (From != null) values.Add($"from={From:yyyy-MM-dd}"); if (To != null) values.Add($"to={To:yyyy-MM-dd}"); return "developer/audit-log?" + string.Join('&', values); void Add(string key, string value) { if (!string.IsNullOrWhiteSpace(value)) values.Add($"{key}={Uri.EscapeDataString(value)}"); } }
+    private static string Local(DateTimeOffset value) => TimeZoneInfo.ConvertTimeBySystemTimeZoneId(value, "Europe/Budapest").ToString("yyyy-MM-dd HH:mm:ss");
+}

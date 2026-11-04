@@ -1,0 +1,12 @@
+{
+  "formatVersion": "1.0",
+  "packageId": "sample-do-not-use-for-production",
+  "exportedAt": "2026-09-25T10:00:00+02:00",
+  "sourceFingerprint": "synthetic-sample",
+  "invoices": [],
+  "rules": [],
+  "masterData": [],
+  "exchangeRates": [],
+  "jobAccess": [],
+  "exportBatches": []
+}

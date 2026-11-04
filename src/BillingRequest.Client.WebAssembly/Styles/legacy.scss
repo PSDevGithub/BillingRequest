@@ -1,0 +1,11 @@
+@import 'Legacy/global';
+@import 'Legacy/app/layout';
+@import 'Legacy/app/components';
+@import 'Legacy/app/request-list/components';
+.legacy-form { @import 'Legacy/app/billing-form/layout'; @import 'Legacy/app/billing-form/components'; }
+.legacy-rules { @import 'Legacy/app/rule-list/components'; }
+.legacy-rule-editor { @import 'Legacy/app/rule-editor/layout'; @import 'Legacy/app/rule-editor/components'; }
+.legacy-post { @import 'Legacy/app/post-list/components'; }
+.legacy-email { @import 'Legacy/app/email-list/components'; }
+.legacy-report { @import 'Legacy/app/reporting/components'; }
+.legacy-reexport { @import "Legacy/reexport"; }

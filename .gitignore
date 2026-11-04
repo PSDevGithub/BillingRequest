@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.vs/
+.local/
+src/BillingRequest.Api/appsettings.Production.local.json
+TestResults/
+artifacts/
+tmp/
+*.user
+*.db*

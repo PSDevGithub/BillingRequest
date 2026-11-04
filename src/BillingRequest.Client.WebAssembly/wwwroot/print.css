@@ -1,0 +1,238 @@
+html,
+body {
+    width: 210mm;
+    height: 297mm;
+    font-size: 12px;
+    font-family: sans-serif;
+	margin:0;
+}
+title {
+    display: none;
+}
+table {
+	margin-left:16px;
+	margin-right:16px;
+	font-size:inherit;
+}
+.logo {
+    height: 50px;
+    width: 124px;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+	margin-top:16px;
+	width:210mm;
+}
+@media print {
+    .sticky-header {
+        display: inline;
+    }
+}
+
+.company-row {
+    display: flex;
+    justify-content: center;
+	width:100%;
+}
+.vendor-holder {
+    display: flex;
+    flex-direction: column;
+    border-width: 1px 2px 1px 2px;
+    border-style: solid;
+    border-color: black;
+    padding: 5px;
+    margin-right: 5px;
+	flex:1;
+
+}
+.customer-holder {
+    margin-left: 5px;
+    border-style: solid;
+    border-color: black;
+    border-width: 1px 2px 1px 2px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+	flex:1;
+}
+.location {
+    margin-top: 50px;
+}
+.date-row {
+    padding-top: 15px;
+    display: flex;
+    justify-content: center;
+	padding-right:16px;
+	width:100%;
+}
+
+.date-holder {
+    display: flex;
+    flex-direction: column;
+    border-width: 1px 1px 1px 1px;
+    border-style: solid;
+    border-color: black;
+    margin-left: -1px;
+    padding: 5px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+.span-title {
+    font-size: 12px;
+    padding-bottom: 3px;
+    font-weight: bold;
+}
+.date-perfm {
+    border-width: 1px 1px 1px 2px;
+}
+.date-period {
+    border-width: 1px 2px 1px 1px;
+}
+.currency-row {
+    padding-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+.currency-row-holder {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+.currency-element {
+    font-weight: bold;
+	font-size:12px;
+    padding-left: 35px;
+}
+.body-row {
+    padding-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+.body-holder {
+    width: 100%;
+}
+.body-header {
+    padding: 3px;
+    border-width: 1px 0px 1px 0px;
+    border-style: solid;
+    border-color: black;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 12px;
+}
+.body-items {
+    padding: 3px;
+    display: flex;
+    justify-content: space-between;
+}
+@media print {
+    .body-row,
+    .body-holder,
+    .body-items {
+        page-break-inside: avoid;
+        page-break-before: avoid;
+        page-break-after: avoid;
+    }
+}
+.body-description {
+    width: 120px;
+    margin-right: 10px;
+}
+.body-no {
+    width: 50px;
+    margin-right: 10px;
+    text-align: left;
+}
+.body-quantity {
+    width: 100px;
+    margin-right: 10px;
+    text-align: right;
+}
+.body-amount {
+    width: 110px;
+    text-align: right;
+}
+.body-measure {
+    width: 20px;
+}
+.body-vat {
+    text-align: right;
+    width: 50px;
+}
+.body-curr {
+    width: 35px;
+    text-align: right;
+}
+
+.vat-row {
+    padding-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+.vat-holder {
+    width: 100%;
+}
+.vat-header {
+    padding: 3px;
+    border-width: 1px 0px 1px 0px;
+    border-style: solid;
+    border-color: black;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 12px;
+}
+.vat-total {
+    padding: 3px;
+    border-width: 1px 0px 0px 0px;
+    border-style: solid;
+    border-color: black;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+}
+.vat-body {
+    padding: 3px;
+    display: flex;
+    justify-content: space-between;
+}
+.status-row {
+    padding-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+.status-holder {
+    width: 100%;
+}
+.status-header {
+    padding: 3px;
+    border-width: 1px 0px 1px 0px;
+    border-style: solid;
+    border-color: black;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 12px;
+}
+.status-body {
+    padding: 3px;
+    display: flex;
+    justify-content: space-between;
+}
+.status-date {
+	width:175px;
+}
+.status-name {
+	width:50px;
+}
+.status-creator {
+	width:125px;
+}
+.status-description {
+	width:375px;
+}

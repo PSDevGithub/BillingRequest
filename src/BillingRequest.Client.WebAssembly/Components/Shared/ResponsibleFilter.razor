@@ -1,0 +1,36 @@
+<div class="responsible-filter inputHolder input__resp" @onkeydown="KeyDown">
+    <input type="text" class="input @(Selected is null ? "" : "orange")" placeholder="Filter responsibles..." aria-label="Filter responsibles" aria-expanded="@Open" value="@DisplayValue" @oninput="e=>Search=e.Value?.ToString()??string.Empty" @onfocus="Show" @onclick="Show" />
+    @if (Open)
+    {
+        <div class="container-dropdown" role="group" aria-label="Responsible selection">
+            <div class="dropdownbutton">
+                <button type="button" class="closedropdown__text" @onclick="Apply">Apply Filter</button>
+                <button type="button" class="closedropdown__text" @onclick="SelectAll">Select All</button>
+                <button type="button" aria-label="Close responsible filter" @onclick="()=>Open=false"><i class="fas fa-times"></i></button>
+            </div>
+            @foreach (var person in Options.Where(x=>x.Name.Contains(Search,StringComparison.OrdinalIgnoreCase)))
+            {
+                <label class="container-element"><input type="checkbox" checked="@Draft.Contains(person.Id)" @onchange="e=>Toggle(person.Id,e.Value is true)" /> @person.Name</label>
+            }
+        </div>
+    }
+</div>
+@code {
+    [Parameter] public IEnumerable<InvoiceSummary> Items { get; set; } = [];
+    [Parameter] public IReadOnlyList<ResponsiblePerson>? Available { get; set; }
+    [Parameter] public bool? IncludeOther { get; set; }
+    [Parameter] public HashSet<string>? Selected { get; set; }
+    [Parameter] public EventCallback<HashSet<string>?> SelectedChanged { get; set; }
+    [Parameter] public EventCallback Opening { get; set; }
+    private string Search = "";
+    private bool Open;
+    private HashSet<string> Draft = [];
+    private string DisplayValue => Open ? Search : Selected is null ? "" : string.Join(", ",Options.Where(x=>Selected.Contains(x.Id)).Select(x=>x.Name));
+    private List<ResponsiblePerson> Options { get { var people=(Available??Items.SelectMany(x=>x.Responsibles??[]).ToArray()).DistinctBy(x=>x.Id).OrderBy(x=>x.Name).ToList();if(IncludeOther??Available is null)people.Add(new("","Other"));return people; } }
+    private async Task Show() { if(Open)return; if(Opening.HasDelegate)await Opening.InvokeAsync(); Search=""; Draft=Selected is null?Options.Select(x=>x.Id).ToHashSet():new(Selected); Open=true; }
+    private async Task SelectAll(){Draft=Options.All(x=>Draft.Contains(x.Id))?[]:Options.Select(x=>x.Id).ToHashSet();await Apply();}
+    private void Toggle(string id,bool value){if(value)Draft.Add(id);else Draft.Remove(id);}
+    private async Task Apply(){Open=false;Search="";await SelectedChanged.InvokeAsync(Options.All(x=>Draft.Contains(x.Id))?null:new HashSet<string>(Draft));}
+    private void KeyDown(KeyboardEventArgs args){if(args.Key=="Escape")Open=false;}
+    public static bool Matches(InvoiceSummary? invoice,HashSet<string>? selected) => selected is null || invoice is not null && (selected.Contains("") && invoice.MatchesOtherResponsible || (invoice.Responsibles??[]).Any(x=>selected.Contains(x.Id)));
+}

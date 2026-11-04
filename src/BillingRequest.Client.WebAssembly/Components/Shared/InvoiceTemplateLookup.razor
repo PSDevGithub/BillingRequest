@@ -1,0 +1,48 @@
+@inject BillingApi Api
+<div class="lookup-host">
+    <input class="input" aria-label="@Label" placeholder="@Label" value="@Text" @oninput="Changed" @onfocus="Open" @onkeydown="Key" @onblur="Close" autocomplete="off" role="combobox" aria-expanded="@Expanded" disabled="@Disabled" />
+    @if (Expanded)
+    {
+        <div class="container-dropdown lookup-dropdown" role="listbox">
+            <div role="option" class="container-element" @onmousedown:preventDefault @onclick="Clear">Standalone rule</div>
+            @for (var i = 0; i < Options.Count; i++)
+            {
+                var item = Options[i];
+                <div role="option" aria-selected="@(i == Index)" class="container-element @(i == Index ? "container-element-preview" : "")" @onmousedown:preventDefault @onclick="() => Choose(item)">@item.Number - @item.Name</div>
+            }
+            @if (Options.Count == 0) { <div class="container-element">No matches</div> }
+        </div>
+    }
+    @if (Error != null) { <span class="validation-message">@Error</span> }
+</div>
+@code {
+    [Parameter] public string Label { get; set; } = "Base Invoice Header";
+    [Parameter] public int? Value { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public EventCallback<int?> Selected { get; set; }
+    private int? LastValue;
+    private string Text = "", Display = "";
+    private List<InvoiceSummary> Options = [];
+    private bool Expanded;
+    private int Index, Revision;
+    private string? Error;
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Value == LastValue) return;
+        LastValue = Value;
+        if (Value is null) { Display = Text = ""; return; }
+        try { var item = await Api.Get<InvoiceDto>($"rule-templates/{Value}"); Display = Text = $"{item.Number} - {item.Input.Name}"; }
+        catch (HttpRequestException e) { Error = e.Message; }
+    }
+    private async Task Changed(ChangeEventArgs e) { Text = e.Value?.ToString() ?? ""; var revision = ++Revision; await Task.Delay(200); if (revision == Revision) await Search(revision); }
+    private async Task Open() { Expanded = true; Text = ""; await Search(++Revision); }
+    private void Close() { Expanded = false; Text = Display; }
+    private async Task Search(int revision)
+    {
+        try { var result = await Api.Get<PagedResult<InvoiceSummary>>($"invoices?search={Uri.EscapeDataString(Text)}&page=1&pageSize=30&sortColumn=2&descending=false"); if (revision != Revision) return; Options = result.Items.ToList(); Index = 0; Expanded = true; Error = null; }
+        catch (HttpRequestException e) { if (revision == Revision) Error = e.Message; }
+    }
+    private async Task Choose(InvoiceSummary item) { Expanded = false; LastValue = item.Id; Display = Text = $"{item.Number} - {item.Name}"; await Selected.InvokeAsync(item.Id); }
+    private async Task Clear() { Expanded = false; LastValue = null; Display = Text = ""; await Selected.InvokeAsync(null); }
+    private async Task Key(KeyboardEventArgs e) { if (e.Key == "ArrowDown") Index = Math.Min(Index + 1, Options.Count - 1); else if (e.Key == "ArrowUp") Index = Math.Max(0, Index - 1); else if (e.Key == "Escape") Close(); else if (e.Key == "Enter" && Expanded && Index >= 0 && Index < Options.Count) await Choose(Options[Index]); }
+}

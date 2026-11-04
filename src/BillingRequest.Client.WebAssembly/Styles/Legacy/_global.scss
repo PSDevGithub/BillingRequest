@@ -1,0 +1,173 @@
+/* You can add global styles to this file, and also import other style files */
+
+
+:root {
+    
+    --color-primary: #0063B6;
+    --color-primary-dark: #0057A0;
+    --color-primary-light: #239BFF;
+    
+    
+
+    --color-grey-light-1: #F1F1F1;
+    --color-grey-light-2: #EBEBEB;
+    --color-grey-light-3: #E4E4E4;
+    --color-grey-light-4: #ccc;
+    
+    --color-background: #e6e6fa;
+
+    --color-grey-dark-1: #333;
+    --color-grey-dark-2: #777;
+    --color-grey-dark-3: #999;
+
+    --color-error: #FF3535;
+    --color-warning: rgb(218, 114, 3);
+
+    //footer
+    --color-footer-1: rgb(253,195,0);
+    --color-footer-2: rgb(243,146,0);
+    --color-footer-3: rgb(240,125,0);
+    --color-footer-4: rgb(0,79,152);
+
+    --shadow-dark: 1px 1px 5px #a9a9a9;;
+
+    --line: 1px solid var(--color-grey-light-3);
+}
+
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+html {
+    box-sizing: border-box;
+    font-size: 62.5%; // 1rem = 10px, 10px/16px = 62.5%
+
+}
+
+body {
+    font-family: Helvetica, sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    background-image: linear-gradient(to bottom, rgba(#ccc,.15), rgba(#ccc,.25));
+    min-height: 100vh;
+}
+input[type=date] {
+    font-family: inherit;
+    font-size: 1.3rem;
+}
+
+input[type=date]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    display: none;
+}
+
+textarea {
+    resize: none;
+    font-size: 1.3rem;
+    font-family: inherit;
+}
+
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+.mat-dialog-container{
+    // margin-bottom: 50% !important;
+    // height:202px !important;
+    padding:0 !important;
+    border-radius: 5px !important;
+}
+
+button:focus {
+    outline: none;
+}
+
+
+.mat-calendar-body-selected {
+    background-color: rgba($color: #0063B6, $alpha: .75);
+    color: white !important;
+}
+:not(.mat-calendar-body-disabled):hover > .mat-calendar-body-cell-content:not(.mat-calendar-body-selected),
+ .cdk-keyboard-focused .mat-calendar-body-active > .mat-calendar-body-cell-content:not(.mat-calendar-body-selected) {
+     background-color: #ccc !important;
+ }
+
+
+.mat-datepicker-toggle {
+    position: absolute !important;
+    right: 0 !important;
+    top: 15px !important;
+    font-size: 10px !important;
+}
+
+.mat-checkbox-inner-container {
+    display: inline-block;
+    height: 16px !important;
+    line-height: 0;
+    margin: auto;
+    margin-right: 8px;
+    order: 0;
+    position: relative;
+    vertical-align: middle;
+    white-space: nowrap;
+    width: 16px !important;
+    flex-shrink: 0;
+}
+
+.mat-checkbox-checked.mat-primary .mat-checkbox-background, .mat-checkbox-indeterminate.mat-primary .mat-checkbox-background {
+    background-color: rgba($color: #0063B6, $alpha: .75);
+    
+}
+
+label {
+    margin: 0;
+}
+
+@keyframes slide-out {
+    from {
+        margin-right: 10%
+    }
+    to {
+        margin-right: 0%;
+    }
+}
+
+@keyframes slide-in {
+    from {
+        margin-right: 0%
+    }
+    to {
+        margin-right: 10%;
+    }
+}
+
+@keyframes fade-out {
+    from {
+        width: 10%;
+    }
+    to {
+        width: 0%;
+        display: none;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        width: 0%
+    }
+    to {
+        width: 10%;
+    }
+}
+

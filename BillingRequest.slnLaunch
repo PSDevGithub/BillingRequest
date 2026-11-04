@@ -1,0 +1,32 @@
+[
+  {
+    "Name": "BillingRequest – Dev2 (legacy login)",
+    "Projects": [
+      {
+        "Path": "src\\BillingRequest.Api\\BillingRequest.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "legacy-auth"
+      },
+      {
+        "Path": "src\\BillingRequest.Client.WebAssembly\\BillingRequest.Client.WebAssembly.csproj",
+        "Action": "Start",
+        "DebugTarget": "legacy-auth"
+      }
+    ]
+  },
+  {
+    "Name": "BillingRequest – Dev2 (local admin)",
+    "Projects": [
+      {
+        "Path": "src\\BillingRequest.Api\\BillingRequest.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "src\\BillingRequest.Client.WebAssembly\\BillingRequest.Client.WebAssembly.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      }
+    ]
+  }
+]

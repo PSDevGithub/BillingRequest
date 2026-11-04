@@ -1,0 +1,26 @@
+@inject BillingApi Api
+<div class="lookup-host">
+<input class="input" aria-label="@Label" placeholder="@Label" value="@Text" @oninput="Changed" @onfocus="Open" @onkeydown="Key" @onblur="Close" autocomplete="off" role="combobox" aria-expanded="@Expanded" disabled="@Disabled" />
+@if (Expanded) { <div class="container-dropdown lookup-dropdown" role="listbox">@for (var i = 0; i < Options.Count; i++) { var item = Options[i]; <div role="option" aria-selected="@(i == Index)" class="container-element @(i == Index ? "container-element-preview" : "")" @onmousedown:preventDefault @onclick="() => Choose(item)">@item.Input.Code | @item.Input.Name</div> } @if (Options.Count == 0) { <div class="container-element">No matches</div> }</div> }
+@if (Error != null) { <span class="validation-message">@Error</span> }
+</div>
+@code {
+    [Parameter] public string Label { get; set; } = "";
+    [Parameter] public string Company { get; set; } = "";
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public MasterDataKind Kind { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public EventCallback<MasterDataInput> Selected { get; set; }
+    private string Text = "", LastValue = "";
+    private List<MasterDataDto> Options = [];
+    private bool Expanded;
+    private int Index, Revision;
+    private string? Error;
+    protected override void OnParametersSet() { if (Value != LastValue) { Text = Value; LastValue = Value; } }
+    private async Task Changed(ChangeEventArgs e) { Text = e.Value?.ToString() ?? ""; var revision = ++Revision; await Task.Delay(200); if (revision == Revision) await Search(revision); }
+    private async Task Open() { Expanded = true; await Search(++Revision); }
+    private void Close() { Expanded = false; Text = Value; }
+    private async Task Search(int revision) { try { var result = await Api.Get<List<MasterDataDto>>($"master-data?company={Uri.EscapeDataString(Company)}&kind={Kind}&search={Uri.EscapeDataString(Text)}&limit=30"); if (revision != Revision) return; Options = result.Where(x => x.Input.Active).ToList(); Index = 0; Expanded = true; Error = null; } catch (HttpRequestException e) { if (revision == Revision) Error = e.Message; } }
+    private async Task Choose(MasterDataDto item) { Expanded = false; Text = Kind == MasterDataKind.Customer ? item.Input.Name : item.Input.Code; await Selected.InvokeAsync(item.Input); }
+    private async Task Key(KeyboardEventArgs e) { if (e.Key == "ArrowDown") Index = Math.Min(Index + 1, Options.Count - 1); else if (e.Key == "ArrowUp") Index = Math.Max(0, Index - 1); else if (e.Key == "Escape") Close(); else if (e.Key == "Enter" && Expanded && Index >= 0 && Index < Options.Count) await Choose(Options[Index]); }
+}

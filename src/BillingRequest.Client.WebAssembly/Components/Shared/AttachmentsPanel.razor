@@ -1,0 +1,26 @@
+@inject BillingApi Api
+<section class="legacy-attachments"><span class="basicTitle attachment-label">Attachments</span>
+@if (Error != null) { <div class="notice error" role="alert">@Error</div> }
+@if (Editable) { <label>Add attachment<InputFile OnChange="Upload" disabled="@Busy" /></label> }
+@foreach (var file in Items) { <div class="history"><a href="@($"downloads/attachments/{file.Id}")">@file.FileName</a> <span>@((file.Length / 1024m).ToString("N1")) KB · @file.UploadedAt.ToLocalTime()</span>@if (Editable) { <button class="text-danger" disabled="@Busy" @onclick="() => Delete(file)">Remove</button> }</div> }
+@if (Items.Count == 0) { <p class="muted">No attachments.</p> }
+</section>
+@code {
+    [Parameter] public int InvoiceId { get; set; }
+    [Parameter] public long Version { get; set; }
+    [Parameter] public bool Editable { get; set; }
+    [Parameter] public EventCallback Changed { get; set; }
+    private IReadOnlyList<AttachmentDto> Items = [];
+    private string? Error;
+    private bool Busy;
+    protected override async Task OnParametersSetAsync() { try { Items = await Api.Get<List<AttachmentDto>>($"invoices/{InvoiceId}/attachments"); } catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { Error = e.Message; } }
+    private async Task Upload(InputFileChangeEventArgs args) {
+        Busy = true; Error = null;
+        try { await using var stream = args.File.OpenReadStream(10 * 1024 * 1024); using var buffer = new MemoryStream(); await stream.CopyToAsync(buffer); await Api.Upload(InvoiceId, Version, args.File.Name, buffer.ToArray()); await Changed.InvokeAsync(); }
+        catch (Exception e) when (e is HttpRequestException or IOException or TaskCanceledException) { Error = e.Message; }
+        finally { Busy = false; }
+    }
+    private async Task Delete(AttachmentDto file) { Busy = true; Error = null; try { await Api.Delete($"attachments/{file.Id}?version={Version}"); await Changed.InvokeAsync(); } catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { Error = e.Message; } finally { Busy = false; } }
+}
+
+

@@ -1,0 +1,769 @@
+///////////// SIDE NAV ///////////////
+.documentation {
+  position: absolute;
+  right: 0;
+  bottom: 80px;
+  width: 100%;
+}
+.documentation:hover {
+  background-color: rgba(#0063b6, 0.75);
+}
+.forecastTable table thead{
+  text-align: center;
+}
+.forecastTable table thead tr:nth-child(1) th{
+  color: var(--color-primary);
+  font-size: 1.15em;
+  font-weight: 700;
+  /*line-height: 30px;*/
+  border: 1px solid #f5f5f5;
+}
+.forecastTable table thead tr:nth-child(2) th{
+  width: 11%;
+  background-color: #bdd4e7;
+  border: 1px solid #f5f5f5;
+}
+.no-data h2{
+  text-align: center;
+  margin-top: 20px;
+}
+.basicHolder.forecast{
+  flex-wrap: nowrap !important;
+}
+.forecastTable table thead tr:nth-child(2) th:first-child{
+  width: 1%;
+  background-color: transparent;
+  border: none;
+}
+/*.forecastTable table tbody tr td:first-child{
+  background-color:  #97ccdc;
+}*/
+.forecastTable table tbody tr td{
+  text-align: center;
+}
+.forecastTable table tbody td{
+  /*border: 1px solid #f5f5f5;*/
+  font-size: 14px;
+  /*line-height: 28px;*/
+}
+.forecastTable table thead tr:nth-child(2) th:nth-child(3){
+  width: 9%;
+  background-color: transparent;
+  border: none;
+}
+.parentRule{
+  padding-left: 30px!important;
+}
+.forecast-accepted{
+  /*display: flex;
+  padding: 10px 50px;
+  align-items: flex-end;
+  flex-direction: column;*/
+  float: right; 
+  margin-right: 10px;
+}
+.ForecastAccepted_error{
+  clear: both;
+  text-align: right;
+  margin-right: 10px;
+}
+.colorCode{
+  width: 12px;
+  height: 55px;
+  padding: 10px 4px 2px 0px;
+}
+.colorCode > div{
+  height: 100%;
+}
+.forecastTable table thead tr:nth-child(2) th:nth-child(2){
+  width: 5%;
+  background-color: transparent;
+  border: none;
+}
+.forecastTable table thead tr:nth-child(1) th:nth-child(1), 
+.forecastTable table thead tr:nth-child(1) th:nth-child(2),
+.forecastTable table thead tr:nth-child(1) th:nth-child(3){
+  border: none !important;
+}
+.forecastTable table{
+  width: 100%;
+}
+.documentation:active {
+  background-color: rgba(#0063b6, 1);
+}
+.side-nav {
+  font-size: 1.3rem;
+  list-style: none;
+
+  &__item {
+    &:not(:last-child) {
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  &__item:hover {
+    background-color: rgba(#0063b6, 0.75);
+  }
+
+  &__item:active {
+    background-color: rgba(#0063b6, 1);
+  }
+
+  &__link:link,
+  &__link:visited {
+    text-decoration: none;
+    color: var(--color-grey-light-1);
+    z-index: 10;
+    padding: 1.5rem;
+
+    display: flex;
+    align-items: center;
+  }
+
+  &__icon {
+    margin-right: 0.75rem;
+  }
+
+  &__button {
+    border: none;
+    color: var(--color-grey-light-1);
+    background-color: transparent;
+    padding: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    &:active,
+    &:focus {
+      outline: none;
+    }
+  }
+}
+
+///////////// DROPDOWN ///////////////
+.container-dropdown {
+  position: absolute;
+  z-index: 1;
+  max-height: 20rem;
+  background: var(--color-grey-light-2);
+  box-shadow: var(--shadow-dark);
+  overflow-y: scroll;
+  margin-top: 5.2rem;
+  white-space: nowrap;
+  width: fit-content;
+}
+.container-element {
+  padding: 0.75rem;
+  font-size: 1.2rem;
+
+  &:hover {
+    background-color: rgba(#0063b6, 0.6);
+    color: #fff;
+    cursor: default;
+  }
+  &-first {
+    color: #fff;
+    background-color: rgba(#0063b6, 0.95);
+    &:hover {
+      color: #fff;
+      background-color: rgba(#0063b6, 0.6);
+    }
+  }
+  &-preview {
+    background-color: rgba(#0063b6, 0.6);
+    color: #fff;
+    cursor: default;
+  }
+}
+
+///////////// INPUT ///////////////
+
+.inputHolder {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.inputHolder--help {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.periodic-settlement {
+  width: 20%;
+  justify-content: normal !important;
+}
+
+input[type='checkbox'] {
+  transform: scale(1.1);
+  margin-right: 0.25rem;
+}
+
+.width {
+  width: 100%;
+
+  //VENDOR HOLDER
+  &__vendor {
+    max-width: 8%;
+    margin-right: 4%;
+  }
+
+  &__form-name {
+    min-width: 18%;
+    margin-right: 7%;
+  }
+  &__status {
+    max-width: 5%;
+  }
+  &__post {
+    max-width: 5%;
+    margin-right: 2%;
+  }
+
+  &__export-name {
+    min-width: 12%;
+    margin-right: 2%;
+  }
+
+  // CUSTOMER HOLDER
+
+  &__registered-name {
+    width: 25%;
+    margin-right: 3rem;
+  }
+
+  &__registered-adr {
+    width: 20%;
+    margin-right: 4rem;
+  }
+  &__taxnumber,
+  &__taxnumbereu {
+    width: 13%;
+  }
+  &__posting {
+    width: 6%;
+  }
+  &__language {
+    width: 6%;
+    margin-right: 2rem;
+  }
+  &__postgroup {
+    width: 9%;
+  }
+
+  // SEND BY
+  &__recipient {
+    width: 30%;
+    margin-right: 3rem;
+  }
+
+  &__recipientper {
+    width: 15%;
+    margin-right: 2rem;
+  }
+
+  &__country {
+    width: 15%;
+    margin-right: 2rem;
+  }
+
+  &__postcode {
+    width: 15%;
+    margin-right: 2rem;
+  }
+
+  &__city {
+    width: 15%;
+    margin-right: 2rem;
+  }
+
+  &__adr {
+    width: 30%;
+  }
+
+  // BILLING DETAILS
+
+  &__periodcom {
+    width: 43%;
+    padding-right: 2rem;
+  }
+  &__invdate {
+    width: 20%;
+    margin-right: 2rem;
+  }
+
+  &__payment {
+    width: 20%;
+    margin-right: 2rem;
+  }
+
+  &__due {
+    width: 20%;
+    margin-right: 2rem;
+  }
+
+  &__perfm {
+    width: 20%;
+    margin-right: 2rem;
+  }
+
+  &__periodfrom {
+    width: 20%;
+    margin-right: 2rem;
+  }
+
+  &__periodto {
+    width: 20%;
+    margin-right: 2rem;
+  }
+
+  &__periodlast {
+    width: 20%;
+    margin-right: 2rem;
+  }
+
+  &__otherinfo {
+    width: 85%;
+    margin-right: 2rem;
+  }
+
+  &__invcurr {
+    width: 20%;
+    margin-right: 2rem;
+  }
+
+  &__invagr {
+    width: 20%;
+    margin-right: 2rem;
+  }
+
+  &__invrate {
+    width: 20%;
+  }
+
+  // LINE ITEMS
+
+  &__linetype {
+    width: 5%;
+    padding-right: 8px;
+  }
+
+  &__jobno {
+    width: 5%;
+    padding-right: 8px;
+  }
+
+  &__rescode {
+    width: 3%;
+    margin-right: 8px;
+  }
+
+  &__merge {
+    width: 2%;
+    margin-right: 8px;
+  }
+  &__descr {
+    width: 15%;
+    margin-right: 8px;
+  }
+  &__meas {
+    width: 5%;
+    margin-right: 8px;
+  }
+  &__oic {
+    width: 3%;
+    margin-right: 8px;
+  }
+  &__vat {
+    width: 5%;
+    margin-right: 8px;
+  }
+  &__quan {
+    width: 5%;
+    margin-right: 8px;
+  }
+  &__unitp {
+    width: 8%;
+    margin-right: 8px;
+  }
+  &__netam {
+    width: 8%;
+    margin-right: 8px;
+  }
+  &__convnet {
+    width: 8%;
+    margin-right: 5px;
+  }
+
+  //Admin cost
+  &__admincp {
+    width: 5%;
+    margin-right: 8px;
+  }
+  &__adminMerge {
+    width: 8%;
+    margin-right: 3%;
+  }
+  &__admindef {
+    width: 10%;
+    margin-right: 3%;
+  }
+  &__adminfix {
+    width: 10%;
+    @media only screen and (min-width: 1200px) {
+      margin-right: 24%;
+    }
+    @media only screen and (min-width: 1400px) {
+      margin-right: 58%;
+    }
+  }
+  &__adminnet {
+    width: 8%;
+    margin-right: 1%;
+  }
+  &__adminconv {
+    width: 9%;
+    margin-right: 1%;
+  }
+  &__admingross {
+    width: 9%;
+  }
+
+  // TOTAL
+  &__sumvat {
+    width: 8%;
+    margin-right: 1%;
+  }
+  &__sumpercent {
+    width: 8%;
+    margin-right: 1%;
+  }
+  &__totalnet {
+    width: 15%;
+    margin-right: 1%;
+  }
+  &__totalvat {
+    width: 15%;
+    margin-right: 1%;
+  }
+  &__totalgross {
+    width: 15%;
+  }
+}
+
+.input {
+  border: none;
+  border-bottom: 1px solid var(--color-grey-dark-3);
+  background-color: inherit;
+  font-size: 1.2rem;
+  height: 2.5rem;
+
+  &__dateSelect {
+    cursor: pointer;
+  }
+
+  &__dateSelect:disabled {
+    cursor: default;
+  }
+
+  &__label {
+    color: transparent;
+    font-size: 1.1rem;
+    transition: bottom 0.8s linear;
+  }
+  &:focus {
+    border-bottom: 2px solid var(--color-primary);
+    outline: none;
+  }
+  &:not(placeholder-shown) + &__label {
+    color: var(--color-primary);
+    padding-top: 1rem;
+  }
+  &:placeholder-shown + &__label {
+    color: transparent;
+  }
+
+  &:focus + &__label {
+    color: var(--color-primary);
+  }
+  &:hover:not(:focus) {
+    border-bottom: 1px solid var(--color-primary);
+    outline: none;
+  }
+
+  &:disabled {
+    border: none;
+  }
+  &:disabled:hover {
+    border: none;
+  }
+
+  &--similar,
+  &--similar:focus,
+  &--similar:hover {
+    border-bottom: 2px solid rgb(252, 156, 32);
+  }
+  &--similar:hover:not(:focus) {
+    border-bottom: 2px solid rgb(252, 156, 32);
+    outline: none;
+  }
+
+  &__error {
+    font-size: 1.1rem;
+    padding-top: 0.2rem;
+    color: var(--color-error);
+  }
+  &__similar {
+    font-size: 1.1rem;
+    padding-top: 0.2rem;
+    color: rgb(252, 156, 32);
+  }
+  &--similar:focus + &__label {
+    color: rgb(252, 156, 32);
+  }
+  &--similar + &__label {
+    color: rgb(252, 156, 32);
+  }
+  &--similar:not(placeholder-shown) + &__label {
+    color: rgb(252, 156, 32);
+    padding-top: 1rem;
+  }
+  &--error,
+  &--error:focus,
+  &--error:hover {
+    border-bottom: 2px solid var(--color-error);
+  }
+
+  &--error:hover:not(:focus) {
+    border-bottom: 2px solid var(--color-error);
+    outline: none;
+  }
+  &--error::-webkit-input-placeholder {
+    color: var(--color-error);
+  }
+  &--error:focus + &__label {
+    color: var(--color-error);
+  }
+
+  &--error + &__label {
+    color: var(--color-error);
+  }
+  &--error:not(placeholder-shown) + &__label {
+    color: var(--color-error);
+    padding-top: 1rem;
+  }
+  &:focus::-webkit-input-placeholder {
+    color: transparent;
+  }
+}
+
+///////////// TITLE ///////////////
+
+.basicTitle {
+  margin-top: 2rem;
+  margin-left: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-primary);
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.basicTitle.noTopMargin {
+  margin-top: 0px;
+}
+
+
+///////////// ICONS ///////////////
+
+.add-iconholder {
+  padding-top: 1.25rem;
+
+  &__icon {
+    cursor: pointer;
+    color: var(--color-primary);
+    font-size: 2.25rem;
+  }
+  &__icon:active {
+    color: var(--color-primary-light);
+  }
+}
+
+.order-iconHolder {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+
+  &__icon {
+    cursor: pointer;
+    color: var(--color-primary);
+    font-size: 1.25rem;
+    padding: 0.5rem 0.3rem 0.5rem 0.3rem;
+  }
+}
+
+.remove-iconHolder {
+  margin-left: 1rem;
+  margin-top: 2rem;
+  &__icon {
+    cursor: pointer;
+    color: var(--color-error);
+    font-size: 2.25rem;
+  }
+}
+
+///////////// TOOGLE ///////////////
+
+.lbl-checkbox {
+  font-size: 1.2rem;
+  margin-right: 0.5rem;
+}
+
+.checkboxHolder {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+  margin-right: 2rem;
+  &__inline {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.7rem;
+    margin-left: 5rem;
+  }
+}
+
+.tgl {
+  display: none;
+
+  // add default box-sizing for this scope
+  &,
+  &:after,
+  &:before,
+  & *,
+  & *:after,
+  & *:before,
+  & + .tgl-btn {
+    box-sizing: border-box;
+    &::selection {
+      background: none;
+    }
+  }
+
+  + .tgl-btn {
+    outline: 0;
+    display: block;
+    width: 4em;
+    height: 2em;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    &:after,
+    &:before {
+      position: relative;
+      display: block;
+      content: '';
+      width: 50%;
+      height: 100%;
+    }
+
+    &:after {
+      left: 0;
+    }
+
+    &:before {
+      display: none;
+    }
+  }
+
+  &:checked + .tgl-btn:after {
+    left: 50%;
+  }
+}
+
+.tgl-light {
+  + .tgl-btn {
+    background: var(--color-grey-light-4);
+    border-radius: 2em;
+    padding: 2px;
+    transition: all 0.4s ease;
+    &:after {
+      border-radius: 50%;
+      background: #fff;
+      transition: all 0.2s ease;
+    }
+  }
+
+  &:checked + .tgl-btn {
+    background: #0063b6;
+  }
+}
+.btn-file {
+  color: #0063b6;
+  font-size: 20px;
+  cursor: pointer;
+}
+.attachment-label {
+  margin-left: 0;
+}
+.file-name {
+  font-size: 12px;
+}
+
+.admincost-dropdown {
+  margin-bottom: 0;
+  bottom: 50px;
+}
+.registered-row {
+  height: 70px;
+}
+
+.date-normal {
+  color: var(--color-primary);
+}
+.date-similar {
+  color: rgb(252, 156, 32);
+}
+.date-error {
+  color: var(--color-error);
+}
+
+.generatorHolder {
+  text-align: right;
+  padding-top: 15px;
+}
+.jobRequire{
+  padding-top: 14px;
+  padding-left: 10px;
+}
+.redPlusButton{
+  color: red;
+}
+
+.AdminFeeCalculator th {
+  color: var(--color-primary);
+  text-align: left;
+  padding-top: 1rem;
+  font-size: 1.1rem;
+  transition: bottom 0.8s linear;
+  font-weight: 300;
+    line-height: 1.6;
+}
+
+.AdminFeeCalculator td{
+  text-align: left;
+  font-size: 1.2rem;
+  height: 27px;
+}
+
+.right {
+  text-align: right;
+}
+
+.red{
+  color: red !important;
+}
+.red2{
+  color: red !important;
+}
+
+.mergepoint {
+  border:solid #fc9c20;
+}

@@ -1,0 +1,120 @@
+@page "/rules/{Id:int}"
+@page "/rules/from-invoice/{TemplateId:int}"
+@page "/ruleeditor/rule/{Number:int}"
+@page "/ruleeditor/form/{TemplateNumber:int}"
+@inject BillingApi Api
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+<NavigationLock ConfirmExternalNavigation="@IsDirty" OnBeforeInternalNavigation="BeforeNavigation" />
+<PageTitle>@(Id==null?"New Rule":Input.Name)</PageTitle>
+<SectionContent SectionName="Title">@(Id==null?"New Rule":Input.Name)</SectionContent>
+<SectionContent SectionName="Actions">
+<li class="side-nav__item"><a class="side-nav__link" href="rulelist"><i class="fas fa-list-ul side-nav__icon"></i>Rule List</a></li>
+<li class="side-nav__item"><a class="side-nav__link" href="list"><i class="fas fa-list-ul side-nav__icon"></i>Form List</a></li>
+@if(CanCreate){<li class="side-nav__item"><button class="side-nav__button" disabled="@Busy" @onclick="Save"><i class="fas fa-save side-nav__icon"></i>Save</button></li>
+@if(Id!=null){<li class="side-nav__item"><button class="side-nav__button" disabled="@Busy" @onclick="OpenCopy"><i class="far fa-copy side-nav__icon"></i>Save As</button></li>}
+@if(Id!=null && !HasGeneratedInvoices){<li class="side-nav__item"><button class="side-nav__button" disabled="@Busy" @onclick='()=>Dialog="Delete"'><i class="fas fa-trash side-nav__icon"></i>Delete</button></li>}}
+</SectionContent>
+@if(Error!=null){<div class="notice error" role="alert">@Error</div>}
+@if(Message!=null){<div class="notice success" role="status">@Message</div>}
+@if(Loaded){
+<div class="legacy-form legacy-rule-editor">
+<EditForm Model="Input" OnValidSubmit="Save" FormName="rule"><DataAnnotationsValidator/><ValidationSummary/>
+<fieldset disabled="@(Busy || !CanCreate)">
+<span class="basicTitle">Vendor and Rule</span><div class="basicHolder"><div class="basicHolder__row">
+<LegacyField Label="Vendor Name" Width="seventh"><InputSelect class="input" aria-label="Vendor Name" @bind-Value="Invoice.Company" @bind-Value:after="CompanyChanged"><option value="HU_PS">ProcessSolutions</option><option value="HU_AAPS">AAPS</option><option value="HU_TSPS">TSPS</option></InputSelect></LegacyField>
+<LegacyField Label="Rule Name" Width="quarter"><input class="input" aria-label="Rule Name" value="@Input.Name" @oninput="RuleNameChanged"/></LegacyField>
+<div class="inputHolder width__twelfth">&nbsp;</div>
+<LegacyField Label="Status" Width="twelfth"><InputSelect class="input" aria-label="Status" @bind-Value="StateActive"><option value="true">Enabled</option><option value="false">Disabled</option></InputSelect></LegacyField>
+<LegacyField Label="From" Width="tenth"><InputDate class="input" aria-label="From" @bind-Value="StateFrom" @bind-Value:after="UpdatePreview"/></LegacyField>
+</div><div class="basicHolder__row">
+<div class="checkboxHolder"><label class="lbl-checkbox" for="rule-fixed-invoice">Fixed Invoice</label><InputCheckbox id="rule-fixed-invoice" class="tgl tgl-light" @bind-Value="Input.FixedInvoice"/><label class="tgl-btn" for="rule-fixed-invoice"></label></div>
+<LegacyField Label="Base Invoice Header" Width="thirder"><InvoiceTemplateLookup Value="@Input.TemplateInvoiceId" Selected="ChangeTemplate" Disabled="@(!CanCreate)" /></LegacyField>
+<div class="inputHolder width__twelfth">&nbsp;</div>
+<LegacyField Label="Next Invoice will be generated on" Width="tenth" CssClass="rule-readonly-field"><input class="input rule-readonly" value="@(NextDate?.AddDays(-Input.CreateDaysBefore).ToString("yyyy. MM. dd."))" disabled/></LegacyField>
+<LegacyField Label="Next Invoice Deadline" Width="tenth" CssClass="rule-readonly-field"><input class="input rule-readonly" value="@(NextDate?.ToString("yyyy. MM. dd."))" disabled/></LegacyField>
+</div></div>
+<span class="basicTitle">Rule Header - Customer</span><div class="basicHolder"><div class="basicHolder__row">
+<LegacyField Label="Registered Name" Width="registered-name"><LegacyLookup Kind="MasterDataKind.Customer" Company="@Invoice.Company" Value="@Invoice.CustomerName" Label="Registered Name" Selected="SelectCustomer" /></LegacyField>
+<LegacyField Label="Registered address" Width="registered-adr" CssClass="rule-readonly-field"><input class="input rule-readonly" aria-label="Registered address" value="@Invoice.RegisteredAddress" disabled/></LegacyField>
+<LegacyField Label="TAX number" Width="taxnumber" CssClass="rule-readonly-field"><input class="input rule-readonly" aria-label="TAX number" value="@Invoice.VatNumber" disabled/></LegacyField>
+<LegacyField Label="EU / Third State TAX number" Width="taxnumbereu" CssClass="rule-readonly-field"><input class="input rule-readonly" aria-label="EU TAX number" value="@Invoice.EuVatNumber" disabled/></LegacyField>
+<LegacyField Label="Lang. Code" Width="language" CssClass="rule-readonly-field"><input class="input rule-readonly" aria-label="Language Code" value="@Invoice.LanguageCode" disabled/></LegacyField>
+<LegacyField Label="VAT Post. Group" Width="postgroup" CssClass="rule-readonly-field"><input class="input rule-readonly" aria-label="VAT Posting Group" value="@Invoice.VatPostingGroup" disabled/></LegacyField>
+</div><div class="basicHolder__row">
+<LegacyField Label="Invoicing Currency" Width="invcurr"><InputSelect class="input" aria-label="Invoicing Currency" @bind-Value="Invoice.Currency">@foreach(var currency in Lookups.Currencies){<option>@currency</option>}</InputSelect></LegacyField>
+<LegacyField Label="Agreement Currency" Width="invagr"><InputSelect class="input" aria-label="Agreement Currency" @bind-Value="Invoice.AgreementCurrency">@foreach(var currency in Lookups.Currencies){<option>@currency</option>}</InputSelect></LegacyField>
+</div></div>
+<span class="basicTitle">Rule Header - Data</span><div class="basicHolder"><div class="basicHolder__row">
+<div class="inputHolder width__fifth"><div class="inputHolder--help"><InputNumber class="input" aria-label="Invoice Day" @bind-Value="Input.InvoiceDay" @bind-Value:after="UpdatePreview"/><label class="input__label">Invoice Day</label></div><div class="strong">Set according to the Customer Agreement!</div></div>
+<LegacyField Label="Frequency" Width="fifth"><InputSelect class="input" aria-label="Frequency" @bind-Value="Input.FrequencyMonths" @bind-Value:after="SetFrequency"><option value="1">Monthly</option><option value="3">Quarterly</option><option value="6">Half-yearly</option><option value="12">Yearly</option></InputSelect></LegacyField>
+@if(Input.FrequencyMonths!=1){<LegacyField Label="Invoice Month" Width="quarter"><InputNumber class="input" aria-label="Invoice Month" @bind-Value="Input.InvoiceMonth" @bind-Value:after="UpdatePreview"/></LegacyField>}
+<LegacyField Label="Deadline Flag" Width="fifth"><InputSelect class="input" aria-label="Deadline Flag" @bind-Value="Input.DeadlineFlag" @bind-Value:after="UpdatePreview"><option value="1">Advance</option><option value="2">Current</option><option value="3">Following</option></InputSelect></LegacyField>
+</div></div>
+<span class="basicTitle">Rule Body - Jobs</span><div class="basicHolder">
+@foreach(var jobItem in Input.Jobs.Where(x=>!x.Obsolete)){var row=jobItem;<div class="basicHolder__row line-item rule-job-row" @key="row">
+<LegacyField Label="Job" Width="third"><LegacyLookup Kind="MasterDataKind.Job" Company="@Invoice.Company" Label="Job" Value="@row.JobNumber" Selected="x=>SelectJob(row,x)"/></LegacyField>
+<LegacyField Label="Job Partner" Width="eighth" CssClass="rule-readonly-field"><input class="input rule-readonly" value="@Job(row.JobNumber)?.RegionalManagerName" disabled/></LegacyField>
+<LegacyField Label="Job Manager" Width="eighth" CssClass="rule-readonly-field"><input class="input rule-readonly" value="@Job(row.JobNumber)?.ManagerName" disabled/></LegacyField>
+<LegacyField Label="Job Senior" Width="eighth" CssClass="rule-readonly-field"><input class="input rule-readonly" value="@Job(row.JobNumber)?.SeniorName" disabled/></LegacyField>
+<LegacyField Label="Invoice Responsible" Width="eighth" CssClass="rule-readonly-field"><input class="input rule-readonly" value="@Job(row.JobNumber)?.InvoiceResponsibleName" disabled/></LegacyField>
+<button type="button" class="icon-action danger" aria-label="Remove job" @onclick="()=>RemoveJob(row)"><i class="fas fa-trash"></i></button>
+</div>}
+<div class="add-iconholder"><button type="button" class="plain-button rule-add-button" @onclick="AddJob"><i class="fas fa-plus"></i> Add Job to Rule</button></div>
+</div>
+@if(Input.Jobs.Any(x=>x.Obsolete)){<span class="basicTitle">Obsoleted Jobs</span><div class="basicHolder">@foreach(var item in Input.Jobs.Where(x=>x.Obsolete)){<div class="basicHolder__row"><span>@item.JobNumber</span><span>@item.ValidFrom?.ToString("yyyy-MM-dd")</span><span>@item.ValidTo?.ToString("yyyy-MM-dd")</span></div>}</div>}
+</fieldset></EditForm>
+@if(Generated.Count!=0){<span class="basicTitle">Generated Invoices</span><div class="basicHolder">@foreach(var invoice in Generated){<div class="basicHolder__row"><a href="formeditor/form/@invoice.Number">@invoice.Number - @invoice.Name</a><span>@invoice.InvoiceDate.ToString("yyyy-MM-dd")</span><span>@BillingApi.Status(invoice.Status)</span></div>}</div>}
+@if(Id!=null){<span class="basicTitle">Rule history</span><div class="basicHolder hist-list">@foreach(var item in History){<details><summary>@item.At.ToLocalTime().ToString("yyyy-MM-dd HH:mm") · @item.Actor · @item.Action</summary><pre>@item.Snapshot</pre></details>}</div>}
+</div>}
+@if(Dialog!=null){<div class="dialog-backdrop"></div><div class="legacy-dialog" role="dialog" aria-modal="true" aria-label="@Dialog"><h2>@Dialog rule</h2>@if(Dialog=="Copy"){<label for="copy-rule-name">Rule Name</label><input id="copy-rule-name" class="input" aria-label="New Rule Name" @bind="CopyName"/>}else{<p>Are you sure you want to delete this rule?</p>}<button disabled="@Busy" @onclick="ConfirmDialog">@(Dialog=="Copy"?"Save":"Yes")</button><button @onclick="()=>Dialog=null">Cancel</button></div>}
+@code {
+    [Parameter] public int? Id{get;set;}
+    [Parameter] public int? TemplateId{get;set;}
+    [Parameter] public int? Number{get;set;}
+    [Parameter] public int? TemplateNumber{get;set;}
+    private bool CanCreate;
+    private RuleInput Input=NewRule();
+    private InvoiceInput Invoice => Input.Invoice ??= NewInvoice();
+    private List<RuleAuditDto> History=[];
+    private List<GeneratedInvoiceDto> Generated=[];
+    private List<MasterDataInput> Jobs=[];
+    private LookupDto Lookups=new([],[]);
+    private long Version;
+    private bool Busy,HasGeneratedInvoices,StateActive=true,SavedStateActive=true,Loaded;
+    private DateOnly StateFrom,SavedStateFrom;
+    private string? Error,Message,Dialog;
+    private string CopyName="",SavedInput="";
+    private DateOnly? NextDate;
+    private static InvoiceInput NewInvoice()=>new(){Lines=[]};
+    private static RuleInput NewRule()=>new(){UseLegacyCalendar=true,Invoice=NewInvoice()};
+    private string Snapshot()=>System.Text.Json.JsonSerializer.Serialize(new{Input,StateActive,StateFrom});
+    private bool IsDirty=>Loaded&&SavedInput!=Snapshot();
+    private async Task BeforeNavigation(LocationChangingContext context){if(IsDirty&&!await JS.InvokeAsync<bool>("confirm","You have unsaved changes. Leave this page?"))context.PreventNavigation();}
+    protected override Task OnParametersSetAsync()=>Run(async()=>{
+        Loaded=false;Message=null;Dialog=null;var sessionTask=Api.Get<SessionDto>("session");var lookupsTask=Api.Get<LookupDto>("lookups");CanCreate=UiAuthorization.CanCreate((await sessionTask).Role);Lookups=await lookupsTask;
+        if(Id!=null||Number is>0){var rule=Id!=null?await Api.Get<RuleDto>($"rules/{Id}"):await Api.Get<RuleDto>($"rules/by-number/{Number}");Id=rule.Id;Input=rule.Input;Version=rule.Version;HasGeneratedInvoices=rule.HasGeneratedInvoices;Generated=rule.GeneratedInvoices?.ToList()??[];StateActive=rule.LastStatus?.Active??Input.Active;StateFrom=rule.LastStatus?.EffectiveFrom??Input.StartDate;History=await Api.Get<List<RuleAuditDto>>($"rules/{Id}/history");}
+        else{Input=NewRule();Input.TemplateInvoiceId=TemplateId;Version=0;History=[];Generated=[];HasGeneratedInvoices=false;StateActive=Input.Active;StateFrom=Input.StartDate;if(TemplateId!=null)await ApplyTemplate(TemplateId.Value);else if(TemplateNumber is>0)await ApplyTemplateNumber(TemplateNumber.Value);}
+        await LoadJobs();SavedStateActive=StateActive;SavedStateFrom=StateFrom;await PreviewDates();SavedInput=Snapshot();Loaded=true;
+    });
+    private Task CompanyChanged()=>Run(LoadJobs);
+    private void RuleNameChanged(ChangeEventArgs e){Input.Name=e.Value?.ToString()??"";Invoice.Name=Input.Name;}
+    private async Task ChangeTemplate(int? value){Input.TemplateInvoiceId=value;if(value is{} template)await ApplyTemplate(template);await LoadJobs();await PreviewDates();}
+    private async Task ApplyTemplate(int id){var template=await Api.Get<InvoiceDto>($"rule-templates/{id}");Input.Invoice=System.Text.Json.JsonSerializer.Deserialize<InvoiceInput>(System.Text.Json.JsonSerializer.Serialize(template.Input))!;Input.Invoice.Name=Input.Name;}
+    private async Task ApplyTemplateNumber(int number){var template=await Api.Get<InvoiceDto>($"rule-templates/by-number/{number}");Input.TemplateInvoiceId=template.Id;Input.Invoice=System.Text.Json.JsonSerializer.Deserialize<InvoiceInput>(System.Text.Json.JsonSerializer.Serialize(template.Input))!;Input.Invoice.Name=Input.Name;}
+    private async Task LoadJobs(){if(Input.Jobs.Count==0)Input.Jobs=Invoice.Lines.Select(x=>x.JobNumber).Concat(Invoice.FixedAdminCosts.Select(x=>x.JobNumber)).Where(x=>!string.IsNullOrWhiteSpace(x)).Distinct().Select(x=>new RuleJobInput{JobNumber=x,ValidFrom=Input.StartDate}).ToList();var codes=Input.Jobs.Select(x=>x.JobNumber).Where(x=>!string.IsNullOrWhiteSpace(x)).Distinct().ToArray();var batches=await Task.WhenAll(codes.Select(code=>Api.Get<List<MasterDataDto>>($"master-data?company={Uri.EscapeDataString(Invoice.Company)}&kind={MasterDataKind.Job}&search={Uri.EscapeDataString(code)}&limit=10")));Jobs=batches.SelectMany(x=>x).Where(x=>codes.Contains(x.Input.Code)).Select(x=>x.Input).DistinctBy(x=>x.Code).ToList();}
+    private MasterDataInput? Job(string code)=>Jobs.FirstOrDefault(x=>x.Code==code);
+    private Task SelectJob(RuleJobInput line,MasterDataInput job){line.JobNumber=job.Code;line.LegacyJobId=int.TryParse(job.CustomerCode,out var legacyId)?legacyId:null;line.ValidFrom??=DateOnly.FromDateTime(DateTime.Today);if(!Jobs.Any(x=>x.Code==job.Code))Jobs.Add(job);return Task.CompletedTask;}
+    private void AddJob()=>Input.Jobs.Add(new RuleJobInput{ValidFrom=DateOnly.FromDateTime(DateTime.Today)});
+    private static void RemoveJob(RuleJobInput job){job.Obsolete=true;job.ValidTo=DateOnly.FromDateTime(DateTime.Today);}
+    private void SelectCustomer(MasterDataInput customer){Invoice.CustomerCode=customer.Code;Invoice.CustomerName=customer.Name;Invoice.RegisteredAddress=customer.Address;Invoice.VatNumber=customer.VatNumber;Invoice.EuVatNumber=customer.EuVatNumber;Invoice.RegisteredPostCode=customer.PostCode;Invoice.LanguageCode=customer.LanguageCode;Invoice.VatPostingGroup=customer.VatPostingGroup;Invoice.CustomerDimension=customer.CustomerDimension;}
+    private async Task SetFrequency(){Input.LegacyFrequencyId=Input.FrequencyMonths switch{1=>1,3=>2,6=>3,_=>4};await PreviewDates();}
+    private Task UpdatePreview()=>Run(PreviewDates);
+    private async Task PreviewDates(){NextDate=null;if(string.IsNullOrWhiteSpace(Input.Name))return;var today=DateOnly.FromDateTime(DateTime.Today);var dates=await Api.Post<List<DateOnly>>($"rules/preview?from={today:yyyy-MM-dd}",Input);var generatedDates=Generated.Select(x=>x.InvoiceDate).ToHashSet();NextDate=dates.Where(x=>!generatedDates.Contains(x)).Cast<DateOnly?>().FirstOrDefault();}
+    private async Task Run(Func<Task> action){Busy=true;Error=null;try{await action();}catch(Exception e)when(e is HttpRequestException or TaskCanceledException){Error=e.Message;}finally{Busy=false;}}
+    private Task Save()=>Run(async()=>{Input.Invoice=Invoice;Invoice.Name=Input.Name;if(Id==null){Input.StartDate=StateFrom;Input.Active=StateActive;}var state=Id!=null&&(StateActive!=SavedStateActive||StateFrom!=SavedStateFrom)?new RuleStatusDto(StateActive,StateFrom,"Rule editor status change."):null;var saved=Id==null?await Api.Post<RuleDto>("rules",new SaveRule(Input,Version,state)):await Api.Put<RuleDto>($"rules/{Id}",new SaveRule(Input,Version,state));Input=saved.Input;Version=saved.Version;Generated=saved.GeneratedInvoices?.ToList()??[];HasGeneratedInvoices=saved.HasGeneratedInvoices;SavedStateActive=StateActive;SavedStateFrom=StateFrom;SavedInput=Snapshot();Message="Rule saved.";if(Id==null)Navigation.NavigateTo($"ruleeditor/rule/{saved.Number}");else History=await Api.Get<List<RuleAuditDto>>($"rules/{Id}/history");});
+    private void OpenCopy(){CopyName=Input.Name;Dialog="Copy";}
+    private Task Copy()=>Run(async()=>{var copy=await Api.Post<RuleDto>($"rules/{Id}/copy",new CopyRuleRequest(CopyName,Version));SavedInput=Snapshot();Navigation.NavigateTo($"ruleeditor/rule/{copy.Number}");});
+    private Task Archive()=>Run(async()=>{await Api.Post($"rules/{Id}/archive",new VersionRequest(Version));SavedInput=Snapshot();Navigation.NavigateTo("rulelist");});
+    private async Task ConfirmDialog(){var value=Dialog;Dialog=null;if(value=="Copy")await Copy();else await Archive();}
+}

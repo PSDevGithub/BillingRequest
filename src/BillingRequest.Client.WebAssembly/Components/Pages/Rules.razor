@@ -1,0 +1,36 @@
+@page "/rules"
+@page "/rulelist"
+@inject BillingApi Api
+<PageTitle>Rule List</PageTitle>
+<SectionContent SectionName="Title">Rule List</SectionContent>
+<SectionContent SectionName="Actions">@if(CanCreate){<li class="side-nav__item"><a class="side-nav__link" href="ruleeditor/rule/0"><i class="fas fa-plus side-nav__icon"></i><span>Add New Rule</span></a></li>}<li class="side-nav__item"><a class="side-nav__link" href="list"><i class="fas fa-list-ul side-nav__icon"></i><span>Form List</span></a></li><li class="side-nav__item"><button class="side-nav__button" @onclick="Load"><i class="fas fa-sync side-nav__icon"></i><span>Refresh Rules</span></button></li></SectionContent>
+@if (Error != null) { <div role="alert" class="notice error">@Error</div> }
+<div class="legacy-list legacy-rules"><div class="table">
+<div class="table__tr-th"><div class="table__td--customer-name"><ResponsibleFilter Items="RuleSummaries" @bind-Selected="Responsibles" @bind-Selected:after="ResetPage" /></div></div>
+<div class="table__tr-th">@for (var i = 0; i < Names.Length; i++) { var n=i; <div class="@Widths[i]"><input type="text" class="input input__len" aria-label="Filter @Names[i]" placeholder="Filter @Names[i]" @bind="Filters[n]" @bind:event="oninput" @bind:after="ResetPage" /></div> }<div class="table__td--edit">&nbsp;</div><div class="table__td--enabled"><input type="checkbox" aria-label="Filter enabled rules" @bind="EnabledFilter" @bind:after="ResetPage" /></div></div>
+<div class="table__tr-th">@for (var i=0;i<Names.Length;i++) { var n=i; <div class="@Widths[i]"><button class="sort-heading" @onclick="() => Sort(n)">@Names[i]</button></div> }<div class="table__td--edit">Edit</div><div class="table__td--enabled">Enabled</div></div>
+<div class="template-items">@foreach (var rule in Filtered.Skip((Page-1)*Size).Take(Size)) { <div class="table__tr-tb">@for (var i=0;i<Names.Length;i++) { <div class="@Widths[i]">@Value(rule,i)</div> }<div class="table__td--edit"><a class="@(CanCreate?"table__td--edit-dif--a":"table__td--edit-view--a")" href="ruleeditor/rule/@rule.Number"><i class="@(CanCreate?"fas fa-pencil-alt table__edit-icon":"far fa-eye table__view-icon")"></i>@(CanCreate?"Edit":"View")</a></div><div class="table__td--enabled"><input type="checkbox" aria-label="Enabled @rule.Input.Name" checked="@(rule.EffectiveActive ?? rule.Input.Active)" disabled /></div></div> }</div>
+<div class="table__tr-footer">Items per page: <select aria-label="Items per page" @bind="Size" @bind:after="ResetPage"><option>50</option><option>100</option><option>150</option></select> | @(Filtered.Count==0?0:(Page-1)*Size+1) - @Math.Min(Page*Size,Filtered.Count) of @Filtered.Count <button class="page-left" aria-label="Previous page" disabled="@(Page==1)" @onclick="() => Page--"><i class="fas fa-chevron-left"></i></button><button class="page-right" aria-label="Next page" disabled="@(Page*Size>=Filtered.Count)" @onclick="() => Page++"><i class="fas fa-chevron-right"></i></button></div>
+</div></div>
+@code {
+    private readonly string[] Names = ["ID","Rule Name","Customer Name","Invoice Day","Frequency","Deadline flag","RuleType"];
+    private readonly string[] Widths = ["table__td--id","table__td--rule-name","table__td--customer-name","table__td--invoice-day","table__td--frequency","table__td--deadline-flag","table__td--deadline-flag"];
+    private readonly string[] Filters = new string[7];
+    private List<RuleDto> Items=[];
+    private string? Error;
+    private HashSet<string>? Responsibles;
+    private int Page=1,Size=50,SortColumn;
+    private bool CanCreate;
+    private bool EnabledFilter=true;
+    private bool Desc=true;
+    public static string Frequency(int months) => months switch { 1=>"Monthly",3=>"Quarterly",6=>"Half-yearly",12=>"Yearly",_=>months.ToString() };
+    public static string Deadline(int flag) => flag switch {1=>"Advance",2=>"Current",3=>"Following",_=>""};
+    private string Value(RuleDto r,int i) => i switch {0=>r.Number.ToString(),1=>r.Input.Name,2=>r.Input.Invoice?.CustomerName??"",3=>r.Input.InvoiceDay.ToString(),4=>Frequency(r.Input.FrequencyMonths),5=>Deadline(r.Input.DeadlineFlag),6=>r.Input.Invoice?.InvoiceType??"",_=>""};
+    private InvoiceSummary Summary(RuleDto r) => new(r.Id,r.Input.Name,r.Input.Invoice?.CustomerName??"",r.Input.Invoice?.Company??"",default,r.Input.Invoice?.Currency??"",RequestStatus.Created,0,r.Version,false,false,Responsibles:r.Responsibles,MatchesOtherResponsible:r.MatchesOtherResponsible);
+    private IEnumerable<InvoiceSummary> RuleSummaries => Items.Select(Summary);
+    private List<RuleDto> Filtered { get { var rows=Items.Where(r => (r.EffectiveActive??r.Input.Active)==EnabledFilter && ResponsibleFilter.Matches(Summary(r),Responsibles) && Enumerable.Range(0,7).All(i=>string.IsNullOrEmpty(Filters[i])||Value(r,i).Contains(Filters[i],StringComparison.OrdinalIgnoreCase))); return (Desc?rows.OrderByDescending(r=>SortColumn==0?r.Number.ToString("D15"):Value(r,SortColumn)):rows.OrderBy(r=>SortColumn==0?r.Number.ToString("D15"):Value(r,SortColumn))).ToList(); } }
+    private void ResetPage()=>Page=1;
+    private void Sort(int col) { Desc=col==SortColumn?!Desc:false;SortColumn=col;ResetPage(); }
+    protected override async Task OnInitializedAsync(){CanCreate=UiAuthorization.CanCreate((await Api.Get<SessionDto>("session")).Role);await Load();}
+    private async Task Load() { Error=null;try { Items=await Api.Get<List<RuleDto>>("rules");ResetPage(); }catch(HttpRequestException e){Error=e.Message;} }
+}

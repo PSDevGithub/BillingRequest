@@ -1,0 +1,45 @@
+@page "/developer/users"
+@inject BillingApi Api
+<SectionContent SectionName="Title">Felhasználók jogosultsága</SectionContent>
+<SectionContent SectionName="Actions"><li class="side-nav__item"><a href="list" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i><span>Form List</span></a></li></SectionContent>
+<PageTitle>Felhasználók jogosultsága</PageTitle>
+<div class="developer-page">
+<div class="page-heading"><div><h1>Felhasználók jogosultsága</h1><p>BillingRequest hozzáférések és szerepkörök kezelése.</p></div><button @onclick="New">+ Új felhasználó</button></div>
+@if (Error != null) { <div class="notice error" role="alert">@Error</div> }
+@if (Message != null) { <div class="notice success" role="status">@Message</div> }
+<section class="card"><div class="toolbar"><label>Keresés<input @bind="Search" @bind:event="oninput" /></label></div>
+<div class="table-wrap"><table><thead><tr><th>Név</th><th>Felhasználónév</th><th>E-mail</th><th>Azonosító</th><th>Rang</th><th>Forrás</th><th></th></tr></thead><tbody>
+@foreach (var item in Filtered)
+{
+    <tr><td>@item.DisplayName</td><td>@item.UserName</td><td>@item.Email</td><td>@item.Subject</td><td>@item.Role</td><td>@(item.RoleManagedManually ? "Kézi" : "Régi BillingRequest")</td><td><button class="secondary" @onclick="() => Edit(item)">Szerkesztés</button> <button class="danger" @onclick="() => Delete(item)">Jogosultság törlése</button></td></tr>
+}
+</tbody></table></div></section>
+@if (Editing != null)
+{
+    <EditForm Model="Editing" OnValidSubmit="Save" FormName="developer-user"><DataAnnotationsValidator /><ValidationSummary />
+    <section class="card"><h2>@(ExistingSubject == null ? "Új felhasználó" : "Felhasználó szerkesztése")</h2><div class="form-grid">
+        <label>Azonosító<InputText @bind-Value="Editing.Subject" disabled="@(ExistingSubject != null)" /></label>
+        <label>Név<InputText @bind-Value="Editing.DisplayName" /></label>
+        <label>Felhasználónév<InputText @bind-Value="Editing.UserName" /></label>
+        <label>E-mail<InputText @bind-Value="Editing.Email" /></label>
+        <label>Rang<InputSelect @bind-Value="Editing.Role">@foreach (var role in Enum.GetValues<UserRole>()) { <option value="@role">@role</option> }</InputSelect></label>
+    </div><div class="actions"><button disabled="@Busy">Mentés</button><button type="button" class="secondary" @onclick="Cancel">Mégse</button></div></section>
+    </EditForm>
+}
+</div>
+@code {
+    private List<UserProfileDto> Users = [];
+    private SaveUserProfile? Editing;
+    private string? ExistingSubject, Error, Message;
+    private string Search = "";
+    private bool Busy;
+    private IEnumerable<UserProfileDto> Filtered => Users.Where(x => string.IsNullOrWhiteSpace(Search) || x.DisplayName.Contains(Search, StringComparison.OrdinalIgnoreCase) || x.UserName.Contains(Search, StringComparison.OrdinalIgnoreCase) || x.Email.Contains(Search, StringComparison.OrdinalIgnoreCase) || x.Subject.Contains(Search, StringComparison.OrdinalIgnoreCase));
+    protected override async Task OnInitializedAsync() { try { var session = await Api.Get<SessionDto>("session"); if (session.Role != UserRole.Developer) { Error = "Developer jogosultság szükséges."; return; } await Load(); } catch (HttpRequestException e) { Error = e.Message; } }
+    private async Task Load() { Users = await Api.Get<List<UserProfileDto>>("developer/users"); }
+    private void New() { ExistingSubject = null; Editing = new() { Role = UserRole.Assistant }; Error = null; Message = null; }
+    private void Edit(UserProfileDto item) { ExistingSubject = item.Subject; Editing = new() { Subject = item.Subject, DisplayName = item.DisplayName, UserName = item.UserName, Email = item.Email, Role = item.Role }; Error = null; Message = null; }
+    private void Cancel() { Editing = null; ExistingSubject = null; }
+    private async Task Save() { if (Editing == null) return; await Run(async () => { if (ExistingSubject == null) await Api.Post<UserProfileDto>("developer/users", Editing); else await Api.Put<UserProfileDto>($"developer/users/{Uri.EscapeDataString(ExistingSubject)}", Editing); Message = "A felhasználó jogosultsága mentve."; Cancel(); await Load(); }); }
+    private async Task Delete(UserProfileDto item) { await Run(async () => { await Api.Delete($"developer/users/{Uri.EscapeDataString(item.Subject)}"); Message = "A külön BillingRequest-jogosultság törölve."; if (ExistingSubject == item.Subject) Cancel(); await Load(); }); }
+    private async Task Run(Func<Task> action) { Busy = true; Error = null; Message = null; try { await action(); } catch (HttpRequestException e) { Error = e.Message; } finally { Busy = false; } }
+}

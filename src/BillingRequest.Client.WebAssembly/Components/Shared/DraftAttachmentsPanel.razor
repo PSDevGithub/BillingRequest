@@ -1,0 +1,43 @@
+@inject BillingApi Api
+<section class="legacy-attachments"><span class="basicTitle attachment-label">Attachments</span>
+@if (Error != null) { <div class="notice error" role="alert">@Error</div> }
+<label>Add attachment<InputFile OnChange="Upload" disabled="@Busy" /></label>
+@foreach (var file in Items) { <div class="history"><span>@file.FileName</span> <span>@((file.Length / 1024m).ToString("N1")) KB · pending save</span><button type="button" class="text-danger" disabled="@Busy" @onclick="() => Delete(file)">Remove</button></div> }
+@if (Items.Count == 0) { <p class="muted">No attachments.</p> }
+@if (Items.Count > 0) { <p class="muted">Pending attachments are kept for 24 hours and attached atomically when the form is first saved.</p> }
+</section>
+@code {
+    [Parameter, EditorRequired] public Guid SetId { get; set; }
+    [Parameter] public EventCallback<IReadOnlyList<Guid>> Changed { get; set; }
+    private List<AttachmentDraftDto> Items = [];
+    private Guid LoadedSet;
+    private string? Error;
+    private bool Busy;
+    protected override async Task OnParametersSetAsync()
+    {
+        if (LoadedSet == SetId) return;
+        LoadedSet = SetId;
+        try { Items = await Api.Get<List<AttachmentDraftDto>>($"attachment-drafts?setId={SetId}"); await Notify(); }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { Error = e.Message; }
+    }
+    private async Task Upload(InputFileChangeEventArgs args)
+    {
+        Busy = true; Error = null;
+        try
+        {
+            await using var stream = args.File.OpenReadStream(10 * 1024 * 1024);
+            using var buffer = new MemoryStream(); await stream.CopyToAsync(buffer);
+            Items.Add(await Api.StageUpload(SetId, args.File.Name, args.File.ContentType, buffer.ToArray())); await Notify();
+        }
+        catch (Exception e) when (e is HttpRequestException or IOException or TaskCanceledException) { Error = e.Message; }
+        finally { Busy = false; }
+    }
+    private async Task Delete(AttachmentDraftDto file)
+    {
+        Busy = true; Error = null;
+        try { await Api.Delete($"attachment-drafts/{file.Id}"); Items.Remove(file); await Notify(); }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { Error = e.Message; }
+        finally { Busy = false; }
+    }
+    private Task Notify() => Changed.InvokeAsync(Items.Select(x => x.Id).ToArray());
+}

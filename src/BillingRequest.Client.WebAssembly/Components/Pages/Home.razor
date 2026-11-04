@@ -1,0 +1,100 @@
+@page "/"
+@page "/list"
+@inject BillingApi Api
+@inject ExportDownloads ExportDownloads
+<SectionContent SectionName="Title">Form List</SectionContent>
+<SectionContent SectionName="Actions">
+    @if (CanCreate) { <li class="side-nav__item"><a href="formeditor/form/0" class="side-nav__link"><i class="fas fa-plus side-nav__icon"></i><span>Add New Form</span></a></li> }
+    @if (CanPost) { <li class="side-nav__item"><a href="post" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i><span>Post List</span></a></li> }
+    @if (CanEmail) { <li class="side-nav__item"><a href="email" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i><span>Email List</span></a></li> }
+    <li class="side-nav__item"><a href="rulelist" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i><span>Rule List</span></a></li>
+    <li class="side-nav__item"><a href="reporting" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i><span>Reporting</span></a></li>
+    @if (CanExport) {
+    <li class="side-nav__item"><button class="side-nav__button" disabled="@Busy" @onclick="Export"><i class="fas fa-download side-nav__icon"></i><span>Export Excel</span></button></li>
+    <li class="side-nav__item"><button class="side-nav__button" @onclick='() => OpenReExport("csv")'><i class="fas fa-history side-nav__icon"></i><span>Revert CSV Export</span></button></li>
+    <li class="side-nav__item"><button class="side-nav__button" @onclick='() => OpenReExport("xlsx")'><i class="fas fa-history side-nav__icon"></i><span>Revert Excel Export</span></button></li>
+    <li class="side-nav__item"><button class="side-nav__button" disabled="@Busy" @onclick="ExternalLoad"><i class="fas fa-cloud-download-alt side-nav__icon"></i><span>Load</span></button></li>
+    }
+    <li class="side-nav__item"><button class="side-nav__button" disabled="@Busy" @onclick="() => Load()"><i class="fas fa-sync side-nav__icon"></i><span>Refresh table</span></button></li>
+</SectionContent>
+<PageTitle>Form List</PageTitle>
+@if (Error != null) { <div class="notice error" role="alert">@Error</div> }
+@if (Message != null) { <div class="notice success" role="status">@Message</div> }
+@if (Download != null) { <div class="notice"><a href="@Download">Download Excel export</a></div> }
+@foreach (var batch in Downloads) { <div class="notice"><a href="downloads/exports/@batch.Id">@batch.FileName</a></div> }
+@if (Downloads.Count > 1) { <div class="notice" role="status">If your browser downloads only one file, use the links above to download the remaining company files.</div> }
+<div class="legacy-list">
+<div class="table">
+    <div class="table__tr-th"><div class="table__td--cust-name"><ResponsibleFilter Items="Items" Available="ResponsibleOptions" IncludeOther="HasOtherResponsible" Selected="Responsibles" SelectedChanged="ResponsibleChanged" Opening="LoadResponsibleOptions" /></div></div>
+    <div class="table__tr-th">
+    @for (var i = 0; i < Columns.Length; i++) { var index = i; <div class="@Widths[i]"><input type="text" class="input input__len" placeholder="@Placeholders[i]" aria-label="@Placeholders[i]" value="@Filters[index]" @oninput="e => FilterChanged(index, e)" /></div> }
+    <div class="table__td--edit"></div>@if (CanExport) { <div class="table__td--export"></div> }
+    </div>
+    <div class="table__tr-th">
+    @for (var i = 0; i < Columns.Length; i++) { var index = i; <div class="@Widths[i]"><button class="sort-heading" @onclick="() => Sort(index)">@Columns[i] @if (SortColumn == index) { <i class="fas @(Descending ? "fa-chevron-down" : "fa-chevron-up") table__icon"></i> }</button></div> }
+    <div class="table__td--edit">Edit/View</div>@if (CanExport) { <div class="table__td--export"><label><input type="checkbox" aria-label="Export all displayed forms" checked="@AllSelected" @onchange="ToggleAll" /> Export</label></div> }
+    </div>
+    <div class="template-items">
+    @if (Busy) { <div class="notice" role="status">Loading...</div> }
+    @foreach (var item in Visible) {
+        <div class="table__tr-tb" @key="item.Id">
+        @for (var i = 0; i < Columns.Length; i++) { <div class="@Widths[i]">@if (i == 1 && !string.IsNullOrWhiteSpace(item.DocumentNumber)) { <a href="downloads/invoices/@item.Id/document" target="_blank" rel="noopener noreferrer">@item.DocumentNumber</a> } else { @Value(item, i) }</div> }
+        <div class="table__td--edit"><a class="@(Editable(item) ? "table__td--edit-dif--a" : "table__td--edit-view--a")" href="formeditor/form/@item.Number"><i class="@(Editable(item) ? "fas fa-pencil-alt table__edit-icon" : "far fa-eye table__view-icon")"></i><span>@(Editable(item) ? "Edit" : "View")</span></a></div>
+        @if (CanExport) { <div class="table__td--export--tb">@if (item.Status == RequestStatus.Submitted) { <input type="checkbox" aria-label="Export @item.Name" checked="@Selected.Contains(item.Id)" @onchange="e => Toggle(item.Id, e.Value is true)" /> }</div> }
+        </div>
+    }
+    </div>
+    <div class="table__tr-footer"><span>Items per page: <select aria-label="Items per page" @bind="PageSize" @bind:after="PageSizeChanged"><option>50</option><option>100</option><option>150</option><option>500</option></select> | @(Total == 0 ? 0 : (Page - 1) * PageSize + 1) - @Math.Min(Page * PageSize, Total) of @Total</span><button aria-label="Previous page" class="page-left" disabled="@(Page == 1 || Busy)" @onclick="PreviousPage"><i class="fas fa-chevron-left"></i></button><button aria-label="Next page" class="page-right" disabled="@(Page * PageSize >= Total || Busy)" @onclick="NextPage"><i class="fas fa-chevron-right"></i></button></div>
+</div>
+</div>
+@if (ExportHistory) { <ReExportDialog Format="@ReExportFormat" Closed="() => ExportHistory = false" Completed="ReExportComplete" /> }
+@code {
+    private static readonly string[] Columns = ["ID", "Doc. No", "Form Name", "Customer Name", "Period", "Deadline", "Status", "InvoiceType"];
+    private static readonly string[] Placeholders = ["ID...", "Filter Doc...", "Filter Form Name...", "Filter Customer Name...", "Filter Period...", "Filter Deadline...", "Filter Status...", "Filter InvoiceType..."];
+    private static readonly string[] Widths = ["table__td--id", "table__td--doc-name", "table__td--form-name", "table__td--cust-name", "table__td--period", "table__td--alert-date", "table__td--status", "table__td--status"];
+    private readonly string[] Filters = new string[8];
+    private readonly HashSet<int> Selected = [];
+    private readonly Dictionary<int,long> SelectedVersions = [];
+    private List<InvoiceSummary> Items = [];
+    private HashSet<string>? Responsibles;
+    private List<ResponsiblePerson> ResponsibleOptions = [];
+    private bool HasOtherResponsible;
+    private string ReExportFormat = "xlsx";
+    private void OpenReExport(string format) { ReExportFormat = format; ExportHistory = true; }
+    private async Task ReExportComplete(string? path) { ExportHistory = false; Downloads = []; Download = path; await Load(); if(path!=null)await StartDownloads([path]); }
+    private async Task StartDownloads(IEnumerable<string> paths) { if(!await ExportDownloads.Start(paths)) Error="Export saved. Automatic download failed; use the download link above."; }
+    private string? Error, Download, Message;
+    private List<ExportBatchDto> Downloads = [];
+    private UserRole Role = UserRole.Dispatch;
+    private bool CanCreate => UiAuthorization.CanCreate(Role);
+    private bool CanPost => UiAuthorization.CanPost(Role);
+    private bool CanEmail => UiAuthorization.CanEmail(Role);
+    private bool Busy, CanExport, ExportHistory;
+    private int Page = 1, PageSize = 50, SortColumn, Total, LoadRevision;
+    private bool Descending = true;
+    private bool Editable(InvoiceSummary x) => CanCreate && x.Status is RequestStatus.Created or RequestStatus.Reverted;
+    private static string Value(InvoiceSummary x, int col) => col switch { 0 => x.Number.ToString(), 1 => x.DocumentNumber, 2 => x.Name, 3 => x.CustomerName, 4 => x.Period, 5 => x.InvoiceDeadline?.ToString("yyyy-MM-dd") ?? "", 6 => BillingApi.Status(x.Status), 7 => x.InvoiceType, _ => "" };
+    private IEnumerable<InvoiceSummary> Visible => Items;
+    private bool AllSelected => Visible.Any(x => x.Status == RequestStatus.Submitted) && Visible.Where(x => x.Status == RequestStatus.Submitted).All(x => Selected.Contains(x.Id));
+    private void Toggle(int id, bool selected) { if (selected) { Selected.Add(id); var item=Items.FirstOrDefault(x=>x.Id==id); if(item!=null)SelectedVersions[id]=item.Version; } else { Selected.Remove(id); SelectedVersions.Remove(id); } }
+    private void ToggleAll(ChangeEventArgs e) { foreach (var item in Visible.Where(x => x.Status == RequestStatus.Submitted)) Toggle(item.Id, e.Value is true); }
+    private async Task ResetPage() { Page = 1; await Load(); }
+    private async Task Sort(int col) { Descending = SortColumn == col ? !Descending : false; SortColumn = col; Page = 1; await Load(); }
+    private async Task FilterChanged(int index, ChangeEventArgs e) { Filters[index] = e.Value?.ToString() ?? ""; var revision=++LoadRevision; await Task.Delay(300); if(revision==LoadRevision){Page=1;await Load(revision);} }
+    private async Task PageSizeChanged(){Page=1;await Load();}
+    private async Task PreviousPage(){if(Page<=1)return;Page--;await Load();}
+    private async Task NextPage(){if(Page*PageSize>=Total)return;Page++;await Load();}
+    protected override async Task OnInitializedAsync()
+    {
+        try { var sessionTask=Api.Get<SessionDto>("session"); var loadTask=Load(); Role = (await sessionTask).Role; CanExport = UiAuthorization.CanExport(Role); await loadTask; }
+        catch (HttpRequestException e) { Error = e.Message; }
+    }
+    private string ColumnFilters(){var names=new[]{"number","documentNumber","name","customer","period","deadline","statusText","invoiceType"};return string.Join("",Enumerable.Range(0,8).Where(i=>!string.IsNullOrWhiteSpace(Filters[i])).Select(i=>$"&{names[i]}={Uri.EscapeDataString(Filters[i])}"));}
+    private string Query(int page,int pageSize){var responsible=Responsibles is null?"":$"&responsibleFilter=true&responsible={Uri.EscapeDataString(string.Join('|',Responsibles.Where(x=>x.Length>0)))}&responsibleOther={Responsibles.Contains("").ToString().ToLowerInvariant()}";return $"invoices?page={page}&pageSize={pageSize}&sortColumn={SortColumn}&descending={Descending}{ColumnFilters()}{responsible}";}
+    private async Task Load(int? expectedRevision=null) { var revision=expectedRevision??++LoadRevision; Busy = true; Error = null; try { var result=await Api.Get<PagedResult<InvoiceSummary>>(Query(Page,PageSize)); if(revision!=LoadRevision)return; Items=result.Items.ToList();Total=result.Total; } catch (HttpRequestException e) { if(revision==LoadRevision)Error = e.Message; } finally { if(revision==LoadRevision)Busy = false; } }
+    private async Task LoadResponsibleOptions(){try{var result=await Api.Get<ResponsibleFilterOptions>($"invoice-responsibles?x=1{ColumnFilters()}");ResponsibleOptions=result.People.ToList();HasOtherResponsible=result.HasOther;}catch(HttpRequestException e){Error=e.Message;}}
+    private async Task ResponsibleChanged(HashSet<string>? selected){Responsibles=selected;Page=1;await Load();}
+    private async Task Export() { Error = null; Busy = true; Download = null; Downloads = []; try { Downloads = await Api.Post<List<ExportBatchDto>>("exports/multiple", new ExportRequest(Selected.Where(SelectedVersions.ContainsKey).Select(id => new ExportSelection(id,SelectedVersions[id])).ToArray())); Selected.Clear();SelectedVersions.Clear();await Load(); await StartDownloads(Downloads.Select(x=>$"downloads/exports/{x.Id}")); } catch (HttpRequestException e) { Error = e.Message; } finally { Busy = false; } }
+    private async Task ExternalLoad() { Busy = true; Error = null; Message = null; try { var result = await Api.Post<IntegrationRunDetails>("external-operations/load", new { }); Message = result.Run.Message; await Load(); } catch (HttpRequestException e) { Error = e.Message; } finally { Busy = false; } }
+}
+

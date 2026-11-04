@@ -1,0 +1,6 @@
+namespace BillingRequest.Domain;
+public static partial class NavisionExportPolicy
+{
+    public static readonly string[] Columns = ["Document_Type", "No_Series", "Document_No", "Inv_fromSelf_Inv", "External_Document_No", "Sell_to_CustomerNo", "Bill_to_CustomerNo", "Email", "Ship_to_Code", "Language_Code", "Bank_No", "Posting_Description", "HeaderText", "OriginalDocumentNo", "OriginalDocumentNoLegacy", "PeriodicalSettlement", "ServicePeriod_Start", "ServicePeriod_End", "PostingDate", "DocumentDate", "VATDate", "DueDate", "ShipmentDate", "ShipmentMethodCode", "CurrencyCode", "CurrencyFactor", "ReasonCode", "Vat_Currency_Factor", "DimensionCode1", "DimensionCode2", "DimensionCode3", "DimensionCode4", "DimensionCode5", "DimensionCode6", "DimensionCode7", "DimensionCode8", "Option", "Resource_Code", "Description", "Location_Code", "Quantity", "Unit_of_Measure_Code", "Tariff_No", "Unit_Price", "Line_Discount", "Unit_Price_Discount", "Gen__Prod__Posting_Group", "VAT_Prod__Posting_Group", "DimensionCode1_line", "DimensionCode2_line", "DimensionCode3_line", "DimensionCode4_line", "DimensionCode5_line", "DimensionCode6_line", "DimensionCode7_line", "DimensionCode8_line", "FA_Posting_Date", "Deppreciation_Book_Code", "Depr__until_FA_Posting_Date", "Duplicate_in_Depreciation_Book", "Use_Duplication_List", "VAT_Date"];
+}
+

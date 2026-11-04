@@ -1,0 +1,121 @@
+
+
+///////////// LOGO ///////////////
+.logo-holder {
+    display: flex;
+    align-items: center;
+}
+.logo {
+    height: 7.5rem;
+    width: 12.5rem;
+    margin-left: 2rem;
+    background-image: url('../assets/ps_header_logo.png');
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;  
+}
+
+///////////// LOGO FAILED ///////////////
+.logo-failed-1 {
+    height: 25rem;
+    width: 25rem;
+
+    background-image: url('../assets/inner_big.png');
+	background-position: center;
+	background-repeat: no-repeat;
+    background-size: contain;  
+    opacity: .4;
+}
+.logo-failed-2 {
+    height: 25rem;
+    width: 25rem;
+    
+    background-image: url('../assets/outer_big.png');
+	background-position: center;
+	background-repeat: no-repeat;
+    background-size: contain;  
+    
+}
+///////////// TITLE ///////////////
+
+.form-title {
+    font-family: inherit;
+    font-size: 2rem;
+    font-weight: 400;
+
+    
+}
+
+///////////// USER NAV ///////////////
+.user-nav {
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+
+    &__link {
+
+        text-decoration: none;
+        color:inherit;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    & > *:not(:last-child) {
+        padding: 0 2rem;
+        cursor: pointer;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        margin-right: 1rem;
+        user-select: none;
+    }
+    &__icon-box {
+        font-size: 2rem;
+        position: relative;
+    }
+
+    &__user-box {
+        font-size: 1.5rem;
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    &__icon {
+        font-size: 4rem;
+        margin-top:0.5rem;
+        height: 4.5rem;
+        width: 4.5rem;
+        fill: var(--color-primary);
+        
+    }
+
+    &__user-info {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        margin-right: 2rem;
+    }
+    &__name-text--dif {
+        color: var(--color-footer-3);
+    }
+}
+
+/////////// SPINNER ///////////
+
+.testa {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 100vh;
+    width: 100vw;
+}
+
+.main-icon {
+    font-size: 2.5rem;
+    padding-right: 1.5rem;
+    cursor: pointer;
+    border-right: 1px solid black;
+}

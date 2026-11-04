@@ -1,0 +1,26 @@
+@page "/developer/generation-runs"
+@inject BillingApi Api
+<SectionContent SectionName="Title">Rule generálások</SectionContent>
+<SectionContent SectionName="Actions"><li class="side-nav__item"><a href="list" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i><span>Form List</span></a></li></SectionContent>
+<PageTitle>Rule generálások</PageTitle>
+<div class="developer-page">
+<div class="page-heading"><div><h1>Rule generálások</h1><p>Automatikus és kézi generálási futások, eredmények és hibák.</p></div><button disabled="@Busy" @onclick="Load">Frissítés</button></div>
+@if (Error != null) { <div class="notice error" role="alert">@Error</div> }
+<section class="card"><div class="table-wrap"><table><thead><tr><th>Indult</th><th>Befejeződött</th><th>Nap</th><th>Indítás</th><th>Felhasználó</th><th>Állapot</th><th>Generált számlák</th><th>Hiba</th></tr></thead><tbody>
+@foreach (var run in Runs)
+{
+    <tr><td>@Local(run.StartedAt)</td><td>@(run.CompletedAt == null ? "–" : Local(run.CompletedAt.Value))</td><td>@run.AsOf.ToString("yyyy-MM-dd")</td><td>@Trigger(run.Trigger)</td><td>@run.Actor</td><td class="@StatusClass(run.Status)">@Status(run.Status)</td><td>@run.GeneratedCount</td><td class="generation-error">@(string.IsNullOrWhiteSpace(run.Error) ? "–" : run.Error)</td></tr>
+}
+</tbody></table></div>@if (Runs.Count == 0) { <p>Még nincs rögzített generálási futás.</p> }</section>
+</div>
+@code {
+    private List<GenerationRunDto> Runs = [];
+    private string? Error;
+    private bool Busy;
+    protected override async Task OnInitializedAsync() { try { var session = await Api.Get<SessionDto>("session"); if (session.Role != UserRole.Developer) { Error = "Developer jogosultság szükséges."; return; } await Load(); } catch (HttpRequestException e) { Error = e.Message; } }
+    private async Task Load() { Busy = true; Error = null; try { Runs = await Api.Get<List<GenerationRunDto>>("developer/generation-runs?count=200"); } catch (HttpRequestException e) { Error = e.Message; } finally { Busy = false; } }
+    private static string Local(DateTimeOffset value) => TimeZoneInfo.ConvertTimeBySystemTimeZoneId(value, "Europe/Budapest").ToString("yyyy-MM-dd HH:mm:ss");
+    private static string Trigger(string value) => value == "Scheduled" ? "Automatikus" : value == "Manual" ? "Kézi" : value;
+    private static string Status(GenerationRunStatus value) => value switch { GenerationRunStatus.Running => "Fut", GenerationRunStatus.Succeeded => "Sikeres", GenerationRunStatus.Failed => "Sikertelen", GenerationRunStatus.Skipped => "Kihagyva", GenerationRunStatus.CompletedWithErrors => "Részhibás", _ => value.ToString() };
+    private static string StatusClass(GenerationRunStatus value) => value switch { GenerationRunStatus.Succeeded => "status-succeeded", GenerationRunStatus.Failed => "status-failed", GenerationRunStatus.CompletedWithErrors => "status-warning", _ => "" };
+}

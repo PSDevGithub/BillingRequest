@@ -1,0 +1,427 @@
+@page "/invoices/new"
+@page "/invoices/{Id:int}"
+@page "/formeditor/form/{Number:int}"
+@inject BillingApi Api
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+<NavigationLock ConfirmExternalNavigation="@IsDirty" OnBeforeInternalNavigation="BeforeNavigation" />
+<PageTitle>@(Id == null ? "New Form" : Input.Name)</PageTitle>
+<SectionContent SectionName="Title">@(Id == null ? "New Form" : Input.Name)</SectionContent>
+<SectionContent SectionName="Actions">
+<li class="side-nav__item"><a href="list" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i><span>Form List</span></a></li>
+<li class="side-nav__item"><a href="rulelist" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i><span>Rule List</span></a></li>
+@if (Invoice != null && Editable && Invoice.Status == RequestStatus.Created && Invoice.RuleId == null) { <li class="side-nav__item"><button class="side-nav__button" @onclick='() => Dialog = "Delete"'><i class="fas fa-trash side-nav__icon"></i><span>Delete</span></button></li> }
+@if (Editable) { <li class="side-nav__item"><button class="side-nav__button" disabled="@Busy" @onclick="ValidateAndSave"><i class="fas fa-save side-nav__icon"></i><span>Save</span></button></li> }
+@if (Invoice != null) {
+@if (CanCreate) { <li class="side-nav__item"><button class="side-nav__button" disabled="@Busy" @onclick="OpenCopy"><i class="far fa-copy side-nav__icon"></i><span>Save As</span></button></li> }
+@if (CanApprove && Invoice.Status == RequestStatus.Created) { <li class="side-nav__item"><button class="side-nav__button" disabled="@Busy" @onclick="() => BeginTransition(RequestStatus.Approved)"><i class="fas fa-check side-nav__icon"></i><span>Approve</span></button></li> }
+@if (CanApprove && Invoice.Status == RequestStatus.Approved) { <li class="side-nav__item"><button class="side-nav__button" disabled="@Busy" @onclick="() => BeginTransition(RequestStatus.Submitted)"><i class="fas fa-check side-nav__icon"></i><span>Submit</span></button></li> }
+@if ((CanApprove && Invoice.Status == RequestStatus.Approved) || (UserRolePolicy.IsAdministrator(Role) && Invoice.Status == RequestStatus.Submitted) || (CanCreate && Invoice.Status == RequestStatus.Reverted)) { <li class="side-nav__item"><button class="side-nav__button" @onclick='() => Dialog = "Modify Status"'><i class="fas fa-history side-nav__icon"></i><span>Modify Status</span></button></li> }
+<li class="side-nav__item"><button class="side-nav__button" @onclick="Print"><i class="fas fa-print side-nav__icon"></i><span>Print</span></button></li>
+}
+</SectionContent>
+@if (Error != null) { <div class="notice error" role="alert">@Error</div> }
+@if (Message != null) { <div class="notice success" role="status">@Message</div> }
+@if (Loaded) {
+<div class="legacy-form @(Editable ? "" : "form-readonly")">
+<EditForm EditContext="EditorContext" OnValidSubmit="SaveFromSubmit" OnInvalidSubmit="InvalidSubmit" FormName="invoice"><DataAnnotationsValidator /><ValidationSummary />
+@if (Invoice != null && CanCreate && Invoice.FormType == InvoiceFormType.Normal) { <div class="form-generator-actions">@if (CanCreateStorno) { <button type="button" class="plain-button" disabled="@Busy" @onclick='()=>Dialog="Create Storno and New Form"'>Create Storno and New Form</button><button type="button" class="plain-button" disabled="@Busy" @onclick='()=>Dialog="Create Storno Request"'>Create Storno Request</button> }<a class="plain-button" href="ruleeditor/form/@Invoice.Number">Generate rule from this billing</a></div> }
+<span class="basicTitle">Vendor &amp; Form</span>
+<div class="StatusHolderContainer"><input class="statusholder" aria-label="Status" value="@BillingApi.Status(Invoice?.Status ?? RequestStatus.Created)" readonly /><label class="input__label">Status</label></div>
+<div class="basicHolder form-header-fields"><div class="basicHolder__row">
+<fieldset class="fieldset-inline" disabled="@(Busy || !Editable)">
+<LegacyField Label="Vendor Name" Width="vendor"><InputSelect class="input" aria-label="Vendor Name" @bind-Value="Input.Company"><option value="HU_PS">ProcessSolutions</option><option value="HU_AAPS">AAPS</option><option value="HU_TSPS">TSPS</option></InputSelect></LegacyField>
+<LegacyField Label="Form Name" Width="form-name"><InputText class="input" aria-label="Form Name" @bind-Value="Input.Name" /><ValidationMessage For="@(() => Input.Name)" /></LegacyField>
+</fieldset>
+@if (!string.IsNullOrEmpty(Invoice?.DocumentNumber)) { <LegacyField Label="Document Number" CssClass="readonly-field"><span class="readonly-value" aria-label="Document Number">@Invoice.DocumentNumber</span></LegacyField> }
+@if (!string.IsNullOrEmpty(Invoice?.ExternalId)) { <LegacyField Label="Export Name" Width="export-name" CssClass="readonly-field"><span class="readonly-value" aria-label="Export Name">@Invoice.ExternalId</span></LegacyField> }
+@if (Invoice != null) { <LegacyField Label="Created by" CssClass="readonly-field"><span class="readonly-value" aria-label="Created by">@Invoice.CreatedByName</span></LegacyField> }
+@if (Invoice?.RuleId != null) {
+<div class="checkboxHolder checkboxHolder__inline"><label class="lbl-checkbox" for="not-invoiced">Not invoiced</label><input class="tgl tgl-light" id="not-invoiced" type="checkbox" checked="@(Invoice.Status == RequestStatus.NotInvoiced)" disabled="@(Busy || !CanToggleNotInvoiced)" @onchange="ToggleNotInvoiced" /><label class="tgl-btn" for="not-invoiced"></label></div>
+<LegacyField Label="Parent rule" Width="parent-rule"><a class="parent-rule-link" href="ruleeditor/rule/@Invoice.ParentRuleNumber">@Invoice.ParentRuleNumber - @Invoice.ParentRuleName</a></LegacyField>
+}
+</div></div>
+<fieldset disabled="@(Busy || !Editable)">
+<span class="basicTitle">Invoice header - Customer</span>
+<div class="basicHolder customer-section"><div class="basicHolder__row customer-data-row">
+<LegacyField Label="Registered Name" Width="registered-name"><LegacyLookup Kind="MasterDataKind.Customer" Company="@Input.Company" Value="@Input.CustomerName" Label="Registered Name" Selected="SelectCustomer" /><ValidationMessage For="@(() => Input.CustomerCode)" /><ValidationMessage For="@(() => Input.CustomerName)" /></LegacyField>
+<LegacyField Label="Registered address" Width="registered-adr"><span class="readonly-value" aria-label="Registered address">@Input.RegisteredAddress</span></LegacyField>
+<LegacyField Label="Post Code" Width="posting"><span class="readonly-value" aria-label="Registered Post Code">@Input.RegisteredPostCode</span></LegacyField>
+<LegacyField Label="TAX number" Width="taxnumber"><span class="readonly-value" aria-label="TAX number">@Input.VatNumber</span></LegacyField>
+<LegacyField Label="EU / Third State TAX number" Width="taxnumbereu"><span class="readonly-value" aria-label="EU / Third State TAX number">@Input.EuVatNumber</span></LegacyField>
+<LegacyField Label="Lang. Code" Width="language"><span class="readonly-value" aria-label="Lang. Code">@Input.LanguageCode</span></LegacyField>
+<LegacyField Label="VAT Post. Group" Width="postgroup"><span class="readonly-value" aria-label="VAT Post. Group">@Input.VatPostingGroup</span></LegacyField>
+</div>
+<div class="basicHolder__row"><div class="checkboxHolder"><label class="lbl-checkbox" for="send-by-post">Send by Post</label><InputCheckbox class="tgl tgl-light" id="send-by-post" aria-label="Send by Post" @bind-Value="Input.SendByPost"/><label class="tgl-btn" for="send-by-post"></label></div></div>
+@if (Input.SendByPost) { <div class="basicHolder__row">
+<LegacyField Label="Recipient" Width="recipient"><InputText class="input" aria-label="Recipient" @bind-Value="Input.RecipientName" /></LegacyField>
+<LegacyField Label="Recipient Person" Width="recipientper"><InputText class="input" aria-label="Recipient Person" @bind-Value="Input.RecipientPerson" /></LegacyField>
+<LegacyField Label="Country" Width="country"><InputText class="input" aria-label="Country" @bind-Value="Input.PostalCountry" /></LegacyField>
+<LegacyField Label="Post Code" Width="postcode"><InputText class="input" aria-label="Post Code" @bind-Value="Input.PostalCode" /></LegacyField>
+<LegacyField Label="City" Width="city"><InputText class="input" aria-label="City" @bind-Value="Input.PostalCity" /></LegacyField>
+<LegacyField Label="Address" Width="adr"><InputText class="input" aria-label="Address" @bind-Value="Input.PostalAddress" /></LegacyField>
+</div> }
+@if (Input.SendByPost && Invoice == null) { <DraftAttachmentsPanel SetId="DraftSetId" Changed="DraftsChanged" /> }
+@if (Invoice != null && Input.SendByPost) { <AttachmentsPanel InvoiceId="Invoice.Id" Version="Invoice.Version" Editable="Editable" Changed="ReloadInvoice" /> }
+<div class="basicHolder__row central-email-toggle"><div class="checkboxHolder"><label class="lbl-checkbox" for="send-email-centrally">Send Email Centrally</label><InputCheckbox class="tgl tgl-light" id="send-email-centrally" aria-label="Send Email Centrally" @bind-Value="Input.SendEmailCentrally"/><label class="tgl-btn" for="send-email-centrally"></label></div></div>
+@if (Input.SendEmailCentrally) { <div class="email-list-container"><div class="email-list">@foreach(var address in Emails){<div class="email-item"><span>@address</span><button type="button" class="icon-action danger" aria-label="Remove @address" @onclick="()=>RemoveEmail(address)"><i class="fas fa-times"></i></button></div>}</div><div class="email-input-row"><div class="email-input"><input class="input email-input-field" aria-label="Email address" placeholder="Email address" @bind="EmailDraft"/><button type="button" class="icon-action add-email-icon" aria-label="Add email address" @onclick="AddEmail"><i class="fas fa-plus"></i></button></div><div class="email-char-counter">@Input.RecipientEmail.Length / 500</div></div></div> }
+</div>
+@if (Invoice?.Storno is { ConnectedForms.Count: > 0 } correction) { <span class="basicTitle">Connected forms</span><div class="basicHolder connected-form-list">@foreach(var connected in correction.ConnectedForms){<div class="connected-form"><span>@connected.FormType</span><a href="formeditor/form/@connected.Number">@connected.Name</a></div>}</div> }
+<span class="basicTitle">Invoice header - Billing details</span>
+<div class="basicHolder billing-details">
+<div class="basicHolder__row basicHolder__row--date">
+<LegacyField Label="Invoice Date" Width="invdate"><LegacyDateInput Label="Invoice Date" Value="Input.InvoiceDate" Disabled="true" /></LegacyField>
+<LegacyField Label="Performance Date (VAT Date)" Width="perfm" CssClass="@(Similar && !Input.PeriodicSettlement ? "billing-field-similar" : "")">@if (Similar && !Input.PeriodicSettlement && (Invoice == null || Invoice.Status == RequestStatus.Created)) { <div class="input__similar">Similar form exist with these settings!</div> }<LegacyDateInput Label="Performance Date (VAT Date)" Value="@(Input.PeriodicSettlement ? Totals?.PerformanceDate : Input.PerformanceDate ?? Totals?.PerformanceDate)" ValueChanged="PerformanceDateChanged" Disabled="@Input.PeriodicSettlement" CssClass="@(Similar && !Input.PeriodicSettlement ? "input--similar" : "")" /></LegacyField>
+<LegacyField Label="Invoice Deadline" Width="periodlast"><LegacyDateInput Label="Invoice Deadline" Value="Input.InvoiceDeadline" Disabled="true" /></LegacyField>
+</div>
+<div class="basicHolder__row basicHolder__row--period">
+<div class="checkboxHolder periodic-settlement"><label class="lbl-checkbox" for="fixed-due-date">Fixed Due Date</label><input class="tgl tgl-light" id="fixed-due-date" type="checkbox" aria-label="Fixed Due Date" checked="@HasFixedDueDate" @onchange="FixedDueDateChanged"/><label class="tgl-btn" for="fixed-due-date"></label></div>
+@if (!HasFixedDueDate) { <LegacyField Label="Payment Term" Width="payment"><LegacyLookup Kind="MasterDataKind.PaymentTerm" Company="@Input.Company" Label="Payment Term" Value="@Input.PaymentTermCode" Selected="SelectPaymentTerm" /><ValidationMessage For="@(() => Input.PaymentTermCode)" /></LegacyField> }
+<LegacyField Label="Due Date" Width="due"><LegacyDateInput Label="Due Date" Value="@(Input.FixedDueDate ?? Totals?.DueDate)" ValueChanged="DueDateChanged" Disabled="@(!HasFixedDueDate)" /></LegacyField>
+</div>
+<div class="basicHolder__row basicHolder__row--period">
+<div class="checkboxHolder periodic-settlement"><label class="lbl-checkbox" for="periodic-settlement">Periodic Settlement</label><InputCheckbox class="tgl tgl-light" id="periodic-settlement" aria-label="Periodic Settlement" @bind-Value="Input.PeriodicSettlement" @bind-Value:after="PeriodicSettlementChanged"/><label class="tgl-btn" for="periodic-settlement"></label></div>
+@if (!Input.PeriodicSettlement) { <LegacyField Label="Description" Width="periodcom"><InputText class="input" aria-label="Service period description" placeholder="Description" @bind-Value="Input.ServiceDescription" /></LegacyField> }
+else { <LegacyField Label="Service Period Start Date" Width="periodfrom" CssClass="@(Input.PeriodStart is null ? "billing-field-error" : Similar ? "billing-field-similar" : "")">@if (Similar && (Invoice == null || Invoice.Status == RequestStatus.Created)) { <div class="input__similar">Similar form exist with these settings!</div> }<LegacyDateInput Label="Service Period Start Date" Value="Input.PeriodStart" ValueChanged="PeriodStartChanged" Required="true" Error="Service Period Start Date required!" CssClass="@(Similar ? "input--similar" : "")" /></LegacyField><LegacyField Label="Service Period End Date" Width="periodto" CssClass="@(Input.PeriodEnd is null ? "billing-field-error" : Similar ? "billing-field-similar" : "")"><LegacyDateInput Label="Service Period End Date" Value="Input.PeriodEnd" ValueChanged="PeriodEndChanged" Required="true" Error="Service Period End Date required!" CssClass="@(Similar ? "input--similar" : "")" /></LegacyField> }
+</div>
+<div class="basicHolder__row"><LegacyField Label="Other Information (printed on the invoice layout)" Width="otherinfo"><InputText class="input" aria-label="Other Information (printed on the invoice layout)" placeholder="Other Information (printed on the invoice layout)" @bind-Value="Input.HeaderText" /></LegacyField></div>
+<div class="basicHolder__row">
+<LegacyField Label="Invoicing Currency" Width="invcurr"><InputSelect class="input input-select-legacy" aria-label="Invoicing Currency" @bind-Value="Input.Currency" @bind-Value:after="Quote">@foreach (var c in Lookups.Currencies) { <option>@c</option> }</InputSelect></LegacyField>
+<LegacyField Label="Agreement Currency" Width="invagr"><InputSelect class="input input-select-legacy" aria-label="Agreement Currency" @bind-Value="Input.AgreementCurrency" @bind-Value:after="Quote">@foreach (var c in Lookups.Currencies) { <option>@c</option> }</InputSelect></LegacyField>
+<LegacyField Label="Currency Rate" Width="invrate">@if(Input.Currency==Input.AgreementCurrency){<input class="input" aria-label="Currency Rate" placeholder="Currency Rate" value="" readonly/>}else{<InputNumber class="input" aria-label="Currency Rate" placeholder="Currency Rate" @bind-Value="Input.ExchangeRate" @bind-Value:after="AutoPreview" />}<ValidationMessage For="@(() => Input.ExchangeRate)" /></LegacyField>
+</div>
+<div class="basicHolder__row"><LegacyField Label="Comment (not printed on the invoice layout)" Width="otherinfo"><InputText class="input" aria-label="Comment (not printed on the invoice layout)" placeholder="Comment (not printed on the invoice layout)" @bind-Value="Input.Comment" /></LegacyField></div>
+</div>
+<span class="basicTitle">Invoice body - items</span>
+<ValidationMessage For="@(() => Input.Lines)" />
+<div class="basicHolder invoice-items">
+@foreach (var line in Input.Lines) {
+<div class="basicHolder__row line-item" @key="line">
+<LegacyField Label="Line Type" Width="linetype"><InputSelect class="input" aria-label="Line Type" @bind-Value="line.Kind" @bind-Value:after="AutoPreview"><option value="Normal">normal</option><option value="OutOfPocket">out of pocket</option><option value="OtherFee">other fee</option><option value="Damages">damages</option><option value="Advance">advance payment</option></InputSelect></LegacyField>
+<LegacyField Label="Admin Cost (%)" Width="admincp"><InputNumber class="input" aria-label="Admin Cost (%)" @bind-Value="line.AdminPercent" @bind-Value:after="AutoPreview" /><ValidationMessage For="@(() => line.AdminPercent)" /></LegacyField>
+<LegacyField Label="Job Number" Width="jobno"><LegacyLookup Kind="MasterDataKind.Job" Company="@Input.Company" Label="Job Number" Value="@line.JobNumber" Selected="x => SelectJob(line, x)" /><ValidationMessage For="@(() => line.JobNumber)" /></LegacyField>
+@if (HasNchJob) { <LegacyField Label="Budget Code" Width="jobno"><LegacyLookup Kind="MasterDataKind.Budget" Company="HU_PS" Label="Budget Code" Value="@line.BudgetCode" Disabled="@(!IsNch(line))" Selected="x => SelectBudget(line, x)" /></LegacyField> }
+<LegacyField Label="No." Width="rescode"><LegacyLookup Kind="MasterDataKind.Resource" Company="@Input.Company" Label="Resource Code" Value="@(line.ResourceCode == 0 ? "" : line.ResourceCode.ToString())" Selected="x => SelectResource(line, x)" /><ValidationMessage For="@(() => line.ResourceCode)" /></LegacyField>
+<LegacyField Label="Merge" Width="merge"><InputNumber class="input" aria-label="Merge" @bind-Value="line.MergeGroup" /><ValidationMessage For="@(() => line.MergeGroup)" /></LegacyField>
+<LegacyField Label="@($"Description ({line.Description?.Length ?? 0} / 50)")" Width="descr" CssClass="description-field">@if ((line.Description?.Length ?? 0) > 50) { <div class="description-warning">Description is longer than 50 charachters!</div> }<InputTextArea class="input item-description" aria-label="Item Description" @bind-Value="line.Description" /><ValidationMessage For="@(() => line.Description)" /></LegacyField>
+<LegacyField Label="Measure" Width="meas"><LegacyLookup Kind="MasterDataKind.Unit" Company="HU_PS" Label="Measure" Value="@line.Unit" Selected="x => SelectMeasure(line, x)" /><ValidationMessage For="@(() => line.Unit)" /></LegacyField>
+<LegacyField Label="OIC" Width="oic"><InputSelect class="input" aria-label="Original Invoice Currency" @bind-Value="line.Currency" @bind-Value:after="() => QuoteLine(line)"><option value="">@Input.AgreementCurrency</option>@foreach (var c in Lookups.Currencies) { <option>@c</option> }</InputSelect><ValidationMessage For="@(() => line.Currency)" /></LegacyField>
+<LegacyField Label="VAT Code" Width="vat"><LegacyLookup Kind="MasterDataKind.VatCode" Company="@Input.Company" Label="VAT Code" Value="@line.VatCode" Selected="x => SelectVat(line, x)" /><ValidationMessage For="@(() => line.VatCode)" /><ValidationMessage For="@(() => line.VatPercent)" /></LegacyField>
+<LegacyField Label="Quantity" Width="quan"><InputNumber class="input" aria-label="Quantity" @bind-Value="line.Quantity" @bind-Value:after="AutoPreview" /><ValidationMessage For="@(() => line.Quantity)" /></LegacyField>
+<LegacyField Label="Unit Price" Width="unitp"><InputNumber class="input right" aria-label="Unit Price" @bind-Value="line.UnitPrice" @bind-Value:after="AutoPreview" /><ValidationMessage For="@(() => line.UnitPrice)" /></LegacyField>
+<LegacyField Label="Net Amount" Width="netam"><input class="input right" aria-label="Net Amount" value="@LineValue(line, LineAmountKind.Net)" readonly /></LegacyField>
+<LegacyField Label="Conv. Net" Width="convnet"><input class="input right" aria-label="Converted Net Amount" value="@LineValue(line, LineAmountKind.ConvertedNet)" readonly /></LegacyField>
+<LegacyField Label="Gross Amo." Width="grossam"><input class="input right" aria-label="Gross Amount" value="@LineValue(line, LineAmountKind.Gross)" readonly /></LegacyField>
+<button type="button" class="icon-action danger" aria-label="Remove item" @onclick="() => RemoveLine(line)"><i class="fas fa-times"></i></button>
+</div>
+}
+<div class="line-controls"><button type="button" class="icon-action" aria-label="Add item" @onclick="AddLine"><i class="fas fa-plus"></i></button></div>
+<div class="basicHolder__row basicHolder__row--admin">
+<LegacyField Label="Admin Merge" Width="adminMerge"><InputNumber class="input" aria-label="Admin Merge" @bind-Value="Input.AdminMergeGroup" /><ValidationMessage For="@(() => Input.AdminMergeGroup)" /></LegacyField>
+<LegacyField Label="Default Admin VAT" Width="admindef"><LegacyLookup Kind="MasterDataKind.VatCode" Company="@Input.Company" Label="Admin VAT Code" Value="@Input.AdminVatCode" Selected="SelectAdminVat" /></LegacyField>
+<LegacyField Label="@($"Conv. A. Cost ({Input.Currency})")" Width="adminconv"><span class="readonly-value right">@Totals?.AdminNet.ToString("N2")</span></LegacyField>
+<LegacyField Label="@($"Gross A. Cost ({Input.Currency})")" Width="admingross"><span class="readonly-value right">@AdminGross.ToString("N2")</span></LegacyField>
+</div>
+</div>
+<span class="basicTitle">Admin fee calculator</span>
+<div class="AdminFeeCalculator basicHolder"><table><thead><tr><th></th><th>Job number</th><th>Budget Code</th><th>Resource</th><th class="right">Conv. A. Cost (@Input.Currency)</th><th>Merge</th></tr></thead><tbody>
+<tr><th>Admin cost</th><td></td><td></td><td></td><td class="right"><strong>@Totals?.AdminNet.ToString("N2")</strong></td><td></td></tr>
+@foreach (var fee in AdminFees) { <tr><td></td><td>@fee.JobNumber</td><td>@fee.BudgetCode</td><td>17</td><td class="right">@fee.Amount.ToString("N2")</td><td>@Input.AdminMergeGroup</td></tr> }
+</tbody></table></div>
+<span class="basicTitle">Fix admin fees</span>
+<div class="basicHolder">
+@foreach (var cost in Input.FixedAdminCosts) { <div class="basicHolder__row fixed-admin-row" @key="cost"><LegacyField Label="Line Type" Width="linetype"><span class="readonly-value">admincost</span></LegacyField><LegacyField Label="Job Number" Width="jobno"><LegacyLookup Kind="MasterDataKind.Job" Company="@Input.Company" Label="Admin Job Number" Value="@cost.JobNumber" Selected="x => SelectAdminJob(cost, x)" /><ValidationMessage For="@(() => cost.JobNumber)" /></LegacyField>@if (HasNchJob) { <LegacyField Label="Budget Code" Width="jobno"><LegacyLookup Kind="MasterDataKind.Budget" Company="HU_PS" Label="Admin Budget Code" Value="@cost.BudgetCode" Disabled="@(!IsNch(cost.JobNumber))" Selected="x => SelectAdminBudget(cost, x)" /></LegacyField> }<LegacyField Label="No." Width="rescode"><span class="readonly-value">17</span></LegacyField><LegacyField Label="@($"Net Amount ({Input.Currency})")" Width="unitp"><InputNumber class="input right" aria-label="Fixed admin net amount" @bind-Value="cost.NetAmount" @bind-Value:after="AutoPreview" /><ValidationMessage For="@(() => cost.NetAmount)" /></LegacyField><button type="button" class="icon-action danger" aria-label="Remove admin cost" @onclick="async () => { Input.FixedAdminCosts.Remove(cost); await AutoPreview(); }"><i class="fas fa-times"></i></button></div> }
+<div class="line-controls"><button type="button" class="icon-action" aria-label="Add fixed admin cost" @onclick="() => Input.FixedAdminCosts.Add(new())"><i class="fas fa-plus"></i></button></div>
+</div>
+</fieldset>
+<span class="basicTitle">Senior Planning Forecast</span>
+<div class="basicHolder senior-planning">
+@if (ForecastLoading) { <div class="no-data"><h2>Loading...</h2><p>Because of large amount of data, the process can take a while.</p></div> }
+else if (!ForecastLoaded) {
+<div class="no-data"><button type="button" class="plain-button" @onclick="LoadForecast">Get Senior Planning forecast</button><div class="Info"><p>Mandatory fields for Senior Planning forecast comparison:</p><div class="info-column"><strong>If the invoice is periodic then:</strong><span>Service Period Start Date</span><span>Service Period End Date</span></div><div class="info-column"><strong>If the invoice is ad-hoc then:</strong><span>Performance Date (VAT Date)</span></div><div class="info-column"><strong>Each line items should contains:</strong><span>Job number</span><span>Resource code</span></div></div></div>
+} else {
+<div class="forecastTable senior-planning-table"><table class="SpForecastTable"><colgroup><col class="forecast-marker-column"/><col class="forecast-job-column"/><col class="forecast-resource-column"/>@foreach(var _ in ForecastColumns){<col class="forecast-value-column"/>}</colgroup><thead><tr><th colspan="2" class="SpHeader sp-group-header">Job number</th><th class="SpHeader sp-group-header resource-heading">Resource</th>@foreach(var group in ForecastColumns.GroupBy(x=>x.Group)){<th colspan="@group.Count()" class="SpHeader sp-group-header">@group.Key</th>}</tr><tr><th></th><th></th><th class="res"></th>@foreach(var column in ForecastColumns){<th class="SpDates sp-date @ForecastClass(column.Type)">@column.Period <span class="tblCurrency">(@Input.Currency)</span></th>}</tr></thead><tbody>@for(var rowIndex=0;rowIndex<ForecastRows.Count;rowIndex++){var row=ForecastRows[rowIndex];<tr><td class="coloredJobs forecast-marker" style="background-color:@ForecastJobColor(row.JobNumber)"></td><td class="JobResource forecast-job" title="@row.JobName">@row.JobNumber</td><td class="JobResource res forecast-resource" title="@row.ResourceName">@row.ResourceCode.ToString().PadLeft(ForecastResourceWidth,'0')</td>@for(var i=0;i<row.Values.Count;i++){<td class="SeniorPlanningNumbers right @ForecastClass(ForecastColumns[i].Type)">@ForecastMoney(row.Values[i])</td>}</tr>}</tbody></table></div>
+<div class="forecast-actions"><button type="button" class="plain-button btn-refresh-forecast" @onclick="LoadForecast">Refresh Senior Planning forecast</button><div class="checkboxHolder__inline forecast-accepted"><label class="lbl-checkbox" for="forecast-accepted">I agree with the Senior Planning forecast</label><InputCheckbox class="tgl tgl-light" id="forecast-accepted" disabled="@(Busy || !Editable)" @bind-Value="Input.ForecastAccepted"/><label class="tgl-btn" for="forecast-accepted"></label></div></div>
+}
+@if (ForecastError != null) { <div class="notice error">@ForecastError</div> }
+</div>
+@if (PreviewError != null) { <div class="notice error calculation-error" role="alert">@PreviewError</div> }
+<span class="basicTitle">Total</span><div class="basicHolder total-row">
+@foreach (var vat in VatTotals) { <div class="basicHolder__row vat-total-row"><LegacyField Label="Vat Code" Width="sumvat"><span class="readonly-value">@vat.VatCode</span></LegacyField><LegacyField Label="VAT Percent" Width="sumpercent"><span class="readonly-value right">@vat.VatPercent.ToString("N2")</span></LegacyField><LegacyField Label="@($"Base Amount ({Input.Currency})")" Width="totalnet"><span class="readonly-value right">@Money(vat.BaseAmount)</span></LegacyField><LegacyField Label="@($"VAT Amount ({Input.Currency})")" Width="totalvat"><span class="readonly-value right">@Money(vat.VatAmount)</span></LegacyField><LegacyField Label="@($"Gross Amount ({Input.Currency})")" Width="totalgross"><span class="readonly-value right">@Money(vat.GrossAmount)</span></LegacyField></div> }
+<div class="basicHolder__row vat-total-row vat-total-grand"><LegacyField Label="" Width="sumvat"><span></span></LegacyField><LegacyField Label="" Width="sumpercent"><span></span></LegacyField><LegacyField Label="@($"Total Net Amount ({Input.Currency})")" Width="totalnet"><span class="readonly-value right">@Money(TotalBase)</span></LegacyField><LegacyField Label="@($"Total VAT Amount ({Input.Currency})")" Width="totalvat"><span class="readonly-value right">@Money(Totals?.Vat ?? 0)</span></LegacyField><LegacyField Label="@($"Total Gross Amount ({Input.Currency})")" Width="totalgross"><span class="readonly-value right">@Money(Totals?.Gross ?? 0)</span></LegacyField></div>
+</div>
+</EditForm>
+@if (Invoice?.Storno is { } storno) {
+<span class="basicTitle">Storno information</span>
+<div class="basicHolder"><div class="basicHolder__row">
+<LegacyField Label="Invoice Received By Customer"><input type="checkbox" checked="@(StornoReceived == true)" disabled="@(!Editable)" @onchange="e=>StornoReceived=e.Value is true" /></LegacyField>
+<LegacyField Label="Original Invoice Nr"><span class="readonly-value">@storno.OriginalInvoiceNumber</span></LegacyField>
+<LegacyField Label="Reason Of The Modification" Width="half"><InputText class="input" @bind-Value="StornoReason" disabled="@(!Editable)" /></LegacyField>
+</div></div>
+}
+@if (Invoice != null) { <span class="basicTitle">Form history</span><div class="basicHolder hist-list">@foreach (var e in Invoice.History.Reverse()) { <div class="basicHolder__row">@e.At.ToLocalTime().ToString("yyyy-MM-dd HH:mm") · @e.Actor · @e.Description</div> }</div> }
+</div>
+}
+@if (Dialog != null) {
+<div class="dialog-backdrop"></div><div role="dialog" aria-modal="true" aria-label="@Dialog" class="legacy-dialog"><h2>@Dialog</h2>
+@if (Dialog == "Save As") { <label for="copy-form-name">Form Name</label><input id="copy-form-name" class="input" aria-label="New Form Name" @bind="CopyName" /> }
+else if (Dialog is "Approve" or "Submit") { <p>@ActionConfirmation</p> }
+else if (Dialog is "Create Storno Request" or "Create Storno and New Form") { <p>Are you sure you want to create @(Dialog == "Create Storno Request" ? "a Storno form" : "a Storno and a connected New form")?</p> }
+else { <p>@(Dialog == "Delete" ? DeleteConfirmation : "Are you sure you want to reset the form status? Why?")</p>@if (Dialog != "Delete") { <input class="input" aria-label="Reason" @bind="Reason" /> } }
+<button disabled="@Busy" @onclick="ConfirmDialog">@(Dialog == "Save As" ? "Save" : "Yes")</button><button @onclick="CloseDialog">Cancel</button></div>
+}
+@code {
+    [Parameter] public int? Id { get; set; }
+    [Parameter] public int? Number { get; set; }
+    private InvoiceInput Input = new();
+    private EditContext EditorContext = default!;
+    private ValidationMessageStore? EditorMessages;
+    private InvoiceDto? Invoice;
+    private string DeleteConfirmation => Invoice?.FormType != InvoiceFormType.Normal && (Invoice?.Storno?.ConnectedForms.Count ?? 0) > 1
+        ? "The connected storno/new form will be deleted too. Are you sure you want to delete this form?"
+        : "Are you sure you want to delete this form?";
+    private InvoiceCalculation? Totals;
+    private LookupDto Lookups = new([], []);
+    private bool Loaded, Busy, Similar;
+    private Guid DraftSetId = Guid.NewGuid();
+    private IReadOnlyList<Guid> DraftIds = [];
+    private string? Error, Message, Dialog;
+    private string? ForecastError, PreviewError, ActionConfirmation;
+    private RequestStatus? PendingTarget;
+    private string Reason = "", EmailDraft = "", CopyName = "";
+    private bool? StornoReceived;
+    private string StornoReason = "", SavedStorno = "";
+    private readonly Dictionary<string, string> JobCategories = new(StringComparer.OrdinalIgnoreCase);
+    private IReadOnlyList<SeniorPlanningColumn> ForecastColumns = [];
+    private IReadOnlyList<SeniorPlanningRow> ForecastRows = [];
+    private bool ForecastLoading, ForecastLoaded, JobCategoriesResolved;
+    private string SavedInput = "";
+    private string Snapshot() => System.Text.Json.JsonSerializer.Serialize(Input);
+    private string StornoSnapshot()=>System.Text.Json.JsonSerializer.Serialize(new{StornoReceived,StornoReason});
+    private bool IsDirty => Loaded && Editable && (SavedInput != Snapshot() || SavedStorno != StornoSnapshot() || !string.IsNullOrWhiteSpace(EmailDraft) || DraftIds.Count > 0);
+    private async Task BeforeNavigation(LocationChangingContext context)
+    {
+        if (IsDirty && !await JS.InvokeAsync<bool>("confirm", "You have unsaved changes. Leave this page?")) context.PreventNavigation();
+    }
+    private IEnumerable<string> Emails => Input.RecipientEmail.Split([';', ','], StringSplitOptions.RemoveEmptyEntries|StringSplitOptions.TrimEntries);
+    private void AddEmail(){ var address=EmailDraft.Trim(); if(!new System.ComponentModel.DataAnnotations.EmailAddressAttribute().IsValid(address)||address.Any(char.IsControl)){Error="Invalid email address.";return;}var list=Emails.Append(address).Distinct(StringComparer.OrdinalIgnoreCase);var result=string.Join(";",list);if(result.Length>500){Error="Email addresses exceed 500 characters.";return;}Input.RecipientEmail=result;EmailDraft="";Error=null; }
+    private void RemoveEmail(string address)=>Input.RecipientEmail=string.Join(";",Emails.Where(x=>x!=address));
+    private UserRole Role = UserRole.Dispatch;
+    private bool CanCreate => UiAuthorization.CanCreate(Role);
+    private bool CanApprove => UiAuthorization.CanApprove(Role);
+    private bool Editable => InvoiceEditorStatePolicy.FieldsEditable(Role, Invoice);
+    private bool CanToggleNotInvoiced => InvoiceEditorStatePolicy.CanToggleNotInvoiced(Role, Invoice);
+    private bool CanCreateStorno => Invoice is { Status: RequestStatus.Completed, FormType: InvoiceFormType.Normal, Storno: null } && CanCreate;
+    private bool HasFixedDueDate => Input.FixedDueDate.HasValue;
+    private decimal AdminGross => (Totals?.AdminNet ?? 0) + InvoicePolicyRound((Totals?.AdminNet ?? 0) * Input.AdminVatPercent / 100);
+    private decimal InvoicePolicyRound(decimal value) => decimal.Round(value, Input.Currency == "HUF" ? 0 : 2, MidpointRounding.ToEven);
+    private IEnumerable<AdminFeeRow> AdminFees
+    {
+        get
+        {
+            var calculated = Input.Lines.Select((line, index) => new AdminFeeRow(line.JobNumber, line.BudgetCode, Totals != null && index < Totals.Lines.Count ? Totals.Lines[index].AdminNet : 0));
+            var fixedFees = Input.FixedAdminCosts.Select(cost => new AdminFeeRow(cost.JobNumber, cost.BudgetCode, InvoicePolicyRound(cost.NetAmount)));
+            return calculated.Concat(fixedFees).Where(x => x.Amount != 0).GroupBy(x => new { x.JobNumber, x.BudgetCode })
+                .Select(x => new AdminFeeRow(x.Key.JobNumber, x.Key.BudgetCode, x.Sum(y => y.Amount))).ToArray();
+        }
+    }
+    private sealed record AdminFeeRow(string JobNumber, string BudgetCode, decimal Amount);
+    private sealed record VatTotalRow(string VatCode, decimal VatPercent, decimal BaseAmount, decimal VatAmount, decimal GrossAmount);
+    private enum LineAmountKind { Net, ConvertedNet, Gross }
+    private bool IsNch(string jobNumber) => JobCategories.TryGetValue(jobNumber, out var category) && string.Equals(category, "Non Chargeable", StringComparison.OrdinalIgnoreCase);
+    private bool IsNch(LineInput line) => IsNch(line.JobNumber);
+    private bool HasNchJob => Input.Lines.Any(IsNch) || (!JobCategoriesResolved && string.Equals(Input.InvoiceType, "NCH", StringComparison.OrdinalIgnoreCase));
+    private decimal TotalBase => (Totals?.Net ?? 0) + (Totals?.AdminNet ?? 0);
+    private string Money(decimal value) => value.ToString(Input.Currency == "HUF" ? "N0" : "N2");
+    private static string ForecastMoney(decimal value) => value.ToString("N0");
+    private static string ForecastClass(string type) => type switch { "ACTUAL"=>"sp-actual","PLAN"=>"sp-plan","Inv_SumOfNetAmount"=>"sp-invoice",_=>"sp-period" };
+    private int ForecastResourceWidth=>ForecastRows.Count==0?1:ForecastRows.Max(x=>x.ResourceCode.ToString().Length);
+    private string ForecastJobColor(string jobNumber){var jobs=ForecastRows.Select(x=>x.JobNumber).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();var index=Array.FindIndex(jobs,x=>string.Equals(x,jobNumber,StringComparison.OrdinalIgnoreCase));string[] colors=["#B28DFF","#FFB5E8","#DCD3FF","#AFF8DB","#BFFCC6","#FFC9DE"];return colors[Math.Max(0,index)%colors.Length];}
+    private IReadOnlyList<VatTotalRow> VatTotals
+    {
+        get
+        {
+            if (Totals is null) return [];
+            var rows = Input.Lines.Select((line, index) => new { line, amount = index < Totals.Lines.Count ? Totals.Lines[index] : new LineAmounts(0, 0, 0, 0, 0) })
+                .GroupBy(x => new { x.line.VatCode, x.line.VatPercent })
+                .Select(x => new VatTotalRow(x.Key.VatCode, x.Key.VatPercent, x.Sum(y => y.amount.ConvertedNet + y.amount.AdminNet), x.Sum(y => y.amount.Vat), x.Sum(y => y.amount.Gross))).ToList();
+            var fixedBase = Input.FixedAdminCosts.Sum(x => InvoicePolicyRound(x.NetAmount));
+            if (fixedBase != 0)
+            {
+                var fixedVat = InvoicePolicyRound(fixedBase * Input.AdminVatPercent / 100);
+                var index = rows.FindIndex(x => string.Equals(x.VatCode, Input.AdminVatCode, StringComparison.OrdinalIgnoreCase) && x.VatPercent == Input.AdminVatPercent);
+                if (index >= 0) { var row = rows[index]; rows[index] = row with { BaseAmount = row.BaseAmount + fixedBase, VatAmount = row.VatAmount + fixedVat, GrossAmount = row.GrossAmount + fixedBase + fixedVat }; }
+                else rows.Add(new(Input.AdminVatCode, Input.AdminVatPercent, fixedBase, fixedVat, fixedBase + fixedVat));
+            }
+            return rows.OrderBy(x => x.VatCode, StringComparer.OrdinalIgnoreCase).ToArray();
+        }
+    }
+    protected override async Task OnParametersSetAsync() { Loaded = false; ++PreviewRevision; await Run(async () => { var sessionTask=Api.Get<SessionDto>("session");var lookupsTask=Api.Get<LookupDto>("lookups");var invoiceTask=LoadInvoice();await Task.WhenAll(sessionTask,lookupsTask,invoiceTask);Role=sessionTask.Result.Role;Lookups=lookupsTask.Result;Invoice=invoiceTask.Result;if(Invoice!=null)Id=Invoice.Id; Input = Invoice?.Input ?? new InvoiceInput { Lines = [] }; Totals = Invoice?.Totals;StornoReceived=Invoice?.Storno?.InvoiceReceivedByCustomer;StornoReason=Invoice?.Storno?.ReasonOfModification??"";if(string.IsNullOrWhiteSpace(Input.PaymentTermCode))Input.PaymentTermCode=$"{Input.PaymentDays}DAY"; ResetEditorContext(); await ResolveJobCategories(); SavedInput = Snapshot();SavedStorno=StornoSnapshot(); EmailDraft = ""; Loaded = true; }); }
+    private async Task<InvoiceDto?> LoadInvoice()=>Id is{} id ? await Api.Get<InvoiceDto>($"invoices/{id}") : Number is > 0 ? await Api.Get<InvoiceDto>($"invoices/by-number/{Number}") : null;
+    private void SelectResource(LineInput line, MasterDataInput item){if(int.TryParse(item.Code,out var code)){line.ResourceCode=code;if(string.IsNullOrEmpty(line.Description))line.Description=item.Name;}}
+    private async Task SelectJob(LineInput line, MasterDataInput item){line.JobNumber=item.Code;if(string.IsNullOrWhiteSpace(item.JobCategory))JobCategories.Remove(item.Code);else JobCategories[item.Code]=item.JobCategory;JobCategoriesResolved=Input.Lines.Where(x=>!string.IsNullOrWhiteSpace(x.JobNumber)).All(x=>JobCategories.ContainsKey(x.JobNumber));if(IsNch(line))line.BudgetCode="";else if(JobCategoriesResolved)line.BudgetCode="CL10101";UpdateInvoiceType();await AutoPreview();}
+    private async Task SelectBudget(LineInput line, MasterDataInput item){line.BudgetCode=item.Code;await AutoPreview();}
+    private async Task SelectMeasure(LineInput line, MasterDataInput item){line.Unit=item.Code;await AutoPreview();}
+    private async Task SelectVat(LineInput line, MasterDataInput item){line.VatCode=item.Code;if(item.NumericValue.HasValue)line.VatPercent=item.NumericValue.Value;await AutoPreview();}
+    private async Task SelectAdminVat(MasterDataInput item){Input.AdminVatCode=item.Code;if(item.NumericValue.HasValue)Input.AdminVatPercent=item.NumericValue.Value;await AutoPreview();}
+    private async Task SelectAdminJob(FixedAdminCostInput cost, MasterDataInput item){cost.JobNumber=item.Code;JobCategories[item.Code]=item.JobCategory;cost.BudgetCode=IsNch(item.Code)?"":"CL10101";UpdateInvoiceType();await AutoPreview();}
+    private async Task SelectAdminBudget(FixedAdminCostInput cost, MasterDataInput item){cost.BudgetCode=item.Code;await AutoPreview();}
+    private Task QuoteLine(LineInput line)=>Run(async()=>{var currency=string.IsNullOrEmpty(line.Currency)?Input.AgreementCurrency:line.Currency;var quote=await Api.Get<CurrencyQuote>($"exchange-rates/quote?company={Input.Company}&from={currency}&to={Input.Currency}&asOf={Input.InvoiceDate:yyyy-MM-dd}");line.ExchangeRate=quote.Rate;await AutoPreview();});
+    private void AddLine() { Input.Lines.Add(new()); Totals = null; ForecastColumns=[];ForecastRows=[];ForecastLoaded=false; }
+    private async Task RemoveLine(LineInput line){Input.Lines.Remove(line);UpdateInvoiceType();ForecastColumns=[];ForecastRows=[];ForecastLoaded=false;await AutoPreview();}
+    private Task ToggleNotInvoiced(ChangeEventArgs e) => Transition(e.Value is true ? RequestStatus.NotInvoiced : RequestStatus.Created);
+    private async Task SelectCustomer(MasterDataInput customer) { Input.CustomerCode = customer.Code; Input.CustomerName = customer.Name; Input.RegisteredAddress = customer.Address; Input.VatNumber = customer.VatNumber; Input.EuVatNumber = customer.EuVatNumber; Input.RegisteredPostCode = customer.PostCode; Input.LanguageCode = customer.LanguageCode; Input.VatPostingGroup = customer.VatPostingGroup; Input.CustomerDimension = customer.CustomerDimension; Input.RecipientName = customer.Name; Input.PostalAddress = customer.Address;if(!string.IsNullOrWhiteSpace(customer.PaymentTerm)){var terms=await Api.Get<List<MasterDataDto>>($"master-data?company={Uri.EscapeDataString(Input.Company)}&kind={MasterDataKind.PaymentTerm}&search={Uri.EscapeDataString(customer.PaymentTerm)}&limit=10");var term=terms.FirstOrDefault(x=>x.Input.Code==customer.PaymentTerm)?.Input;if(term!=null)await SelectPaymentTerm(term);} }
+    private async Task SelectPaymentTerm(MasterDataInput term){Input.PaymentTermCode=term.Code;var text=term.Code.EndsWith("DAY",StringComparison.OrdinalIgnoreCase)?term.Code[..^3]:term.Code;if(term.NumericValue is{} value&&value>=0&&value<=365&&decimal.Truncate(value)==value)Input.PaymentDays=(int)value;else if(int.TryParse(text,out var days))Input.PaymentDays=Math.Clamp(days,0,365);Input.FixedDueDate=null;await AutoPreview();}
+    private async Task FixedDueDateChanged(ChangeEventArgs args){var enabled=args.Value is true||bool.TryParse(args.Value?.ToString(),out var value)&&value;Input.FixedDueDate=enabled?(Totals?.DueDate??Input.InvoiceDate.AddDays(Input.PaymentDays)):null;await AutoPreview();}
+    private async Task PerformanceDateChanged(DateOnly? value){Input.PerformanceDate=value;await AutoPreview();}
+    private async Task DueDateChanged(DateOnly? value){Input.FixedDueDate=value;await AutoPreview();}
+    private async Task PeriodStartChanged(DateOnly? value){Input.PeriodStart=value;await AutoPreview();}
+    private async Task PeriodEndChanged(DateOnly? value){Input.PeriodEnd=value;await AutoPreview();}
+    private Task PeriodicSettlementChanged()=>AutoPreview();
+    private string LineValue(LineInput line, LineAmountKind kind) { var index = Input.Lines.IndexOf(line); if(Totals == null || index >= Totals.Lines.Count)return "";var amount=Totals.Lines[index];return Money(kind switch { LineAmountKind.Net=>amount.Net,LineAmountKind.ConvertedNet=>amount.ConvertedNet,_=>amount.Gross }); }
+    private void UpdateInvoiceType(){var jobs=Input.Lines.Select(x=>x.JobNumber).Where(x=>!string.IsNullOrWhiteSpace(x)).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();if(jobs.Length>0&&jobs.All(x=>JobCategories.TryGetValue(x,out var category)&&!string.IsNullOrWhiteSpace(category)))Input.InvoiceType=jobs.Any(IsNch)?"NCH":"CH";}
+    private async Task ResolveJobCategories()
+    {
+        JobCategories.Clear(); JobCategoriesResolved=false;
+        foreach(var code in Input.Lines.Select(x=>x.JobNumber).Where(x=>!string.IsNullOrWhiteSpace(x)).Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            var result=await Api.Get<List<MasterDataDto>>($"master-data?company={Uri.EscapeDataString(Input.Company)}&kind={MasterDataKind.Job}&search={Uri.EscapeDataString(code)}&limit=10");
+            var job=result.FirstOrDefault(x=>string.Equals(x.Input.Code,code,StringComparison.OrdinalIgnoreCase))?.Input;
+            if(job!=null&&!string.IsNullOrWhiteSpace(job.JobCategory))JobCategories[code]=job.JobCategory;
+        }
+        var selected=Input.Lines.Select(x=>x.JobNumber).Where(x=>!string.IsNullOrWhiteSpace(x)).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        JobCategoriesResolved=selected.All(x=>JobCategories.ContainsKey(x)); UpdateInvoiceType();
+    }
+    private async Task LoadForecast()
+    {
+        ForecastError=null; ForecastLoading=true;
+        try
+        {
+            if(Input.PeriodicSettlement&&(Input.PeriodStart is null||Input.PeriodEnd is null))throw new InvalidOperationException("Service Period Start Date and Service Period End Date are required.");
+            var invoiceDate=Input.PerformanceDate??Totals?.PerformanceDate??Input.InvoiceDate;
+            var lines=Input.Lines.Select((line,index)=>new SeniorPlanningInvoiceLine(line.JobNumber,line.ResourceCode,Totals!=null&&index<Totals.Lines.Count?Totals.Lines[index].ConvertedNet:0)).ToList();
+            lines.AddRange(AdminFees.Select(x=>new SeniorPlanningInvoiceLine(x.JobNumber,17,x.Amount)));
+            if(lines.Count==0||lines.Any(x=>string.IsNullOrWhiteSpace(x.JobNumber)||x.ResourceCode==0))throw new InvalidOperationException("Each line item must contain a Job number and Resource code.");
+            var report=await Api.Post<SeniorPlanningReport>("planning/invoice",new SeniorPlanningRequest{Company=Input.Company,Currency=Input.Currency,PeriodicSettlement=Input.PeriodicSettlement,InvoiceDate=invoiceDate,PeriodStart=Input.PeriodStart,PeriodEnd=Input.PeriodEnd,Lines=lines});
+            ForecastColumns=report.Columns;ForecastRows=report.Rows;
+            if(HasNchJob)Input.ForecastAccepted=true;
+            ForecastLoaded=true;
+        }
+        catch(Exception e) when(e is HttpRequestException or TaskCanceledException or InvalidOperationException){ForecastColumns=[];ForecastRows=[];ForecastLoaded=false;ForecastError=e.Message;}
+        finally{ForecastLoading=false;}
+    }
+    private async Task Run(Func<Task> action) { Busy = true; Error = null; Message = null; try { await action(); } catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { Error = e.Message; } finally { Busy = false; } }
+    private void ResetEditorContext() { EditorContext = new(Input); EditorMessages = new(EditorContext); }
+    private bool ValidateEditor()
+    {
+        EditorMessages!.Clear();
+        var valid = EditorContext.Validate();
+        foreach (var line in Input.Lines) valid &= ValidateObject(line);
+        foreach (var cost in Input.FixedAdminCosts) valid &= ValidateObject(cost);
+        if (Input.Lines.Count == 0) { EditorMessages.Add(new FieldIdentifier(Input, nameof(Input.Lines)), "At least one invoice body item is required."); valid = false; }
+        if (!Input.FixedDueDate.HasValue && string.IsNullOrWhiteSpace(Input.PaymentTermCode)) { EditorMessages.Add(new FieldIdentifier(Input, nameof(Input.PaymentTermCode)), "Payment Term is required!"); valid = false; }
+        if (Input.ExchangeRate is <= 0 or > 1000000) { EditorMessages.Add(new FieldIdentifier(Input, nameof(Input.ExchangeRate)), "Currency Rate must be positive and no greater than 1,000,000."); valid = false; }
+        if (Input.Currency == Input.AgreementCurrency && Input.ExchangeRate != 1) { EditorMessages.Add(new FieldIdentifier(Input, nameof(Input.ExchangeRate)), "Matching currencies require a rate of 1."); valid = false; }
+        if (Input.PeriodicSettlement)
+        {
+            if (!Input.PeriodStart.HasValue) { EditorMessages.Add(new FieldIdentifier(Input, nameof(Input.PeriodStart)), "Service Period Start Date required!"); valid = false; }
+            if (!Input.PeriodEnd.HasValue) { EditorMessages.Add(new FieldIdentifier(Input, nameof(Input.PeriodEnd)), "Service Period End Date required!"); valid = false; }
+            if (Input.PeriodStart.HasValue && Input.PeriodEnd.HasValue && Input.PeriodStart > Input.PeriodEnd) { EditorMessages.Add(new FieldIdentifier(Input, nameof(Input.PeriodStart)), "Start Date can't be later than End Date!"); valid = false; }
+        }
+        foreach (var line in Input.Lines)
+        {
+            if (line.ResourceCode <= 0) { EditorMessages.Add(new FieldIdentifier(line, nameof(line.ResourceCode)), "No. is required!"); valid = false; }
+            if (line.Quantity is <= 0 or > 1000000) { EditorMessages.Add(new FieldIdentifier(line, nameof(line.Quantity)), "Quantity must be greater than zero and no greater than 1,000,000."); valid = false; }
+            if (line.UnitPrice is < -1000000000 or > 1000000000) { EditorMessages.Add(new FieldIdentifier(line, nameof(line.UnitPrice)), "Unit Price must be between -1,000,000,000 and 1,000,000,000."); valid = false; }
+            if (line.AdminPercent is < 0 or > 100) { EditorMessages.Add(new FieldIdentifier(line, nameof(line.AdminPercent)), "Admin Cost must be between 0 and 100."); valid = false; }
+            if (line.VatPercent is < 0 or > 100) { EditorMessages.Add(new FieldIdentifier(line, nameof(line.VatPercent)), "VAT must be between 0 and 100."); valid = false; }
+            var sourceCurrency = string.IsNullOrEmpty(line.Currency) ? Input.AgreementCurrency : line.Currency;
+            if (!Lookups.Currencies.Contains(sourceCurrency)) { EditorMessages.Add(new FieldIdentifier(line, nameof(line.Currency)), "Unknown item currency."); valid = false; }
+            if (string.IsNullOrWhiteSpace(line.VatCode)) { EditorMessages.Add(new FieldIdentifier(line, nameof(line.VatCode)), "VAT is required!"); valid = false; }
+        }
+        if (Input.Lines.Any(x => x.MergeGroup != 0))
+        {
+            var previous = 0;
+            foreach (var line in Input.Lines)
+            {
+                if (line.MergeGroup is < 1 or > 100 || line.MergeGroup < previous || line.MergeGroup > previous + 1)
+                {
+                    EditorMessages.Add(new FieldIdentifier(line, nameof(line.MergeGroup)), "Merge groups must be between 1 and 100, ordered, and without gaps.");
+                    valid = false;
+                }
+                previous = line.MergeGroup;
+            }
+        }
+        foreach (var cost in Input.FixedAdminCosts)
+        {
+            if (cost.NetAmount is < -1000000000 or > 1000000000) { EditorMessages.Add(new FieldIdentifier(cost, nameof(cost.NetAmount)), "Net Amount must be between -1,000,000,000 and 1,000,000,000."); valid = false; }
+        }
+        EditorContext.NotifyValidationStateChanged();
+        return valid;
+    }
+    private bool ValidateObject(object value)
+    {
+        var results = new List<System.ComponentModel.DataAnnotations.ValidationResult>();
+        if (System.ComponentModel.DataAnnotations.Validator.TryValidateObject(value, new System.ComponentModel.DataAnnotations.ValidationContext(value), results, true)) return true;
+        foreach (var result in results)
+        {
+            var members = result.MemberNames.DefaultIfEmpty(string.Empty);
+            foreach (var member in members) EditorMessages!.Add(new FieldIdentifier(value, member), result.ErrorMessage ?? "Invalid value.");
+        }
+        return false;
+    }
+    private async Task FocusFirstInvalid() { await Task.Yield(); await JS.InvokeVoidAsync("billingRequestForm.focusFirstInvalid"); }
+    private async Task InvalidSubmit(EditContext _) { Error = "Please correct the highlighted fields before continuing."; await FocusFirstInvalid(); }
+    private async Task<bool> ValidateForAction()
+    {
+        if (!ValidateEditor()) { Error = "Please correct the highlighted fields before continuing."; await FocusFirstInvalid(); return false; }
+        try { Totals = await Api.Post<InvoiceCalculation>("invoices/preview", Input); PreviewError = null; return true; }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { Error = PreviewError = e.Message; await FocusFirstInvalid(); return false; }
+    }
+    private Task SaveFromSubmit() => ValidateAndSave();
+    private Task ValidateAndSave() => Run(async () => { if (!await ValidateForAction()) return; await SaveCore(); });
+    private async Task SaveCore() { ++PreviewRevision; var creating=Id==null; Invoice = creating ? await Api.Post<InvoiceDto>("invoices/with-attachments", new CreateInvoiceRequest(Input, DraftIds)) : await Api.Put<InvoiceDto>($"invoices/{Id}", new SaveInvoice(Input, Invoice!.Version));if(!creating&&Invoice.FormType!=InvoiceFormType.Normal)Invoice=await Api.Put<InvoiceDto>($"invoices/{Id}/storno",new UpdateStornoRequest(Invoice.Version,StornoReceived,StornoReason)); Totals = Invoice.Totals; DraftIds = []; SavedInput = Snapshot();SavedStorno=StornoSnapshot(); Message = "Form saved."; if (creating) Navigation.NavigateTo($"formeditor/form/{Invoice.Number}"); }
+    private long PreviewRevision;
+    private async Task AutoPreview()
+    {
+        ForecastColumns=[];ForecastRows=[];ForecastLoaded=false;Input.ForecastAccepted=false;
+        var revision = ++PreviewRevision;
+        try { var result = await Api.Post<InvoiceCalculation>("invoices/preview", Input); var similar = await Api.Post<SimilarInvoiceResult>($"invoices/similar{(Id == null ? "" : $"?except={Id}")}", Input); if (revision == PreviewRevision) { Totals = result; Similar = similar.Similar; PreviewError = null; } }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { if (revision == PreviewRevision) { Similar = false; PreviewError = e.Message; } }
+    }
+    private Task Preview() => Run(async () => Totals = await Api.Post<InvoiceCalculation>("invoices/preview", Input));
+    private Task Quote() => Run(async () => { var quote = await Api.Get<CurrencyQuote>($"exchange-rates/quote?company={Input.Company}&from={Input.AgreementCurrency}&to={Input.Currency}&asOf={Input.InvoiceDate:yyyy-MM-dd}"); Input.ExchangeRate = quote.Rate; await AutoPreview(); });
+    private Task ReloadInvoice() => Run(async () => { Invoice = await Api.Get<InvoiceDto>($"invoices/{Id}"); Totals = Invoice.Totals; });
+    private Task DraftsChanged(IReadOnlyList<Guid> ids) { DraftIds = ids; StateHasChanged(); return Task.CompletedTask; }
+    private Task BeginTransition(RequestStatus target) => Run(async () =>
+    {
+        if (!await ValidateForAction()) return;
+        if (HasNchJob) Input.ForecastAccepted = true;
+        if (!Input.ForecastAccepted) { Error = "Before approval or submission, please check and accept the Senior Planning forecast."; return; }
+        var readiness = await Api.Post<InvoiceActionReadiness>("invoices/action-readiness", Input);
+        if (readiness.MissingJobNumbers.Count > 0) { Error = $"The following job numbers no longer exist: {string.Join(", ", readiness.MissingJobNumbers)}"; return; }
+        PendingTarget = target;
+        Dialog = target == RequestStatus.Approved ? "Approve" : "Submit";
+        ActionConfirmation = readiness.IsResponsible
+            ? $"Are you sure you want to {Dialog.ToLowerInvariant()} the form?"
+            : $"You are not responsible for this form. Are you sure you want to {Dialog.ToLowerInvariant()} it?";
+    });
+    private Task Transition(RequestStatus target)
+    {
+        if(target is RequestStatus.Approved or RequestStatus.Submitted)
+        {
+            if(HasNchJob)Input.ForecastAccepted=true;
+            if(!Input.ForecastAccepted){Error="Before approval or submission, please check and accept the Senior Planning forecast.";return Task.CompletedTask;}
+        }
+        return Run(async () => { ++PreviewRevision; var current=Invoice!;var statusOnly=target==RequestStatus.NotInvoiced||current.Status==RequestStatus.NotInvoiced;Invoice = await Api.Post<InvoiceDto>($"invoices/{Id}/status", new TransitionRequest(target, current.Version, Reason, Editable&&!statusOnly ? Input : null)); Input = Invoice.Input; ResetEditorContext(); Totals = Invoice.Totals; SavedInput = Snapshot(); Message = "Status changed."; });
+    }
+    private void OpenCopy() { CopyName = Input.Name; Dialog = "Save As"; }
+    private void CloseDialog() { Dialog = null; PendingTarget = null; ActionConfirmation = null; }
+    private Task Copy() => Run(async () => { var copyInput = System.Text.Json.JsonSerializer.Deserialize<InvoiceInput>(Snapshot())!; copyInput.Name = CopyName; var copy = await Api.Post<InvoiceDto>($"invoices/{Id}/copy", new CopyInvoiceRequest(copyInput)); SavedInput = Snapshot(); EmailDraft = ""; Navigation.NavigateTo($"formeditor/form/{copy.Number}"); });
+    private async Task ConfirmDialog() { var action = Dialog; Dialog = null; if (action == "Save As") { await Copy(); return; }if(action is "Create Storno Request" or "Create Storno and New Form"){await Run(async()=>{var created=await Api.Post<StornoCreationResult>($"invoices/{Id}/storno",new CreateStornoRequest(action=="Create Storno and New Form"));SavedInput=Snapshot();Navigation.NavigateTo($"formeditor/form/{created.Storno.Number}");});return;} if (action is "Approve" or "Submit" && PendingTarget.HasValue) { var target = PendingTarget.Value; PendingTarget = null; await Transition(target); return; } if (action == "Delete") await Run(async () => { await Api.Post($"invoices/{Id}/archive", new VersionRequest(Invoice!.Version)); SavedInput = Snapshot(); EmailDraft = ""; Navigation.NavigateTo("list"); }); else await Transition(Invoice!.Status == RequestStatus.Submitted ? RequestStatus.Reverted : RequestStatus.Created); }
+    private async Task Print() => await JS.InvokeVoidAsync("window.print");
+}
+
+
+
+

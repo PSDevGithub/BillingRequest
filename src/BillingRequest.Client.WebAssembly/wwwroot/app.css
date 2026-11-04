@@ -1,0 +1,212 @@
+/* Blazor structure adapters. The visual rules in legacy.css come from the original client. */
+body { margin:0; }
+a { cursor:pointer; }
+button, input, select, textarea { font-family:inherit; }
+.header .logo { display:block; }
+.header .main-icon { background:transparent; border:0; border-right:1px solid black; color:var(--color-primary); height:auto; }
+.sidebar { background:rgba(0,99,182,.75); position:fixed; right:0; top:55px; bottom:25px; width:10%; box-shadow:var(--shadow-dark); z-index:900; transition:width .25s; overflow-x:hidden; overflow-y:auto; }
+.side-nav { padding:0; margin:0; }
+.side-nav__button { font-size:1.3rem; text-align:left; }
+.side-nav__button:disabled { opacity:.5; cursor:default; }
+.side-nav__link, .side-nav__button { min-height:45px; }
+.sidebar .documentation { bottom:30px; padding:1.5rem; display:flex; color:#f1f1f1; text-decoration:none; }
+.sidebar .signout { position:absolute; bottom:0; }
+.legacy-workspace { margin-top:55px; margin-right:10%; padding:10px 15px 35px; min-height:calc(100vh - 55px); transition:margin-right .25s; }
+.sidebar-collapsed .sidebar { width:0; }
+.sidebar-collapsed .legacy-workspace { margin-right:0; }
+.legacy-list .table { height:calc(100vh - 105px); margin:5px 0; }
+.table__tr-th > div,.table__tr-tb > div { flex-shrink:1; min-width:0; }
+.table__tr-th input { max-width:100%; }
+.table__tr-tb > div { overflow-wrap:anywhere; }
+.table__td--edit { flex-basis:8%; }
+.table__td--export,.table__td--export--tb { flex-basis:5%; }
+.template-items { min-height:100px; flex:1; }
+.sort-heading { background:none; border:0; padding:0; font-weight:700; color:#333; text-align:left; cursor:pointer; }
+.table__tr-footer select { border:0; border-bottom:1px solid #999; background:white; padding:0 5px; }
+.table__tr-footer button { border:0; background:none; padding:0; }
+input[type=checkbox] { accent-color:#3e88c6; width:16px; height:16px; vertical-align:middle; }
+.table__tr-th input[type=text]:not(:placeholder-shown) { background:orange; color:white; font-weight:bold; letter-spacing:1px; padding-left:5px; }
+.legacy-form .basicTitle { display:block; }
+.legacy-form fieldset { border:0; margin:0; padding:0; min-width:0; }
+.legacy-form .fieldset-inline { display:contents; }
+.legacy-form .inputHolder--help > label { font-size:1rem; margin:0; color:#777; }
+.legacy-form .inputHolder--help:focus-within > label { color:var(--color-primary); }
+.legacy-form .input { width:100%; }
+.legacy-form .readonly-value { display:block; width:100%; min-height:22px; padding:8px 0 2px; color:#111; overflow-wrap:anywhere; border:0; background:transparent; }
+.legacy-form .parent-rule-link { display:block; min-height:22px; padding:8px 0 2px; color:#0063b6; overflow-wrap:anywhere; }
+.legacy-form select.input { appearance:auto; }
+.legacy-form .inputHolder { min-width:50px; }
+.legacy-form .basicHolder__row { gap:0; }
+.legacy-form .StatusHolderContainer { background:linear-gradient(#3e88c6,#3f51b5); }
+.legacy-form .StatusHolderContainer label { color:white; }
+.legacy-form .line-controls { display:flex; gap:14px; padding:10px; }
+.icon-action { border:0; background:none; color:var(--color-primary); font-size:2rem; cursor:pointer; }
+.icon-action.danger { color:var(--color-error); }
+.legacy-form .line-item { padding:4px 0; border-bottom:1px solid #eee; }
+.legacy-form .width__grossam { width:8%; margin-right:5px; }
+.legacy-form .line-row { display:flex; align-items:flex-start; gap:12px; padding:4px 10px; }
+.legacy-form .line-row .inputHolder { flex:1; }
+.legacy-form .line-row .description-field { flex:4; }
+.legacy-form .line-row .job-field { flex:2; }
+.legacy-form .line-row .number-field input { text-align:right; }
+.legacy-form .section-actions { display:flex; align-items:center; gap:15px; font-size:1.3rem; padding:6px 0; }
+.legacy-form .section-actions label { display:flex; align-items:center; gap:6px; }
+.legacy-form .email-list-container { box-sizing:border-box; }
+.legacy-form .email-list,.legacy-form .email-item { width:100%; box-sizing:border-box; }
+.legacy-form .AdminFeeCalculator table { width:100%; border-collapse:collapse; }
+.legacy-form .AdminFeeCalculator th,.legacy-form .AdminFeeCalculator td { padding:5px 10px; border-bottom:1px solid #eee; }
+.legacy-form .plain-button { border:0; background:#3e88c6; color:white; padding:7px 15px; font-size:1.3rem; }
+.legacy-form .senior-planning { padding:0!important; }
+.legacy-form .senior-planning-table { margin:5px; overflow-x:auto; }
+.legacy-form .senior-planning-table table { width:100%; border-collapse:collapse; font-size:1.3rem; table-layout:fixed; }
+.legacy-form .senior-planning-table col.forecast-marker-column { width:1%; }
+.legacy-form .senior-planning-table col.forecast-job-column { width:5%; }
+.legacy-form .senior-planning-table col.forecast-resource-column { width:5%; }
+.legacy-form .senior-planning-table col.forecast-value-column { width:11.125%; }
+.legacy-form .senior-planning-table th { font-weight:600; }
+.legacy-form .senior-planning-table th,.legacy-form .senior-planning-table td { border:1px solid #f5f5f5; }
+.legacy-form .senior-planning-table .sp-group-header { color:#0063b6; background:#fff; border:0!important; text-align:center; line-height:16px!important; padding:3px 5px!important; }
+.legacy-form .senior-planning-table .sp-date { color:#fff; background:linear-gradient(#3e88c6,#3f51b5); text-align:center; padding:2px 16px!important; border-top:0!important; border-right:0!important; border-bottom-width:6px!important; white-space:nowrap; font-size:12px; }
+.legacy-form .senior-planning-table th.sp-actual { border-bottom-color:#fff5ba!important; }
+.legacy-form .senior-planning-table th.sp-invoice,.legacy-form .senior-planning-table th.sp-period { border-bottom-color:#fdfdfd!important; }
+.legacy-form .senior-planning-table th.sp-plan { border-bottom-color:#f6a6ff!important; }
+.legacy-form .senior-planning-table .forecast-job,.legacy-form .senior-planning-table .forecast-resource { padding:4px 5px 2px!important; font-weight:700!important; font-size:14px!important; }
+.legacy-form .senior-planning-table .forecast-job { text-align:left!important; }
+.legacy-form .senior-planning-table .forecast-resource { text-align:right!important; }
+.legacy-form .senior-planning-table td.SeniorPlanningNumbers { padding:0 5px!important; color:#383838; font-size:13px; white-space:nowrap; line-height:20px; }
+.legacy-form .senior-planning-table td.sp-invoice { color:#3e88c6; font-size:18px; font-weight:400; background:#fdfdfd; }
+.legacy-form .senior-planning-table td.sp-period { color:#3f51b5; font-size:18px; font-weight:400; background:#fdfdfd; }
+.legacy-form .senior-planning-table .tblCurrency { white-space:nowrap; font-size:12px!important; font-weight:400!important; }
+.legacy-form .senior-planning-table .forecast-marker { padding:0!important; }
+.legacy-form .forecast-actions { display:flex; align-items:center; justify-content:space-between; margin:23px 5px 10px; }
+.legacy-form .forecast-accepted { margin:0 5px 0 0; }
+.legacy-form .btn-refresh-forecast { min-height:36px; padding:0 10px 0 27px; border-radius:2px; background:#3f51b5 url("assets/refresh_SpData.png") no-repeat 3px 7px; box-shadow:0 2px 5px #999; font-size:14px; }
+.legacy-form .vat-total-row { justify-content:flex-end; }
+.legacy-form .vat-total-grand { border-top:1px solid #bbb; font-weight:700; }
+.legacy-form .width__sumvat { width:8%; margin-right:8px; }
+.legacy-form .width__sumpercent { width:8%; margin-right:8px; }
+.legacy-form .width__totalnet,.legacy-form .width__totalvat,.legacy-form .width__totalgross { width:18%; margin-right:8px; }
+.notice { font-size:1.3rem; padding:8px 12px; margin:5px 0; background:#fff; border-left:4px solid #0063b6; }
+.notice.error,.validation-message,.validation-errors { color:#b22222; }
+.notice.error { border-color:#b22222; }
+.notice.success { border-color:#23844c; }
+input.invalid,select.invalid,textarea.invalid { border-bottom:2px solid #ff3535!important; }
+.validation-errors { font-size:1.2rem; padding-left:20px; }
+.legacy-form .validation-message { display:block; font-size:1.1rem; line-height:1.2; padding-top:2px; }
+.legacy-form .calculation-error { margin:8px 0; }
+[role=dialog].legacy-dialog { position:fixed; z-index:1200; top:25%; left:30%; width:40%; padding:20px; background:#fff; box-shadow:0 3px 20px #777; font-size:1.3rem; }
+.dialog-backdrop { position:fixed; inset:0; background:#0005; z-index:1100; }
+#blazor-error-ui { display:none; position:fixed; bottom:25px; background:#fff3cd; width:100%; padding:10px; z-index:2000; font-size:1.3rem; }
+/* Supplementary administrative pages are outside the legacy users' main navigation. */
+.page-heading { display:flex; justify-content:space-between; align-items:center; font-size:1.3rem; }
+.page-heading h1 { font-size:2rem; }
+.card { display:block; margin:10px 0; padding:15px; border:0; border-radius:0; box-shadow:var(--shadow-dark); font-size:1.3rem; }
+.card h2 { font-size:1.5rem; color:#0063b6; }
+.form-grid { display:flex; flex-wrap:wrap; gap:15px; }
+.form-grid label { display:flex; flex-direction:column; min-width:160px; }
+.form-grid input,.form-grid select,.form-grid textarea { border:0; border-bottom:1px solid #999; }
+.actions,.filters { display:flex; gap:12px; padding:10px 0; align-items:end; }
+.card button,.page-heading button { border:0; background:#3e88c6; color:white; padding:6px 12px; }
+.card table { width:100%; font-size:1.2rem; }
+.card td,.card th { border-bottom:1px solid #ccc; padding:5px; }
+.developer-menu { border-top:1px solid rgba(255,255,255,.18); }
+.developer-page .toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin:10px 0; }
+.developer-page .toolbar label { display:flex; flex-direction:column; min-width:150px; }
+.developer-page .toolbar input,.developer-page .toolbar select { border:0; border-bottom:1px solid #999; min-height:28px; }
+.developer-page .danger { background:#c62828; }
+.developer-page .status-failed { color:#b22222; font-weight:700; }
+.developer-page .status-succeeded { color:#23844c; font-weight:700; }
+.developer-page .status-warning { color:#b26a00; font-weight:700; }
+.developer-page .generation-error { white-space:pre-line; max-width:36rem; }
+@media print { .header,.sidebar,.footer-div,.line-controls,.section-actions { display:none!important; } .legacy-workspace { margin:0; padding:0; } .basicHolder { box-shadow:none!important; } }
+.lookup-host { position:relative; width:100%; }
+.legacy-form .lookup-dropdown { top:100%; left:0; margin-top:0; min-width:100%; max-width:550px; width:max-content; z-index:50; }
+.legacy-form .basicHolder { overflow:visible; }
+.legacy-form .basicHolder__row > .inputHolder { flex-shrink:1; }
+.legacy-form .section-actions input[type=checkbox] { border-radius:16px; }
+.legacy-rule-editor .basicHolder__row { gap:0; }
+.legacy-rule-editor .rule-job-row { flex-wrap:nowrap; align-items:flex-start; }
+.legacy-rule-editor .rule-job-row .inputHolder { min-width:0; }
+.legacy-rule-editor .rule-job-row .width__third { flex:0 1 30%; }
+.legacy-rule-editor .rule-job-row .width__eighth { flex:0 1 12.5%; }
+.legacy-rule-editor .rule-job-row > .icon-action { margin:18px 20px 0 -10px; flex:0 0 auto; }
+.legacy-rule-editor .rule-readonly:disabled { color:#5c5c5c; -webkit-text-fill-color:#5c5c5c; opacity:1; border:0!important; background:transparent; }
+.legacy-rule-editor .rule-readonly-field .input__label { color:#777; }
+.legacy-rule-editor .rule-add-button { background:transparent; color:var(--color-primary); padding:7px 0; font-weight:600; }
+.legacy-rule-editor .rule-add-button i { font-size:2rem; margin-right:5px; vertical-align:middle; }
+.report-selector { padding:20px; gap:20px; }
+.material-button { background:#3f51b5; color:white; border:0; border-radius:2px; box-shadow:0 2px 5px #999; font-size:14px; line-height:36px; padding:0 16px; }
+.material-button:disabled { background:#ccc; box-shadow:none; }
+.table__tr-th input[type=text]:placeholder-shown { background:transparent; color:inherit; letter-spacing:normal; font-weight:normal; padding-left:0; }
+.legacy-workspace { padding-bottom:30px; }
+.legacy-form .StatusHolderContainer > label { display:none; }
+.legacy-form .tgl { display:block; position:absolute; opacity:0; width:1px; height:1px; }
+.legacy-form .tgl:focus-visible + .tgl-btn { outline:2px solid #0075b5; outline-offset:3px; }
+.legacy-form .tgl:disabled + .tgl-btn { cursor:default; opacity:.6; }
+
+/* Form editor parity corrections from the legacy storno client. */
+.legacy-form .form-generator-actions { display:flex; justify-content:flex-end; align-items:center; gap:10px; min-height:39px; margin:0 5px; }
+.legacy-form .form-generator-actions .plain-button { display:inline-flex; align-items:center; min-height:36px; box-sizing:border-box; background:#3f51b5; box-shadow:0 2px 5px #999; text-decoration:none; white-space:nowrap; }
+.legacy-form .form-header-fields .basicHolder__row { flex-wrap:nowrap; column-gap:24px; }
+.legacy-form .form-header-fields .fieldset-inline { display:flex; flex:0 1 38%; min-width:360px; column-gap:28px; }
+.legacy-form .form-header-fields .fieldset-inline .width__vendor { flex:0 0 115px; max-width:none; margin:0; }
+.legacy-form .form-header-fields .fieldset-inline .width__form-name { flex:1 1 260px; min-width:220px; margin:0; }
+.legacy-form .form-header-fields .basicHolder__row > .inputHolder { flex:0 1 180px; min-width:125px; margin-right:0; }
+.legacy-form .form-header-fields .width__export-name { flex-basis:210px!important; }
+.legacy-form .readonly-field .readonly-value { color:#777; }
+.legacy-form .readonly-field .input__label { color:#777; }
+
+.legacy-form .customer-section { padding-bottom:1rem; }
+.legacy-form .customer-section .customer-data-row { flex:none; height:65px; padding-bottom:4px; }
+.legacy-form .customer-section .customer-data-row .input__label,
+.legacy-form .invoice-items .input__label { color:var(--color-primary); }
+.legacy-form .central-email-toggle { padding-top:8px; }
+.legacy-form .connected-form-list { padding:10px 15px 14px; gap:8px; }
+.legacy-form .connected-form { display:flex; gap:16px; align-items:center; font-size:1.25rem; }
+.legacy-form .connected-form > span { min-width:55px; color:#777; }
+.legacy-form .connected-form a { color:var(--color-primary); }
+
+.legacy-form .invoice-items .line-item { flex-wrap:nowrap; align-items:flex-start; padding:6px 0; }
+.legacy-form .invoice-items .description-field { position:relative; }
+.legacy-form .invoice-items .item-description { resize:none; min-height:29px; height:auto; overflow:hidden; line-height:18px; padding-top:6px; }
+.legacy-form .invoice-items .description-warning { order:3; color:rgb(252,156,32); font-size:1.1rem; line-height:15px; padding-top:3px; }
+.legacy-form .invoice-items .basicHolder__row--admin { border-top:1px solid #eee; margin-top:4px; }
+
+.legacy-form.form-readonly .form-header-fields select,
+.legacy-form.form-readonly .invoice-items select { appearance:none; background-image:none; }
+.legacy-form.form-readonly .form-header-fields .input,
+.legacy-form.form-readonly .invoice-items .input,
+.legacy-form.form-readonly .invoice-items .lookup-host .input { color:#777; -webkit-text-fill-color:#777; opacity:1; border:0!important; background:transparent; }
+.legacy-form.form-readonly .invoice-items .icon-action,
+.legacy-form.form-readonly .invoice-items .line-controls { display:none; }
+.legacy-form.form-readonly .customer-section .email-item .icon-action,
+.legacy-form.form-readonly .line-controls,
+.legacy-form.form-readonly .fixed-admin-row .icon-action { display:none; }
+.legacy-form.form-readonly .invoice-items .line-item { border-bottom:0; padding-top:8px; padding-bottom:8px; }
+.legacy-form.form-readonly .invoice-items .item-description { min-height:38px; }
+
+.legacy-form .senior-planning .no-data { min-height:165px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:20px; }
+.legacy-form .senior-planning .no-data .plain-button { background:#3f51b5; box-shadow:0 2px 5px #999; min-height:36px; }
+.legacy-form .senior-planning .no-data .Info { display:flex; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+.legacy-form .senior-planning .no-data .Info > p { flex-basis:100%; margin:0 0 8px; text-align:center; font-weight:700; }
+.legacy-form .senior-planning .no-data .Info .info-column { width:215px; min-height:55px; display:flex; flex-direction:column; padding:0 15px; border-right:1px solid var(--color-primary); box-sizing:border-box; }
+.legacy-form .senior-planning .no-data .Info .info-column:last-child { border-right:0; }
+.legacy-form .senior-planning-table { margin:5px 5px 0; }
+
+.legacy-form .vat-total-row { justify-content:flex-start; padding:10px 0; }
+.legacy-form .vat-total-row .width__sumvat,
+.legacy-form .vat-total-row .width__sumpercent { width:8%; margin-right:1%; }
+.legacy-form .vat-total-row .width__totalnet,
+.legacy-form .vat-total-row .width__totalvat,
+.legacy-form .vat-total-row .width__totalgross { width:15%; margin-right:1%; }
+.legacy-form .vat-total-row .width__totalgross { margin-right:0; }
+.legacy-form .vat-total-grand { margin-top:5px; padding-top:12px; }
+
+@media (max-width:1100px) {
+  .legacy-form .form-generator-actions { flex-wrap:wrap; }
+  .legacy-form .form-header-fields .basicHolder__row { flex-wrap:wrap; }
+  .legacy-form .form-header-fields .fieldset-inline { flex-basis:100%; }
+  .legacy-form .customer-section .customer-data-row { height:auto; }
+  .legacy-form .invoice-items .line-item { flex-wrap:wrap; }
+}
+[role=dialog].legacy-reexport { width:800px; max-width:calc(100vw - 30px); height:500px; left:50%; top:50%; transform:translate(-50%,-50%); padding:0; } .legacy-reexport .dialog-body { min-height:0; display:flex; flex-direction:column; } .legacy-reexport .table { min-height:0; flex:1; }

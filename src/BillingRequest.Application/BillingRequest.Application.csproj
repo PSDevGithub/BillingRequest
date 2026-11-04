@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\BillingRequest.Domain\BillingRequest.Domain.csproj" />
+    <ProjectReference Include="..\BillingRequest.Contracts\BillingRequest.Contracts.csproj" />
+    <EmbeddedResource Include="ReportTemplates\BillingFormReportPivot.xlsx" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

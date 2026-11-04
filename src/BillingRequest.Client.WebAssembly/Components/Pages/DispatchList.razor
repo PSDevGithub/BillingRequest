@@ -1,0 +1,42 @@
+@page "/post"
+@page "/email"
+@inject BillingApi Api
+@inject NavigationManager Navigation
+<PageTitle>@Title</PageTitle>
+<SectionContent SectionName="Title">@Title</SectionContent>
+<SectionContent SectionName="Actions"><li class="side-nav__item"><a href="list" class="side-nav__link"><i class="fas fa-bars side-nav__icon"></i>Form List</a></li><li class="side-nav__item"><a href="rulelist" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i>Rule List</a></li>@if(Authorized){<li class="side-nav__item"><button class="side-nav__button" disabled="@Busy" @onclick="Process"><i class="fas fa-check side-nav__icon"></i>@(Email?"Send Email":"Post")</button></li><li class="side-nav__item"><button class="side-nav__button" @onclick="Load"><i class="fas fa-sync side-nav__icon"></i>Refresh table</button></li>}</SectionContent>
+@if(Error!=null){<div class="notice error" role="alert">@Error</div>}
+@if(Message!=null){<div class="notice" role="status">@Message</div>}
+@if(Authorized){<div class="legacy-list @(Email?"legacy-email":"legacy-post")"><div class="table">
+<div class="table__tr-th"><div class="table__td--cust-name"><ResponsibleFilter Items="Items" @bind-Selected="Responsibles" @bind-Selected:after="ResetPage" /></div></div>
+<div class="table__tr-th">@for(var i=0;i<Names.Length;i++){var n=i;<div class="@Widths[i]"><input type="text" class="input input__len" placeholder="@Placeholders[i]" aria-label="@Placeholders[i]" @bind="Filters[n]" @bind:event="oninput" @bind:after="ResetPage"/></div>}<div class="table__td--edit"></div><div class="table__td--export"></div></div>
+<div class="table__tr-th">@for(var i=0;i<Names.Length;i++){var n=i;<div class="@Widths[i]"><button class="sort-heading" @onclick="()=>Sort(n)">@Names[i]</button></div>}<div class="table__td--edit">Edit/View</div><div class="table__td--export"><label><input type="checkbox" aria-label="Select all displayed" @onchange="ToggleAll"/> @(Email?"Send":"Post")</label></div></div>
+<div class="template-items">@foreach(var item in Visible){<div class="table__tr-tb">@for(var i=0;i<Names.Length;i++){<div class="@Widths[i]">@Value(item,i)</div>}<div class="table__td--edit"><a class="table__td--edit-view--a" href="invoices/@item.Id"><i class="far fa-eye table__view-icon"></i>View</a></div><div class="table__td--export--tb">@if(IsSelectable(item)){<input type="checkbox" aria-label="Select @item.Name" checked="@Selected.Contains(item.Id)" @onchange="e=>Toggle(item.Id,e.Value is true)"/>}</div></div>}</div>
+<div class="table__tr-footer">Items per page: <select aria-label="Items per page" @bind="Size" @bind:after="ResetPage"><option>50</option><option>100</option><option>150</option><option>500</option></select> | @(Filtered.Count==0?0:(Page-1)*Size+1) - @Math.Min(Page*Size,Filtered.Count) of @Filtered.Count <button class="page-left" aria-label="Previous page" disabled="@(Page==1)" @onclick="()=>Page--"><i class="fas fa-chevron-left"></i></button><button class="page-right" aria-label="Next page" disabled="@(Page*Size>=Filtered.Count)" @onclick="()=>Page++"><i class="fas fa-chevron-right"></i></button></div>
+</div></div>}
+@code{
+    private bool Email=>Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("email",StringComparison.OrdinalIgnoreCase);
+    private string Title=>Email?"Email List":"Post List";
+    private string[] Names=>Email?LegacyDispatchPresentation.EmailColumns:LegacyDispatchPresentation.PostColumns;
+    private string[] Widths=>Email?LegacyDispatchPresentation.EmailWidths:LegacyDispatchPresentation.PostWidths;
+    private string[] Placeholders=>Email?LegacyDispatchPresentation.EmailPlaceholders:LegacyDispatchPresentation.PostPlaceholders;
+    private readonly string[] Filters=new string[7];
+    private readonly HashSet<int> Selected=[];
+    private List<InvoiceSummary> Items=[];
+    private List<DispatchDto> Dispatch=[];
+    private HashSet<string>? Responsibles;
+    private string? Error,Message;
+    private bool Busy,Desc=true,Authorized;
+    private int Page=1,Size=50,SortColumn;
+    private string Value(InvoiceSummary x,int i)=>LegacyDispatchPresentation.Value(x,i,Email,Dispatch);
+    private List<InvoiceSummary> Filtered{get{var rows=Items.Where(x=>(Email?x.HasEmailRecipient:x.SendByPost)&&ResponsibleFilter.Matches(x,Responsibles)&&Enumerable.Range(0,Names.Length).All(i=>string.IsNullOrEmpty(Filters[i])||Value(x,i).Contains(Filters[i],StringComparison.OrdinalIgnoreCase)));return(Desc?rows.OrderByDescending(x=>SortColumn==0?x.Number.ToString("D15"):Value(x,SortColumn)):rows.OrderBy(x=>SortColumn==0?x.Number.ToString("D15"):Value(x,SortColumn))).ToList();}}
+    private IEnumerable<InvoiceSummary> Visible=>Filtered.Skip((Page-1)*Size).Take(Size);
+    private bool IsSelectable(InvoiceSummary item)=>LegacyDispatchPresentation.IsSelectable(item,Email,Dispatch);
+    private void ResetPage()=>Page=1;
+    private void Sort(int col){Desc=SortColumn==col?!Desc:false;SortColumn=col;ResetPage();}
+    private void Toggle(int id,bool selected){if(selected)Selected.Add(id);else Selected.Remove(id);}
+    private void ToggleAll(ChangeEventArgs e){foreach(var row in Visible.Where(IsSelectable))Toggle(row.Id,e.Value is true);}
+    protected override async Task OnParametersSetAsync(){var role=(await Api.Get<SessionDto>("session")).Role;Authorized=Email?UiAuthorization.CanEmail(role):UiAuthorization.CanPost(role);if(Authorized)await Load();else Error="You do not have permission to use this list.";}
+    private async Task Load(){const int fetchSize=5000;Busy=true;Error=null;try{Items.Clear();for(var page=1;;page++){var batch=await Api.Get<PagedResult<InvoiceSummary>>($"invoices?status=5&page={page}&pageSize={fetchSize}");Items.AddRange(batch.Items);if(page*fetchSize>=batch.Total)break;}if(Email)Dispatch=await Api.Get<List<DispatchDto>>("dispatch");Selected.Clear();ResetPage();}catch(HttpRequestException e){Error=e.Message;}finally{Busy=false;}}
+    private async Task Process(){Busy=true;Error=null;try{if(Selected.Count==0){Error="Select at least one form.";return;}foreach(var item in Items.Where(x=>Selected.Contains(x.Id))){if(Email)await Api.Post<DispatchDto>("dispatch",new DispatchRequest(item.Id,item.Version));else await Api.Post("dispatch/post",new DispatchRequest(item.Id,item.Version));}Message=Email?"Messages queued.":"Post state saved.";await Load();}catch(HttpRequestException e){Error=e.Message;}finally{Busy=false;}}
+}

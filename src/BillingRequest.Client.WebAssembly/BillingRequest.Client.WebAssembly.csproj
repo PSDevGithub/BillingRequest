@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <PropertyGroup>
+    <PublishIISAssets>false</PublishIISAssets>
+    <RootNamespace>BillingRequest.Client</RootNamespace>
+    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.13" />
+    <ProjectReference Include="..\BillingRequest.Contracts\BillingRequest.Contracts.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,50 @@
+@page "/master-data"
+@inject BillingApi Api
+<SectionContent SectionName="Title">Master Data</SectionContent>
+<SectionContent SectionName="Actions"><li class="side-nav__item"><a href="list" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i>Form List</a></li></SectionContent>
+<PageTitle>Törzsadatok</PageTitle>
+<div class="page-heading"><div><p class="eyebrow">ADMINISZTRÁCIÓ</p><h1>Törzsadatok</h1><p>Ügyfelek, jobok, resource kódok és pénzügyi paraméterek.</p></div><button @onclick="New">+ Új törzsadat</button></div>
+@if (Error != null) { <div class="notice error" role="alert">@Error</div> }
+@if (Message != null) { <div class="notice success" role="status">@Message</div> }
+<section class="card"><div class="page-heading"><div><h2>Törzsadat-szinkron</h2><p class="muted">Utolsó kísérletek, frissesség és elkülönített hibasorok.</p></div><button disabled="@Busy" @onclick="Synchronize">Szinkron újrapróbálása</button></div>
+@if(SyncRuns.Count==0){<p class="muted">Még nem történt szinkron.</p>}else{<div class="table-wrap"><table><thead><tr><th>Időpont</th><th>Forrás</th><th>Állapot</th><th>Új</th><th>Módosult</th><th>Inaktivált</th><th>Hiba</th></tr></thead><tbody>@foreach(var run in SyncRuns){<tr><td>@run.StartedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td><td>@run.SourceSystem</td><td>@run.Status</td><td>@run.Inserted</td><td>@run.Updated</td><td>@run.Inactivated</td><td><button class="secondary" disabled="@(run.Errors==0)" @onclick="()=>ShowSyncErrors(run.Id)">@run.Errors</button></td></tr>}</tbody></table></div>}
+@if(SyncErrors.Count>0){<div class="notice error"><strong>Elkülönített hibák</strong><ul>@foreach(var item in SyncErrors){<li>@item.SourceKey: @item.Message</li>}</ul></div>}</section>
+<section class="card"><div class="filters"><label>Típus<select @bind="Kind">@foreach (var kind in Enum.GetValues<MasterDataKind>()) { <option value="@kind">@kind</option> }</select></label><label>Keresés<input @bind="Search" /></label><button disabled="@Busy" @onclick="Load">Keresés</button></div>
+<div class="table-wrap"><table><thead><tr><th>Cég / kód</th><th>Megnevezés</th><th>Állapot</th><th></th></tr></thead><tbody>@foreach (var item in Items) { <tr><td>@item.Input.Company / @item.Input.Code</td><td>@item.Input.Name</td><td>@(item.Input.Active ? "Aktív" : "Inaktív")</td><td><button class="secondary" @onclick="() => Edit(item)">Szerkesztés</button></td></tr> }</tbody></table></div><p class="muted">Legfeljebb 2000 találat; szűkítsd a keresést, ha szükséges.</p></section>
+@if (Input != null) { <EditForm Model="Input" OnValidSubmit="Save" FormName="master"><DataAnnotationsValidator /><ValidationSummary /><section class="card"><h2>Törzsadat szerkesztése</h2><div class="form-grid">
+<label>Típus<InputSelect @bind-Value="Input.Kind">@foreach (var kind in Enum.GetValues<MasterDataKind>()) { <option value="@kind">@kind</option> }</InputSelect></label>
+<label>Cég<InputSelect @bind-Value="Input.Company"><option>HU_PS</option><option>HU_AAPS</option><option>HU_TSPS</option></InputSelect></label><label>Kód<InputText @bind-Value="Input.Code" /></label><label>Megnevezés<InputText @bind-Value="Input.Name" /></label>
+<label>Kapcsolódó ügyfélkód<InputText @bind-Value="Input.CustomerCode" /></label><label>Cím<InputText @bind-Value="Input.Address" /></label><label>Adószám<InputText @bind-Value="Input.VatNumber" /></label><label>Fizetési feltétel<InputText @bind-Value="Input.PaymentTerm" /></label><label>Számérték (pl. százalék vagy nap)<InputNumber @bind-Value="Input.NumericValue" /></label><label class="check"><InputCheckbox @bind-Value="Input.Active" /> Aktív</label>
+@if(Input.Kind==MasterDataKind.Job){
+<label>Manager ID<InputText @bind-Value="Input.ManagerId" /></label><label>Manager name<InputText @bind-Value="Input.ManagerName" /></label>
+<label>Regional manager ID<InputText @bind-Value="Input.RegionalManagerId" /></label><label>Regional manager name<InputText @bind-Value="Input.RegionalManagerName" /></label>
+<label>Senior ID<InputText @bind-Value="Input.SeniorId" /></label><label>Senior name<InputText @bind-Value="Input.SeniorName" /></label>
+<label>Invoice responsible ID<InputText @bind-Value="Input.InvoiceResponsibleId" /></label><label>Invoice responsible name<InputText @bind-Value="Input.InvoiceResponsibleName" /></label>
+}
+</div><div class="actions"><button disabled="@Busy">Mentés</button></div></section></EditForm> }
+<section class="card"><h2>Árfolyam rögzítése</h2><div class="form-grid"><label>Cég<select @bind="RateCompany"><option>HU_PS</option><option>HU_AAPS</option><option>HU_TSPS</option></select></label><label>Pénznem<select @bind="RateCurrency"><option>EUR</option><option>USD</option><option>GBP</option><option>CHF</option></select></label><label>Dátum<InputDate @bind-Value="RateDate" /></label><label>HUF / 1 egység<InputNumber @bind-Value="RateValue" /></label></div><div class="actions"><button disabled="@Busy" @onclick="SaveRate">Árfolyam mentése</button></div><p class="muted">Korábbi rögzített árfolyamot a rendszer nem ír felül.</p></section>
+@code {
+    private MasterDataKind Kind;
+    private string Search = "", RateCompany = "HU_PS", RateCurrency = "EUR";
+    private DateOnly RateDate = DateOnly.FromDateTime(DateTime.Today);
+    private decimal RateValue;
+    private List<MasterDataDto> Items = [];
+    private MasterDataInput? Input;
+    private Guid? EditingId;
+    private long Version;
+    private bool Busy;
+    private string? Error, Message;
+    private List<ReferenceSyncRunDto> SyncRuns=[];
+    private List<ReferenceSyncErrorDto> SyncErrors=[];
+    protected override Task OnInitializedAsync() => LoadAll();
+    private async Task LoadAll(){await Load();await LoadSyncRuns();}
+    private async Task LoadSyncRuns(){try{SyncRuns=await Api.Get<List<ReferenceSyncRunDto>>("reference-sync?count=10");}catch(HttpRequestException e){Error=e.Message;}}
+    private Task Synchronize()=>Run(async()=>{var result=await Api.Post<ReferenceSyncDetails>("reference-sync",new{});Message=result.Run.Message;SyncErrors=result.Errors.ToList();await Load();await LoadSyncRuns();});
+    private async Task ShowSyncErrors(Guid id){try{SyncErrors=(await Api.Get<ReferenceSyncDetails>($"reference-sync/{id}")).Errors.ToList();}catch(HttpRequestException e){Error=e.Message;}}
+    private async Task Run(Func<Task> action) { Busy = true; Error = null; Message = null; try { await action(); } catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { Error = e.Message; } finally { Busy = false; } }
+    private Task Load() => Run(async () => Items = await Api.Get<List<MasterDataDto>>($"master-data?kind={Kind}&search={Uri.EscapeDataString(Search)}&includeInactive=true"));
+    private void New() { Input = new() { Kind = Kind }; EditingId = null; Version = 0; }
+    private void Edit(MasterDataDto data) { Input = System.Text.Json.JsonSerializer.Deserialize<MasterDataInput>(System.Text.Json.JsonSerializer.Serialize(data.Input)); EditingId = data.Id; Version = data.Version; }
+    private Task Save() => Run(async () => { var command = new SaveMasterData(Input!, Version); var saved = EditingId == null ? await Api.Post<MasterDataDto>("master-data", command) : await Api.Put<MasterDataDto>($"master-data/{EditingId}", command); Edit(saved); Items = await Api.Get<List<MasterDataDto>>($"master-data?kind={Kind}"); Message = "A törzsadat mentve."; });
+    private Task SaveRate() => Run(async () => { await Api.Post("exchange-rates", new ExchangeRateInput(RateCompany, RateCurrency, RateDate, RateValue)); Message = "Az árfolyam mentve."; });
+}
