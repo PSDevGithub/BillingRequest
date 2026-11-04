@@ -1,5 +1,4 @@
 using BillingRequest.Api;
-using BillingRequest.Api.Browser;
 using BillingRequest.Application;
 using BillingRequest.Contracts;
 using BillingRequest.Domain;
@@ -26,7 +25,7 @@ if (!builder.Environment.IsDevelopment() && builder.Configuration["Authenticatio
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 builder.AddBillingAuthentication();
-var browserOidc = builder.AddBrowserHosting();
+builder.AddBrowserClients();
 builder.Services.AddAuthorization();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
@@ -84,14 +83,13 @@ app.UseExceptionHandler();
 app.UseForwardedHeaders();
 app.Use(async (context, next) =>
 {
-    if (!BrowserHosting.AllowedOrigin(context, app.Configuration, app.Environment.IsDevelopment())) { context.Response.StatusCode = 403; return; }
+    if (!BrowserClients.AllowedOrigin(context, app.Configuration)) { context.Response.StatusCode = 403; return; }
     await next();
 });
+app.UseCors("BrowserClients");
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseMiddleware<ApplicationAuditMiddleware>();
-app.MapBrowserBackend(browserOidc);
-app.MapBrowserLogin(browserOidc);
 app.MapGet("/health", () => Results.Ok(new { status = "healthy", authentication = builder.Configuration["Authentication:Mode"] ?? "Local", database = builder.Configuration["Database:Provider"] ?? "Sqlite" }));
 var api = app.MapGroup("/api").RequireAuthorization();
 api.MapOperations();

@@ -23,7 +23,7 @@ public sealed class BusinessCentralReferenceDataSource(HttpClient http, IOptions
     {
         var options = configured.Value;
         Validate(options);
-        var credential = ProtectedReferenceCredential.Read(ResolvePath(options.CredentialPath));
+        var credential = options.Credential.Resolve(options.CredentialPath, ResolvePath);
         var token = await AcquireToken(credential, ct);
         var rows = new List<ReferenceMasterRow>();
         var rates = new List<ReferenceRateRow>();
@@ -66,11 +66,11 @@ public sealed class BusinessCentralReferenceDataSource(HttpClient http, IOptions
         if (options.Companies.Length == 0 || options.Companies.Any(x => !AllowedCompanies.Contains(x)))
             throw new InvalidOperationException("Ismeretlen Business Central cégprefix.");
         if (options.CommandTimeoutSeconds is < 10 or > 600) throw new InvalidOperationException("A forrás timeout értéke 10–600 másodperc lehet.");
-        if (string.IsNullOrWhiteSpace(options.CredentialPath)) throw new InvalidOperationException("A ReferenceDataSync:CredentialPath nincs beállítva.");
+        if (!options.Credential.HasValues && string.IsNullOrWhiteSpace(options.CredentialPath)) throw new InvalidOperationException("A ReferenceDataSync:Credential nincs beállítva.");
         if (!string.Equals(options.IntranetServer, AllowedIntranetServer, StringComparison.OrdinalIgnoreCase) ||
             !string.Equals(options.IntranetDatabase, AllowedIntranetDatabase, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Az Intranet jobforrás címe nincs engedélyezve.");
-        if (string.IsNullOrWhiteSpace(options.IntranetCredentialPath)) throw new InvalidOperationException("A ReferenceDataSync:IntranetCredentialPath nincs beállítva.");
+        if (string.IsNullOrWhiteSpace(options.IntranetConnectionString) && string.IsNullOrWhiteSpace(options.IntranetCredentialPath)) throw new InvalidOperationException("A ReferenceDataSync:IntranetConnectionString nincs beállítva.");
     }
 
     private async Task<string> AcquireToken(ReferenceCredential credential, CancellationToken ct)
@@ -128,7 +128,9 @@ public sealed class BusinessCentralReferenceDataSource(HttpClient http, IOptions
     }
     private static async Task ReadJobs(ReferenceDataSourceOptions options, List<ReferenceMasterRow> target, List<ReferenceSyncScope> scopes, CancellationToken ct)
     {
-        var raw = ProtectedReferenceCredential.ReadString(ResolvePath(options.IntranetCredentialPath));
+        var raw = !string.IsNullOrWhiteSpace(options.IntranetConnectionString)
+            ? options.IntranetConnectionString
+            : ProtectedReferenceCredential.ReadString(ResolvePath(options.IntranetCredentialPath));
         try
         {
             var builder = new SqlConnectionStringBuilder(raw)

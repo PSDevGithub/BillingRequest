@@ -1,25 +1,31 @@
-export async function downloadExports(paths) {
-    const failed = [];
-    for (const path of [...new Set(paths)]) {
-        try {
-            // Only existing, authenticated export downloads; never an export command.
-            if (!/^downloads\/exports\/[0-9a-f-]{36}$/i.test(path)) throw new Error('Invalid export path');
-            const url = new URL(path, document.baseURI).href;
-            const response = await fetch(url, { method: 'HEAD', credentials: 'same-origin', redirect: 'error' });
-            if (!response.ok) throw new Error('Download failed');
-            const disposition = response.headers.get('Content-Disposition') ?? '';
-            if (!/^attachment\b/i.test(disposition)) throw new Error('Expected a file');
-            const encoded = /filename\*=UTF-8''([^;]+)/i.exec(disposition)?.[1];
-            const plain = /filename="([^"]+)"|filename=([^;]+)/i.exec(disposition);
-            const name = encoded ? decodeURIComponent(encoded) : plain?.[1] ?? plain?.[2]?.trim() ?? 'export.xlsx';
+const previews = new Map();
+let nextPreview = 0;
+export function openPreview() {
+    const target = window.open('about:blank', '_blank');
+    if (!target) return null;
+    target.opener = null;
+    const id = String(++nextPreview);
+    previews.set(id, target);
+    return id;
+}
+export function closePreview(id) {
+    previews.get(id)?.close();
+    previews.delete(id);
+}
+export function saveFile(bytes, contentType, name, previewId = null) {
+    const url = URL.createObjectURL(new Blob([bytes], { type: contentType }));
+    const target = previewId ? previews.get(previewId) : null;
+    previews.delete(previewId);
+    try {
+        if (target && !target.closed && contentType === 'application/pdf') {
+            target.location.replace(url);
+        } else {
+            target?.close();
             const link = document.createElement('a');
             link.href = url;
             link.download = name.replace(/[\\/]/g, '_');
             document.body.appendChild(link);
             try { link.click(); } finally { link.remove(); }
-        } catch {
-            failed.push(path);
         }
-    }
-    return failed.length;
+    } finally { setTimeout(() => URL.revokeObjectURL(url), 60000); }
 }

@@ -7,7 +7,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'A fordítás sikertelen.' }
     $apiProfile = if ($DatabaseProfile -eq 'Sqlite') { 'sqlite' } else { 'http' }
     $api = Start-Process dotnet -ArgumentList "run --project src/BillingRequest.Api --no-build --launch-profile $apiProfile" -WorkingDirectory $solutionRoot -WindowStyle Hidden -PassThru
-    $client = Start-Process powershell -ArgumentList '-NoProfile -ExecutionPolicy Bypass -File tools/Start-StaticClient.ps1 -Port 5181' -WorkingDirectory $solutionRoot -WindowStyle Hidden -PassThru
+    $client = Start-Process powershell -ArgumentList '-NoProfile -ExecutionPolicy Bypass -File tools/Start-StaticClient.ps1 -Port 5181 -Environment Local' -WorkingDirectory $solutionRoot -WindowStyle Hidden -PassThru
     Write-Host 'API: http://localhost:5180 | Blazor: http://localhost:5181'
     Write-Host ('Adatbázisprofil: ' + $DatabaseProfile)
     Write-Host 'Leállítás: Ctrl+C ebben az ablakban. Mindkét alkalmazás kizárólag localhoston figyel.'

@@ -25,7 +25,7 @@ public sealed class BusinessCentralExternalOperationsSource(
         if (requested.Length == 0)
             return new("BusinessCentral/BCSync", DateTimeOffset.UtcNow, [], []);
 
-        var credential = ProtectedReferenceCredential.Read(ResolvePath(options.CredentialPath));
+        var credential = options.Credential.Resolve(options.CredentialPath, ResolvePath);
         var token = await AcquireToken(credential, ct);
         await using var connection = new SqlConnection(new SqlConnectionStringBuilder
         {
@@ -65,8 +65,8 @@ public sealed class BusinessCentralExternalOperationsSource(
             throw new InvalidOperationException("Ismeretlen Business Central cégprefix.");
         if (options.CommandTimeoutSeconds is < 10 or > 600)
             throw new InvalidOperationException("A Business Central ledger timeout értéke 10–600 másodperc lehet.");
-        if (string.IsNullOrWhiteSpace(options.CredentialPath))
-            throw new InvalidOperationException("A ReferenceDataSync:CredentialPath nincs beállítva.");
+        if (!options.Credential.HasValues && string.IsNullOrWhiteSpace(options.CredentialPath))
+            throw new InvalidOperationException("A ReferenceDataSync:Credential nincs beállítva.");
     }
 
     private async Task<string> AcquireToken(ReferenceCredential credential, CancellationToken ct)

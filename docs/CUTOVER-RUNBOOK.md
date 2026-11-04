@@ -1,5 +1,7 @@
 # BillingRequest próbaátállás és éles átállási forgatókönyv
 
+**2026-11-04, BR-WASM-05:** a kliens a PSApps mintájára böngészős OIDC-t és közvetlen bearer API-hívásokat használ. A korábbi BFF/proxy/tokentár leírások történeti állapotok; aktuális telepítés: [STATIC-CLIENT-DEPLOYMENT](STATIC-CLIENT-DEPLOYMENT.md). Ez nem élesítési engedély.
+
 Tervezet, 2026-09-25. **Jelenleg nem végrehajtható éles runbook:** a célkörnyezet, időpont, felelősök, RPO/RTO, végleges parancsok és üzleti elfogadás még hiányoznak. Ezeket BR-13–15 tölti ki a próba eredménye alapján.
 
 A jelenlegi felhasználói tilalom szerint az agent nem kapcsolódhat éles adatbázishoz, és nem módosíthatja a régi projektmappákat. Az alábbi éles lépéseket a kijelölt üzemeltetők végzik. A dokumentum nem oldja fel ezt a korlátozást. A fejlesztési és próbaátállási munka csak engedélyezett tesztcélokon történik.

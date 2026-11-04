@@ -1,8 +1,19 @@
 @page "/reports"
 @page "/reporting"
-@inject NavigationManager Navigation
+@inject ExportDownloads Downloads
 <PageTitle>Reporting</PageTitle>
 <SectionContent SectionName="Title">Reporting</SectionContent>
 <SectionContent SectionName="Actions"><li class="side-nav__item"><a href="list" class="side-nav__link"><i class="fas fa-list-ul side-nav__icon"></i>Form List</a></li></SectionContent>
 <div class="legacy-report"><div class="table report-selector"><div class="inputHolder width__perfm"><h4>Get Billing Form Report</h4><br/><InputDate class="input input__dateSelect" aria-label="From Date" @bind-Value="From"/></div><div class="inputHolder"><button class="material-button" disabled="@(From==null)" @onclick="Download">Get Report</button></div></div></div>
-@code{private DateOnly? From;private void Download(){if(From!=null)Navigation.NavigateTo($"downloads/reports.xlsx?from={From:yyyy-MM-dd}",forceLoad:true);}}
+@if (Error != null) { <div class="notice error" role="alert">@Error</div> }
+@code {
+    private DateOnly? From;
+    private string? Error;
+    private async Task Download()
+    {
+        if (From == null) return;
+        Error = null;
+        try { await Downloads.Download($"reports.xlsx?from={From:yyyy-MM-dd}"); }
+        catch (Exception e) when (e is HttpRequestException or JSException or TaskCanceledException) { Error = e.Message; }
+    }
+}

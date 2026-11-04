@@ -1,0 +1,7 @@
+@page "/authentication/{Action}"
+@page "/auth-callback"
+@layout AuthenticationLayout
+<RemoteAuthenticatorView Action="@(Action ?? RemoteAuthenticationActions.LogInCallback)" />
+@code {
+    [Parameter] public string? Action { get; set; }
+}

@@ -18,8 +18,7 @@ public sealed class BusinessCentralDocumentSource(HttpClient http, IOptions<Refe
         if (!Companies.Contains(company) || string.IsNullOrWhiteSpace(documentNumber) || documentNumber.Length > 100 || documentNumber.Any(char.IsControl))
             return null;
         var options = configured.Value;
-        if (string.IsNullOrWhiteSpace(options.DocumentCredentialPath)) throw new InvalidOperationException("A ReferenceDataSync:DocumentCredentialPath nincs beállítva.");
-        var credential = ProtectedReferenceCredential.Read(ResolvePath(options.DocumentCredentialPath));
+        var credential = options.DocumentCredential.Resolve(options.DocumentCredentialPath, ResolvePath);
         var token = await AcquireToken(credential, ct);
         var companyFolder = company[3..] + "HU";
         var fileName = documentNumber.Replace('/', '_').Replace('\\', '_') + ".pdf";

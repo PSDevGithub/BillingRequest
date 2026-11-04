@@ -8,3 +8,7 @@ artifacts/
 tmp/
 *.user
 *.db*
+
+src/BillingRequest.Api/appsettings.Credentials.local.json
+
+src/BillingRequest.Api/appsettings.json

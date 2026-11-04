@@ -1,11 +1,46 @@
 <Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
   <PropertyGroup>
-    <PublishIISAssets>false</PublishIISAssets>
+    <PublishIISAssets>true</PublishIISAssets>
+    <IsTransformWebConfigDisabled>true</IsTransformWebConfigDisabled>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tmp/**;Iis/**</DefaultItemExcludes>
     <RootNamespace>BillingRequest.Client</RootNamespace>
     <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="10.0.13" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.13" />
     <ProjectReference Include="..\BillingRequest.Contracts\BillingRequest.Contracts.csproj" />
   </ItemGroup>
+  <!-- Generate before asset discovery so fingerprints and compressed copies use the same base path. -->
+  <Target Name="GenerateAppBasePathIndex" BeforeTargets="ResolveProjectStaticWebAssets" Condition="'$(AppBasePath)' != ''">
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(AppBasePath)', '^/([A-Za-z0-9_-]+/)*$'))"
+           Text="AppBasePath must be an absolute application path with a trailing slash (for example /BillingRequestTest/)." />
+    <PropertyGroup>
+      <_AppIndexPath>$(IntermediateOutputPath)app-base/index.html</_AppIndexPath>
+      <_AppIndexHtml>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/wwwroot/index.html').Replace('&lt;base href="/" /&gt;', '&lt;base href="$(AppBasePath)" /&gt;'))</_AppIndexHtml>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_AppIndexPath)" Lines="$([MSBuild]::Escape('$(_AppIndexHtml)'))" Overwrite="true" WriteOnlyWhenDifferent="true" Encoding="UTF-8" />
+    <ItemGroup>
+      <Content Remove="wwwroot\index.html" />
+      <Content Include="$(_AppIndexPath)" Link="wwwroot/index.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+  <!-- Generate IIS settings before fingerprinting/compression; no post-publish scripts. -->
+  <PropertyGroup>
+    <AppBasePath Condition="'$(AppBasePath)' == ''">/</AppBasePath>
+  </PropertyGroup>
+  <Target Name="GenerateClientIisConfiguration" BeforeTargets="ResolveProjectStaticWebAssets">
+    <PropertyGroup>
+      <_ClientConfigDirectory>$(IntermediateOutputPath)client-config/</_ClientConfigDirectory>
+      <_FlatConfig>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/wwwroot/web.config').Replace('__APP_BASE__', '$(AppBasePath)'))</_FlatConfig>
+      <_RootConfig>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/Iis/web.config').Replace('__APP_BASE__', '$(AppBasePath)'))</_RootConfig>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_ClientConfigDirectory)wwwroot/web.config" Lines="$([MSBuild]::Escape('$(_FlatConfig)'))" Overwrite="true" WriteOnlyWhenDifferent="true" Encoding="UTF-8" />
+    <WriteLinesToFile File="$(_ClientConfigDirectory)web.config" Lines="$([MSBuild]::Escape('$(_RootConfig)'))" Overwrite="true" WriteOnlyWhenDifferent="true" Encoding="UTF-8" />
+    <ItemGroup>
+      <Content Remove="wwwroot\web.config" />
+      <Content Include="$(_ClientConfigDirectory)wwwroot/web.config" Link="wwwroot/web.config" CopyToPublishDirectory="PreserveNewest" />
+      <Content Include="$(_ClientConfigDirectory)web.config" Link="web.config" TargetPath="web.config" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
 </Project>

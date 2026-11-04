@@ -1,10 +1,48 @@
 # BillingRequest munkasor és folytatási állapot
 
-Frissítve: 2026-11-03. A [teljes terv](TRANSITION-PLAN.md) és az [átállási forgatókönyv](CUTOVER-RUNBOOK.md) elkészült. A BR-01, [BR-02](BR-02-RULE-LIFECYCLE.md), [BR-03](BR-03-FINANCIAL-CALENDAR-PARITY.md), [BR-05](BR-05-INVOICE-WORKFLOWS.md), BR-06, [BR-07](BR-07-AUTHORIZATION.md), [BR-08](BR-08-REFERENCE-SYNC.md), [BR-09](BR-09-EXTERNAL-OPERATIONS.md), [BR-10](BR-10-EMAIL-BACKGROUND.md), BR-11 és [BR-12](BR-12-OFFLINE-DATA-MIGRATION.md) technikailag ellenőrzött; az üzleti döntések és külső bizonyítékok nyitottak. **A Developer szerepkör, a felhasználói jogosultságkezelés, a szabálygenerálási futásnapló és az alkalmazásszintű auditnapló elkészült. A dev2 séma migrálva, a 3278-as profil Developer rangú; a három új oldal böngészős üzleti elfogadása nyitott.**
+## 2026-11-04 – BR-CONFIG-INTRANET, egyesített integrációs konfiguráció
+
+A felhasználó kérésére a három integrációs titok az API egyetlen `appsettings.json` fájljába került: `ReferenceDataSync:Credential`, `DocumentCredential`, `IntranetConnectionString`. A két BC és az Intranet DPAPI-útvonalkulcs az API alapkonfigurációjából eltávolítva. Az Intranet adat a meglévő helyi DPAPI-forrásból átemelve, kimenetbe nem került. A korábbi `appsettings.Credentials.local.json` betöltése és forrásfájlja megszűnt; csomagba nem kerül.
+
+A valódi appsettings.json Gitből kizárt és a Git-indexből eltávolított; a fájl helyben megmarad, publishkor az API-csomagba kerül. Titokmentes `appsettings.example.json` szolgál új checkout beállításához, nem futásidejű konfiguráció és nem publikált fájl. Az API alkalmazásbeállításai továbbra sem olvasnak system environment variable providert. A dev2 SQL korábbi konfigurációja és az offline Schema DPAPI-kompatibilitása változatlan; ez a kérés az integrációs credentialöket érintette.
+
+Ellenőrzés: **11/11** célzott teszt (`tmp/intranet-inline-tests.log`), köztük inline Intranet credential mellett tiltott SQL-cél elutasítása, hálózati kapcsolat és titokkiírás nélkül. API Release publish sikeres: `artifacts/api-consolidated-settings`, napló `tmp/intranet-inline-publish.log`. A publikált appsettings bájtra egyezik, nincs benne a három útvonalkulcs; külön credential és példa nem kerül a csomagba. Git kizárás és titokmentes példa ellenőrizve. Külső Intranet/BC elérés, adatbázis-kapcsolódás és telepítés nem történt, ezek igazolása nyitott.
+
+
+- 2026-11-04, VS Target Runtime: a Test.pubxml fájlból eltávolítva a VS által visszaírt explicit `RuntimeIdentifier=browser-wasm` és `SelfContained=true`. A felhasználó által beállított publikálási cél változatlan. MSBuild property-lekérdezés szerint a Blazor WebAssembly SDK továbbra is ezeket az alapértékeket adja; ezért a VS mező eltűnése nem igazolt és ettől a módosítástól nem garantálható. Publikálás/hálózati írás nem történt.
+
+Frissítve: 2026-11-04. A [teljes terv](TRANSITION-PLAN.md) és az [átállási forgatókönyv](CUTOVER-RUNBOOK.md) elkészült. A BR-01, [BR-02](BR-02-RULE-LIFECYCLE.md), [BR-03](BR-03-FINANCIAL-CALENDAR-PARITY.md), [BR-05](BR-05-INVOICE-WORKFLOWS.md), BR-06, [BR-07](BR-07-AUTHORIZATION.md), [BR-08](BR-08-REFERENCE-SYNC.md), [BR-09](BR-09-EXTERNAL-OPERATIONS.md), [BR-10](BR-10-EMAIL-BACKGROUND.md), BR-11 és [BR-12](BR-12-OFFLINE-DATA-MIGRATION.md) technikailag ellenőrzött; az üzleti döntések és külső bizonyítékok nyitottak. **A Developer szerepkör, a felhasználói jogosultságkezelés, a szabálygenerálási futásnapló és az alkalmazásszintű auditnapló elkészült. A dev2 séma migrálva, a 3278-as profil Developer rangú; a három új oldal böngészős üzleti elfogadása nyitott.**
 
 ## Következő ajánlott utasítás
 
+### BR-CONFIG-BC – Business Central credential appsettingsben (2026-11-04)
+
+- Külön felhasználói kérés: az API két BC DPAPI-hivatkozása helyett `Credential`/`DocumentCredential` objektumok. A valódi értékek a Gitből kizárt API `appsettings.Credentials.local.json` fájlban; automatikus betöltés és API-publikálás. Törzs/ledger és dokumentum adapter átvezetve, célkorlátozások megmaradtak.
+- A két credential helyileg átemelve, titok kimenetbe nem került. Intranet/dev2 SQL és offline Schema DPAPI-kezelése változatlan. Külső szolgáltatói igazolás/üzleti elfogadás külön nyitott; adatbázis-kapcsolódás nem történt.
+- Automatizált ellenőrzések és publikációs bizonyíték: VERIFICATION aktuális bejegyzése.
+
+### BR-WASM-05 – PSApps mintájú böngészős OIDC és közvetlen API (2026-11-04)
+
+- Felhasználói megbízásra megvalósítva: Blazor `AddOidcAuthentication`, `billingui`, `id_token token`, `openid profile authorization billing` scope-ok; appsettingsből közvetlen API-cím és OIDC-beállítások. A `bff/api/` helyett a publikus gateway `/api/` végpontjai kapják az Authorization fejlécet.
+- Megszűnt: BFF bootstrap/továbbítás, szerveroldali OIDC-cookie és tokentár, CSRF-köztes réteg, frontend IIS/Node API-proxy. A callback a Blazor SPA-ban fut. Az API JWT-, profil- és üzleti jogosultságellenőrzése megmaradt; originlista és bearerhez szükséges CORS készült.
+- Letöltések: export/újraexport, PDF, csatolmány, riport és előkészített e-mail hitelesített API-kérés + Blob letöltés; kézi exportlinkek megmaradtak. PDF-előnézethez új ablak, blokkolt popupnál letöltés. A token nem URL-paraméter.
+- Automatizáltan ellenőrzött: teljes .NET **242/242**, Node **4/4**, tiszta solution Release build, Test és Production Release publish, Test 127 fájlos HTTP-próbával. Edge headless, szimulált IdP/API: bejelentkezés/callback, közvetlen bearer session/lista, riportfájl, logout és frontend-visszatérés/új mock bejelentkezés sikeres, 0 pageerror és 0 BFF-hívás. A tesztszám változása a megszűnt BFF/tokentár tesztjeinek cseréjéből ered.
+- Külső és üzleti elfogadás nyitott: tényleges IdentityServer `billingui` SPA-origin/callback/logout regisztráció, IdP CORS és TLS, IIS-telepítés, teljes vállalati login/logout és nagyfájl-próba. Production jelenleg előkészítő profil teszt API-címmel. Nincs hálózati telepítés vagy vállalati adatbázis-hozzáférés.
+- Ez felváltja a BR-WASM-04 BFF-megőrzését. [Telepítés](STATIC-CLIENT-DEPLOYMENT.md), bizonyíték: VERIFICATION.
+
+### BR-WASM-04 – PSApps mintájú klienskonfiguráció és publikálás (2026-11-04)
+
+- Külön felhasználói kérésre megvalósítva: `wwwroot/appsettings.json` és Development/Test/Production változatok, konfigurációból olvasott `BillingApi:BaseUrl`, Test/Production SDK mappapublikálási profilok. A `FolderProfile` a Test kompatibilitási neve. Az index és a két IIS-konfiguráció MSBuild közben, fingerprint/tömörítés előtt készül; nincs PowerShell publish hook vagy külön publikáló script.
+- Megszűnt hiány: a publikált index/proxy utólagos PowerShell-átírása és a külön hálózati másoló szükségessége. A projektbe korábban került `tmp` csomagok kizárva a kiadásból. A helyi módosításokat tartalmazó régi scriptek mentése: `tmp/retired-client-publish-scripts-20261104`.
+- Automatizáltan ellenőrzött: Test, Production és FolderProfile Release publish; a Test csomag 117 fájlos HTTP/fake API-próbája, tömörített index és környezetválasztás; 7/7 Node teszt; 20/20 WebAssemblyHostTests. Részletek: VERIFICATION.
+- A profilok kizárólag repo alatti helyi csomagot készítenek. Ez felváltja a BR-WASM-03 korábbi scriptes/hálózati publikálási eljárását. Production egy előkészítő profil, még nem jóváhagyott éles célkonfiguráció.
+- Külső igazolás és üzleti elfogadás: VS Publish gomb, tényleges IIS/ARR/TLS, céges login/logout továbbra is nyitott. BFF-hitelesítés megmaradt; hálózati telepítés és adatbázis-kapcsolódás nem történt. [Aktuális útmutató](STATIC-CLIENT-DEPLOYMENT.md).
+
 ### BR-WASM-03 – BillingRequestTest IIS-alútvonal (2026-10-30)
+
+- 2026-11-04 felhasználói helyesbítés: az IIS belső API proxy helyes célja **`https://10.0.155.10/gateway/BillingRequestTest/`**. Mindkét csomagoló és a másoló validációja erre állítva; a korábbi hostname visszaállítása téves volt. A meglévő helyi VS staging csomag újraelőkészítése és `-ValidateOnly` ellenőrzése sikeres. Hálózati telepítés nem történt; a belső proxy IIS/TLS működése külön külső igazolásra vár.
+
+- 2026-11-04 VS publish hibajavítás: a másoló helyi módosítása IP-alapú API-címet várt, miközben mindkét csomagoló és a tényleges VS `PubTmp/Out` konfiguráció a dokumentált inside2:10443 gatewayt használja. Az ellenőrzés ismét ezzel egyezik; új `-ValidateOnly` kapcsolóval a helyi csomag hálózati hozzáférés nélkül ellenőrizhető. A konkrét VS staging csomag ellenőrzése sikeres. Hálózati másolás és VS Publish teljes újrafuttatás nem történt; IIS/ARR és OIDC elfogadás továbbra is nyitott.
 
 - 2026-11-04 távoli kontroll: a gateway `/health` **200** JSON-t ad (`healthy`, `Bearer`, `Dev2`), a gateway közvetlen `/bff/bootstrap` hitelesítés nélkül a várt **401** JSON-t. A kliens `/BillingRequestTest/bff/bootstrap`, `/login` és `/health` útvonalai továbbra is **IIS 404** választ adnak. A hálózati csomagban a külső és a `wwwroot/web.config` is jelen van (2026-11-03 19:50); a publikus `index.html` és `legacy.css` SHA-256 lenyomata egyezik a hálózati `wwwroot` fájlokkal. Ez a statikus állományok frissülését bizonyítja, a tényleges IIS webgyökér `web.config` betöltését vagy az ARR proxy működését nem. A fejlesztői csomagban a proxy szabály megvan; az üzemeltetésnek az IIS tényleges fizikai mappájában és URL Rewrite/ARR beállításában kell ellenőriznie a szabályt. A publikus bootstrap és OIDC még nincs igazolva.
 
@@ -64,6 +102,8 @@ Ez egységesíti a Rule Editor kliens- és szervervalidációját, lezárja a c�
 
 | ID | Megnevezés | Állapot | Fő függőség / külső feltétel |
 |---|---|---|---|
+| BR-WASM-05 | Böngészős OIDC és közvetlen API | Megvalósítva, automatizáltan ellenőrzött | Vállalati IdP/IIS és üzleti elfogadás nyitott |
+| BR-WASM-04 | PSApps mintájú konfiguráció/publikálás | Megvalósítva, automatizáltan ellenőrzött | VS/IIS/ARR/TLS, vállalati és üzleti elfogadás nyitott |
 | BR-01 | Funkcióleltár, egyezőségi tesztalap | Ellenőrzött; üzleti elfogadásra vár | 58 művelet és 191 SQL objektum besorolva; referenciaadat és 18 döntés nyitott |
 | BR-02 | Önálló szabályok és életciklus | Ellenőrzött | Üzleti átvétel a BR-14 része |
 | BR-03 | Pénzügyi és naptár-azonosság | Technikailag ellenőrzött; üzleti referencia kell | 133 zöld teszt; IN-01, DEC-007/008 nyitott |

@@ -1,6 +1,7 @@
 @inherits LayoutComponentBase
 @inject BillingApi Api
-@inject BrowserSession BrowserSession
+@inject IConfiguration Configuration
+@inject NavigationManager Navigation
 <div class="legacy-shell @(Collapsed ? "sidebar-collapsed" : "")">
     <header class="header">
         <div class="logo-holder"><a href="list" class="logo" aria-label="Process Solutions"></a></div>
@@ -19,13 +20,14 @@
         }
         </ul>
         <a href="assets/user-manual.pdf" target="_blank" class="side-nav__link documentation"><i class="fas fa-question-circle side-nav__icon"></i><span>User Manual</span></a>
-        @if (BrowserSession.OidcEnabled) { <form method="post" action="logout" class="signout"><input type="hidden" name="__RequestVerificationToken" value="@BrowserSession.AntiforgeryToken" /><button type="submit" class="side-nav__button">Sign out</button></form> }
+        @if (Configuration["Authentication:Mode"] != "Local") { <button type="button" class="side-nav__button signout" @onclick="SignOut">Sign out</button> }
     </nav>
     <main class="legacy-workspace">@Body</main>
     <div class="footer-div"><footer class="footer"><div class="footer__1"></div><div class="footer__2"></div><div class="footer__3"></div><div class="footer__4"></div></footer><div class="footer-text"><span>Last modified: 2019-08-27</span></div></div>
 </div>
 <div id="blazor-error-ui">Váratlan alkalmazáshiba történt. <a href="">Oldal újratöltése</a></div>
 @code {
+    private void SignOut() => Navigation.NavigateToLogout("authentication/logout");
     private bool Collapsed;
     private string Username = "";
     private UserRole Role;

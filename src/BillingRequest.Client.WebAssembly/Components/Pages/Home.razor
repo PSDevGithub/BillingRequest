@@ -20,8 +20,8 @@
 <PageTitle>Form List</PageTitle>
 @if (Error != null) { <div class="notice error" role="alert">@Error</div> }
 @if (Message != null) { <div class="notice success" role="status">@Message</div> }
-@if (Download != null) { <div class="notice"><a href="@Download">Download Excel export</a></div> }
-@foreach (var batch in Downloads) { <div class="notice"><a href="downloads/exports/@batch.Id">@batch.FileName</a></div> }
+@if (Download != null) { <div class="notice"><DownloadLink Path="@Download">Download Excel export</DownloadLink></div> }
+@foreach (var batch in Downloads) { <div class="notice"><DownloadLink Path="@($"exports/{batch.Id}")">@batch.FileName</DownloadLink></div> }
 @if (Downloads.Count > 1) { <div class="notice" role="status">If your browser downloads only one file, use the links above to download the remaining company files.</div> }
 <div class="legacy-list">
 <div class="table">
@@ -38,7 +38,7 @@
     @if (Busy) { <div class="notice" role="status">Loading...</div> }
     @foreach (var item in Visible) {
         <div class="table__tr-tb" @key="item.Id">
-        @for (var i = 0; i < Columns.Length; i++) { <div class="@Widths[i]">@if (i == 1 && !string.IsNullOrWhiteSpace(item.DocumentNumber)) { <a href="downloads/invoices/@item.Id/document" target="_blank" rel="noopener noreferrer">@item.DocumentNumber</a> } else { @Value(item, i) }</div> }
+        @for (var i = 0; i < Columns.Length; i++) { <div class="@Widths[i]">@if (i == 1 && !string.IsNullOrWhiteSpace(item.DocumentNumber)) { <DownloadLink Path="@($"invoices/{item.Id}/document")" Preview="true">@item.DocumentNumber</DownloadLink> } else { @Value(item, i) }</div> }
         <div class="table__td--edit"><a class="@(Editable(item) ? "table__td--edit-dif--a" : "table__td--edit-view--a")" href="formeditor/form/@item.Number"><i class="@(Editable(item) ? "fas fa-pencil-alt table__edit-icon" : "far fa-eye table__view-icon")"></i><span>@(Editable(item) ? "Edit" : "View")</span></a></div>
         @if (CanExport) { <div class="table__td--export--tb">@if (item.Status == RequestStatus.Submitted) { <input type="checkbox" aria-label="Export @item.Name" checked="@Selected.Contains(item.Id)" @onchange="e => Toggle(item.Id, e.Value is true)" /> }</div> }
         </div>
@@ -94,7 +94,7 @@
     private async Task Load(int? expectedRevision=null) { var revision=expectedRevision??++LoadRevision; Busy = true; Error = null; try { var result=await Api.Get<PagedResult<InvoiceSummary>>(Query(Page,PageSize)); if(revision!=LoadRevision)return; Items=result.Items.ToList();Total=result.Total; } catch (HttpRequestException e) { if(revision==LoadRevision)Error = e.Message; } finally { if(revision==LoadRevision)Busy = false; } }
     private async Task LoadResponsibleOptions(){try{var result=await Api.Get<ResponsibleFilterOptions>($"invoice-responsibles?x=1{ColumnFilters()}");ResponsibleOptions=result.People.ToList();HasOtherResponsible=result.HasOther;}catch(HttpRequestException e){Error=e.Message;}}
     private async Task ResponsibleChanged(HashSet<string>? selected){Responsibles=selected;Page=1;await Load();}
-    private async Task Export() { Error = null; Busy = true; Download = null; Downloads = []; try { Downloads = await Api.Post<List<ExportBatchDto>>("exports/multiple", new ExportRequest(Selected.Where(SelectedVersions.ContainsKey).Select(id => new ExportSelection(id,SelectedVersions[id])).ToArray())); Selected.Clear();SelectedVersions.Clear();await Load(); await StartDownloads(Downloads.Select(x=>$"downloads/exports/{x.Id}")); } catch (HttpRequestException e) { Error = e.Message; } finally { Busy = false; } }
+    private async Task Export() { Error = null; Busy = true; Download = null; Downloads = []; try { Downloads = await Api.Post<List<ExportBatchDto>>("exports/multiple", new ExportRequest(Selected.Where(SelectedVersions.ContainsKey).Select(id => new ExportSelection(id,SelectedVersions[id])).ToArray())); Selected.Clear();SelectedVersions.Clear();await Load(); await StartDownloads(Downloads.Select(x=>$"exports/{x.Id}")); } catch (HttpRequestException e) { Error = e.Message; } finally { Busy = false; } }
     private async Task ExternalLoad() { Busy = true; Error = null; Message = null; try { var result = await Api.Post<IntegrationRunDetails>("external-operations/load", new { }); Message = result.Run.Message; await Load(); } catch (HttpRequestException e) { Error = e.Message; } finally { Busy = false; } }
 }
 

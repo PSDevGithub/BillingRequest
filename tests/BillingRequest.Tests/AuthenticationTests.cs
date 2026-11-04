@@ -106,6 +106,29 @@ public sealed class AuthenticationTests
         Assert.Equal(expected, (await client.GetAsync("/api/session")).StatusCode);
     }
 
+    [Fact] public async Task DirectBrowserApiSupportsPreflightAndExposesFileNames()
+    {
+        using var factory = new Factory(); using var client = factory.CreateClient();
+        using var preflight = new HttpRequestMessage(HttpMethod.Options, "/api/reports.xlsx");
+        preflight.Headers.Add("Origin", "http://localhost:4200");
+        preflight.Headers.Add("Access-Control-Request-Method", "GET");
+        preflight.Headers.Add("Access-Control-Request-Headers", "authorization");
+        using var allowed = await client.SendAsync(preflight);
+        Assert.Equal(HttpStatusCode.NoContent, allowed.StatusCode);
+        Assert.Equal("http://localhost:4200", Assert.Single(allowed.Headers.GetValues("Access-Control-Allow-Origin")));
+        client.DefaultRequestHeaders.Add("Origin", "http://localhost:4200");
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/session")).StatusCode);
+        client.DefaultRequestHeaders.Add("Cookie", ".BillingRequest.Session=obsolete-cookie");
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/session")).StatusCode);
+        client.DefaultRequestHeaders.Authorization = new("Bearer", Token("valid"));
+        using var report = await client.GetAsync("/api/reports.xlsx?from=2026-01-01");
+        Assert.Equal(HttpStatusCode.OK, report.StatusCode);
+        Assert.Contains("Content-Disposition", string.Join(",", report.Headers.GetValues("Access-Control-Expose-Headers")));
+        Assert.NotNull(report.Content.Headers.ContentDisposition);
+        foreach (var route in new[] { "/bff/bootstrap", "/login", "/downloads/reports.xlsx" })
+            Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(route)).StatusCode);
+    }
+
     [Fact] public async Task GroupMappingCreatesCanonicalSessionIdentity()
     {
         using var factory = new Factory(); using var client = factory.CreateClient();

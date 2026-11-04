@@ -6,8 +6,12 @@
 
   <ItemGroup>
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.9" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="appsettings.Credentials.local.json" />
+    <Content Remove="appsettings.example.json" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -1,5 +1,7 @@
 # BillingRequest teljes kiváltási terv
 
+**2026-11-04, BR-WASM-05:** a kliens a PSApps mintájára böngészős OIDC-t és közvetlen bearer API-hívásokat használ. A korábbi BFF/proxy/tokentár leírások történeti állapotok; aktuális telepítés: [STATIC-CLIENT-DEPLOYMENT](STATIC-CLIENT-DEPLOYMENT.md). Ez nem élesítési engedély.
+
 Verzió: 1.0 · Készült: 2026-09-25 · Állapot: végrehajtásra előkészített terv.
 
 Ez a dokumentum a hátralévő fejlesztés és átállás vezérfonala. A felhasználó csomagonként adja ki a munkát, például: **„Csinálhatod a BR-01-et.”** A terv elkészítése nem jelenti a csomagok elindítását. A soron következő feladatot és a készültséget a [WORK-QUEUE](WORK-QUEUE.md) tartalmazza.

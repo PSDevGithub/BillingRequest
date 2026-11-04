@@ -11,7 +11,7 @@
     "http": {
       "commandName": "Executable",
       "executablePath": "powershell.exe",
-      "commandLineArgs": "-NoProfile -ExecutionPolicy Bypass -File ../../tools/Start-StaticClient.ps1 -Port 5181",
+      "commandLineArgs": "-NoProfile -ExecutionPolicy Bypass -File ../../tools/Start-StaticClient.ps1 -Port 5181 -Environment Local",
       "workingDirectory": "$(ProjectDir)",
       "launchBrowser": true,
       "launchUrl": "http://localhost:5181"

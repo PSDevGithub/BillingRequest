@@ -1,5 +1,21 @@
 # Fejlesztői adatbázis és hitelesítés
 
+## 2026-11-04 – BR-CONFIG-INTRANET, egyesített integrációs konfiguráció
+
+A felhasználó kérésére a három integrációs titok az API egyetlen `appsettings.json` fájljába került: `ReferenceDataSync:Credential`, `DocumentCredential`, `IntranetConnectionString`. A két BC és az Intranet DPAPI-útvonalkulcs az API alapkonfigurációjából eltávolítva. Az Intranet adat a meglévő helyi DPAPI-forrásból átemelve, kimenetbe nem került. A korábbi `appsettings.Credentials.local.json` betöltése és forrásfájlja megszűnt; csomagba nem kerül.
+
+A valódi appsettings.json Gitből kizárt és a Git-indexből eltávolított; a fájl helyben megmarad, publishkor az API-csomagba kerül. Titokmentes `appsettings.example.json` szolgál új checkout beállításához, nem futásidejű konfiguráció és nem publikált fájl. Az API alkalmazásbeállításai továbbra sem olvasnak system environment variable providert. A dev2 SQL korábbi konfigurációja és az offline Schema DPAPI-kompatibilitása változatlan; ez a kérés az integrációs credentialöket érintette.
+
+Ellenőrzés: **11/11** célzott teszt (`tmp/intranet-inline-tests.log`), köztük inline Intranet credential mellett tiltott SQL-cél elutasítása, hálózati kapcsolat és titokkiírás nélkül. API Release publish sikeres: `artifacts/api-consolidated-settings`, napló `tmp/intranet-inline-publish.log`. A publikált appsettings bájtra egyezik, nincs benne a három útvonalkulcs; külön credential és példa nem kerül a csomagba. Git kizárás és titokmentes példa ellenőrizve. Külső Intranet/BC elérés, adatbázis-kapcsolódás és telepítés nem történt, ezek igazolása nyitott.
+
+
+## Business Central hitelesítés appsettingsből (2026-11-04)
+
+A felhasználó kérésére az API `ReferenceDataSync:Credential` és `ReferenceDataSync:DocumentCredential` szekciókat olvas, mindkettő `TenantId`, `ClientId`, `ClientSecret` mezőkkel. A valódi értékek a Gitből kizárt `src/BillingRequest.Api/appsettings.Credentials.local.json` fájlban vannak, a korábbi helyi DPAPI-adatokból átemelve. Az API minden környezetben betölti, és publikáláskor az API-csomagba másolja. Az alap `appsettings.json` csak üres mezőket tartalmaz. Ez a fájl olvasható titkokat tartalmaz: a szerveroldali API konfigurációja, nem kerülhet a statikus frontendbe vagy Gitbe.
+
+A két Business Central DPAPI-fájl az API-hoz többé nem szükséges. A régi offline Schema eszköz explicit DPAPI-beállításai kompatibilitásként megmaradtak. Az Intranet és a dev2 SQL DPAPI-kezelése változatlan. Hiányosan kitöltött inline credential hibát ad, nem vált vissza csendben DPAPI-ra. A lentebbi korábbi Business Central DPAPI-leírások az offline eszközökre/történeti állapotra vonatkoznak.
+
+
 ## Engedélyezett SQL Server
 
 A megerősített cél: `10.0.1.17\PSDEV2,15001`, adatbázis: `BillingRequest_Refactoring`. Kizárólag ez a pontos cím/instance/port és a korábbi dev2 aliasok engedélyezettek; más adatbázis, attach/failover és TrustServerCertificate továbbra is tiltott. A felhasználó az új címhez kifejezetten `Encrypt=false` beállítást adott: a titkosítási kivétel csak erre az egy végpontra vonatkozik. A dev2 aliasok továbbra is ellenőrzött, titkosított kapcsolatot kérnek.
@@ -37,15 +53,15 @@ A generálási kulcs, valamint a rule ID + számladátum egyezés megakadályozz
 
 API-beállítások: `Authentication:Mode=Bearer`, HTTPS `Authentication:Authority`, `Authentication:Audience` az `appsettings.Production.json` fájlban. A token aláírása, kibocsátója, címzettje és lejárata ellenőrzött. A régi BillingRequest-kompatibilis profil `Authentication:Identity:UseLegacyUserProfiles=true` mellett a numerikus `sub` claimet a migrált `UserProfiles` táblához rendeli. Az inside2 IdP jelenlegi, lejárt X.509 aláíró tanúsítványához a Production és a legacy Development appsettings fájlban az `Authentication:Compatibility:AllowExpiredSigningCertificate=true` célzott átmeneti kapcsoló aktív; ez csak a tanúsítvány időablakát kerüli meg, az RS256 aláírás és a többi tokenellenőrzés megmarad. Az IdP tanúsítványcseréje után a kapcsolót el kell távolítani. A felhasználócsomag frissítése: `Invoke-LegacyImport.ps1 -Mode ExportUsers`, majd `-Mode ApplyUsers`; a forrás csak olvasható kapcsolatot kap. Az általános csoportos mód továbbra is konfigurálható a `GroupRoles` beállítással.
 
-A böngészős bejelentkezés beállításai az API `BrowserAuthentication` appsettings-szekciójában vannak (Mode=Oidc, Authority, ClientId, Scopes, PublicOrigin, SharedKeyPath, SessionStorePath). Az API JWT-ellenőrzése az `Authentication` szekcióból olvas. A régi Client host megszűnt; titkot és tokent az API kezel.
+A böngészős OIDC-bejelentkezés a Client.WebAssembly `wwwroot/appsettings*.json` fájljainak `Authentication` szekcióját használja, a közvetlen API-cím a `BillingApi:BaseUrl`. A `billingui` kliens `openid profile authorization billing` scope-okat kér. Az API JWT-ellenőrzése a saját `Authentication` szekciójából olvas; a frontend origineket a `BrowserClients:AllowedOrigins` sorolja fel. BFF és szerveroldali böngészős tokentár nincs.
 
 ## WebAssembly kliens (2026-10-28)
 
 A `BillingRequest.Client.WebAssembly` önálló, statikusan publikálható kliens. A frontend webszerverén nem kell .NET runtime vagy Hosting Bundle. A .NET WebAssembly runtime a böngészőben fut, az alkalmazás fájljaival együtt töltődik le.
 
-Publikálás: `tools/Publish-Release.ps1`. A kimenet külön `client` statikus gyökér és `api` szolgáltatás. A VS solution profilok Api + Client.WebAssembly indításúak, a helyi statikus fejlesztői szerverhez Node.js szükséges.
+Publikálás: a Client.WebAssembly `Test`/`Production` profiljával vagy `dotnet publish` paranccsal, külön publikáló PowerShell nélkül. A kliens publikus konfigurációja a `wwwroot/appsettings*.json` fájlokban van. Részletek: [STATIC-CLIENT-DEPLOYMENT](STATIC-CLIENT-DEPLOYMENT.md). A kliens és az API külön publikálható. A VS solution profilok Api + Client.WebAssembly indításúak, a helyi statikus fejlesztői szerverhez Node.js szükséges.
 
-A részletes IIS/nginx reverse proxy, OIDC konfigurációátvezetés, helyi indítás és pontos publikálási könyvtárak a [statikus kliens telepítési leírásában](STATIC-CLIENT-DEPLOYMENT.md) vannak. A `/bff`, `/downloads`, login/logout és callback útvonalak az API-hoz kerülnek; a form/rule URL-ek változatlanok. A CSRF-védelem, szerveroldali tokenkezelés és JWT/jogosultság-ellenőrzés megmaradt.
+A statikus kiszolgálás, közvetlen API-cím, OIDC callback, CORS és publikálás részletei: [telepítési leírás](STATIC-CLIENT-DEPLOYMENT.md).
 
 A vállalati callback/logout, IIS/ARR és Visual Studio F5 ellenőrzése külön külső elfogadási pont. A korábbi BR-WASM-01 hostos publikálási utasítását ez a változás felváltja.
 

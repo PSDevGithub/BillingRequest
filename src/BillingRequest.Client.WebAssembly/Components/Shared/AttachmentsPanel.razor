@@ -2,7 +2,7 @@
 <section class="legacy-attachments"><span class="basicTitle attachment-label">Attachments</span>
 @if (Error != null) { <div class="notice error" role="alert">@Error</div> }
 @if (Editable) { <label>Add attachment<InputFile OnChange="Upload" disabled="@Busy" /></label> }
-@foreach (var file in Items) { <div class="history"><a href="@($"downloads/attachments/{file.Id}")">@file.FileName</a> <span>@((file.Length / 1024m).ToString("N1")) KB · @file.UploadedAt.ToLocalTime()</span>@if (Editable) { <button class="text-danger" disabled="@Busy" @onclick="() => Delete(file)">Remove</button> }</div> }
+@foreach (var file in Items) { <div class="history"><DownloadLink Path="@($"attachments/{file.Id}")">@file.FileName</DownloadLink> <span>@((file.Length / 1024m).ToString("N1")) KB · @file.UploadedAt.ToLocalTime()</span>@if (Editable) { <button class="text-danger" disabled="@Busy" @onclick="() => Delete(file)">Remove</button> }</div> }
 @if (Items.Count == 0) { <p class="muted">No attachments.</p> }
 </section>
 @code {

@@ -12,9 +12,13 @@ public sealed class ReferenceDataSourceOptions
     public int IntervalMinutes { get; set; } = 60;
     public string Provider { get; set; } = "Json";
     public string SnapshotPath { get; set; } = "";
+    public BusinessCentralCredential Credential { get; set; } = new();
+    public BusinessCentralCredential DocumentCredential { get; set; } = new();
+    // Legacy offline tools can still read their DPAPI files. The API uses inline credentials.
     public string CredentialPath { get; set; } = "";
     public string DocumentCredentialPath { get; set; } = "";
     public string DocumentLegacyRoot { get; set; } = "";
+    public string IntranetConnectionString { get; set; } = "";
     public string IntranetCredentialPath { get; set; } = "";
     public string Server { get; set; } = "syn-prodHu-ondemand.sql.azuresynapse.net";
     public string Database { get; set; } = "BCSync";

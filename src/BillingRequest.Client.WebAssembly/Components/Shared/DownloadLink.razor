@@ -1,0 +1,18 @@
+@inject ExportDownloads Downloads
+<a href="#" @onclick="Download" @onclick:preventDefault="true" aria-disabled="@Busy">@ChildContent</a>
+@if (Error != null) { <span class="notice error" role="alert">@Error</span> }
+@code {
+    [Parameter, EditorRequired] public string Path { get; set; } = "";
+    [Parameter] public bool Preview { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    private bool Busy;
+    private string? Error;
+    private async Task Download()
+    {
+        if (Busy) return;
+        Busy = true; Error = null;
+        try { await Downloads.Download(Path, Preview); }
+        catch (Exception e) when (e is HttpRequestException or JSException or TaskCanceledException) { Error = e.Message; }
+        finally { Busy = false; }
+    }
+}

@@ -16,7 +16,9 @@ public sealed class SqlSeniorPlanningSource(IOptions<ReferenceDataSourceOptions>
         if (jobs.Length == 0) return new([], []);
         if (jobs.Length > 200) throw new InvalidOperationException("Legfeljebb 200 Senior Planning job kérdezhető le egyszerre.");
         var options = configured.Value;
-        var raw = ProtectedReferenceCredential.ReadString(ResolvePath(options.IntranetCredentialPath));
+        var raw = !string.IsNullOrWhiteSpace(options.IntranetConnectionString)
+            ? options.IntranetConnectionString
+            : ProtectedReferenceCredential.ReadString(ResolvePath(options.IntranetCredentialPath));
         try
         {
             var builder = new SqlConnectionStringBuilder(raw)
