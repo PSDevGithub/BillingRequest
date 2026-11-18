@@ -7,6 +7,8 @@ import { brotliDecompressSync, gunzipSync } from 'node:zlib';
 import { createStaticClient } from './static-client.mjs';
 
 const packageRoot = path.resolve(process.argv[2]);
+const environment = process.argv[3] ?? 'Test';
+assert.ok(['Test', 'Production'].includes(environment), 'Expected Test or Production environment');
 const wrapped = await fs.access(path.join(packageRoot, 'wwwroot', 'index.html')).then(() => true, () => false);
 const root = wrapped ? path.join(packageRoot, 'wwwroot') : packageRoot;
 const html = await fs.readFile(path.join(root, 'index.html'), 'utf8');
@@ -29,13 +31,13 @@ for (const [extension, decompress] of [['br', brotliDecompressSync], ['gz', gunz
     const compressed = await fs.readFile(path.join(root, 'index.html.' + extension)).catch(() => null);
     if (compressed) assert.equal(decompress(compressed).toString('utf8'), html);
 }
-const settings = JSON.parse(await fs.readFile(path.join(root, 'appsettings.Test.json'), 'utf8'));
+const settings = JSON.parse(await fs.readFile(path.join(root, `appsettings.${environment}.json`), 'utf8'));
 assert.equal(settings.BillingApi.BaseUrl, 'https://inside2.process-solutions.hu:10443/gateway/BillingRequestTest/api/');
 assert.equal(settings.Authentication.ClientId, 'billingui');
 assert.doesNotMatch(config, /bff|type="Rewrite" url="https?:/i);
 const frameworkFiles = await fs.readdir(path.join(root, '_framework'));
 const runtimeConfig = await fs.readFile(path.join(root, '_framework', frameworkFiles.find(name => /^dotnet(?:\.[^.]+)?\.js$/.test(name))), 'utf8');
-assert.match(runtimeConfig, /"applicationEnvironment"\s*:\s*"Test"/);
+assert.match(runtimeConfig, new RegExp(`"applicationEnvironment"\\s*:\\s*"${environment}"`));
 assert.doesNotMatch(await fs.readFile(path.join(root, 'appsettings.json'), 'utf8'), /ConnectionStrings|ClientSecret|Password/i);
 const listen = server => new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${server.address().port}`)));
 const close = server => new Promise(resolve => { server.close(resolve); server.closeAllConnections?.(); });

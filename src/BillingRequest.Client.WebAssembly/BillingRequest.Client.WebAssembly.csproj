@@ -9,7 +9,8 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="10.0.13" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.13" />
-    <ProjectReference Include="..\BillingRequest.Contracts\BillingRequest.Contracts.csproj" />
+    <!-- VS passes the browser RID globally; Contracts is a platform-neutral library. -->
+    <ProjectReference Include="..\BillingRequest.Contracts\BillingRequest.Contracts.csproj" GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained" />
   </ItemGroup>
   <!-- Generate before asset discovery so fingerprints and compressed copies use the same base path. -->
   <Target Name="GenerateAppBasePathIndex" BeforeTargets="ResolveProjectStaticWebAssets" Condition="'$(AppBasePath)' != ''">

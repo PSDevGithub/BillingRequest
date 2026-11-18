@@ -31,9 +31,9 @@ dotnet publish src/BillingRequest.Client.WebAssembly -c Release -p:PublishProfil
 dotnet publish src/BillingRequest.Api -c Release -o artifacts/api-publish
 ```
 
-A profilok repo alatti `artifacts/client-test` és `artifacts/client-production` mappákba publikálnak. A Production profil előkészítő minta, jelenlegi API-beállításai a teszt gatewayre mutatnak: éles telepítés előtt jóváhagyott címek és IdP-regisztráció szükséges. Nem hajt végre hálózati/éles telepítést.
+Az aktuális VS-profilok `PublishUrl` értéke a felhasználó által beállított BillingRequestTest hálózati cél. Helyi ellenőrzéshez a `PublishDir` és `PublishUrl` értékét is repo alatti mappára kell felülírni. A Production profil előkészítő minta, jelenlegi API-beállításai a teszt gatewayre mutatnak: éles telepítés előtt jóváhagyott címek és IdP-regisztráció szükséges. A VS Publish hálózati másolást végezhet; az agent helyi ellenőrzése nem telepít.
 
-Az `AppBasePath` a `.pubxml` fájlban van; Test: `/BillingRequestTest/`. A környezetet a `WasmApplicationEnvironmentName` választja ki. MSBuild az asset-fingerprintelés és tömörítés előtt állítja elő az indexet és az IIS-konfigurációt.
+Az `AppBasePath` a `.pubxml` fájlban van; Test és a jelenleg ugyanoda célzó Production: `/BillingRequestTest/`. Más telepítési alútvonal esetén ezt is a tényleges URL-hez kell igazítani; a környezet neve önmagában nem határozza meg az útvonalat. A környezetet a `WasmApplicationEnvironmentName` választja ki. MSBuild az asset-fingerprintelés és tömörítés előtt állítja elő az indexet és az IIS-konfigurációt.
 
 A teljes SDK-kimenetben `wwwroot/`, `dotnet.js`, két SDK JSON és `web.config` található. IIS-ben a teljes mappa telepíthető; ha csak a `wwwroot` tartalma kerül a webgyökérbe, az ottani `web.config` használható. Mindkét konfiguráció statikus kiszolgálást és SPA fallbacket biztosít, beleértve az `auth-callback` és `authentication/*` útvonalakat. Frontend: No Managed Code, Static Content és URL Rewrite; .NET Hosting Bundle csak az API-gépen kell.
 
@@ -45,4 +45,4 @@ Export/újraexport, csatolmány, riport, PDF és előkészített e-mail egyarán
 
 A solution Api + Client.WebAssembly profiljai megmaradtak. A Node kiszolgáló tisztán statikus, nincs API-proxy. A `Start-LegacyAuth.ps1` Development/OIDC klienst indít a 4200 porton; a `Start-Local.ps1` Local klienst a 5181 porton. Az API CORS ezekhez a localhost origineket engedélyezi. Ezek fejlesztői indítók, nem publikálási követelmények.
 
-`tools/verify-static-package.mjs <Test-publish-mappa>` ellenőrzi az asseteket, a környezetet, a konfigurációt és a SPA callback route-okat. A .NET-tesztek a közvetlen bearer API-t, CORS-t, jogosultságokat és tokenhatárokat ellenőrzik. A külső IdP/IIS és az üzleti átvétel állapotát a WORK-QUEUE és VERIFICATION tartalmazza.
+`tools/verify-static-package.mjs <publish-mappa> [Test|Production]` (alapértelmezés: Test) ellenőrzi az asseteket, a környezetet, a konfigurációt és a SPA callback route-okat. A .NET-tesztek a közvetlen bearer API-t, CORS-t, jogosultságokat és tokenhatárokat ellenőrzik. A külső IdP/IIS és az üzleti átvétel állapotát a WORK-QUEUE és VERIFICATION tartalmazza.

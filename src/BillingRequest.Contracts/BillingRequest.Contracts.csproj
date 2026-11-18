@@ -1,4 +1,11 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project TreatAsLocalProperty="RuntimeIdentifier;SelfContained">
+  <!-- Restore from VS Publish can pass the client RID to every graph node.
+       Contracts contains shared DTOs and must stay runtime-independent. -->
+  <PropertyGroup>
+    <RuntimeIdentifier />
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -6,4 +13,5 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>

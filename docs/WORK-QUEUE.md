@@ -1,5 +1,24 @@
 # BillingRequest munkasor és folytatási állapot
 
+## 2026-11-04 – BR-WASM-07, Production profil alútvonal javítása
+
+A felhasználói DevTools-képen a `/BillingRequestTest/` HTML 200, a CSS/JS kérések 404 választ adnak; a látható script-URL-ekből hiányzik az alkalmazáselőtag. A jelenlegi Production profil ugyanabba a BillingRequestTest hálózati célba publikál, mint a Test, de `AppBasePath=/` értékkel. Javítva `/BillingRequestTest/` értékre; a fejlesztői index gyökérútvonala megmaradt. A MIME-hiba a sikertelen scriptkérés HTML-válaszának következménye.
+
+Megvalósítva és helyileg automatizáltan ellenőrizve: Production Release publish sikeres, mindkét kiadási cél repo alá felülírva (`artifacts/client-basepath-fixed`, napló: `tmp/client-basepath-publish.log`). A csomagellenőrző opcionális Test/Production környezetet fogad; Production HTTP-próba **127/127 fájl**, kezdőoldal, mélylinkek, auth callback, CSS/JS/WASM, tömörített index és IIS-konfiguráció sikeres (`tmp/client-basepath-verify.log`). A PATH első Node-verziója túl régi volt; a sikeres próba a Codex runtime Node-jával futott.
+
+Megszűnt hiány: a Production profil rossz alapútvonallal előállított statikus csomagja. Külső IIS-telepítés, VS Publish gomb, vállalati login és üzleti elfogadás továbbra is nyitott. Hálózati írás és adatbázis-kapcsolódás nem történt. A javítás érvényesítéséhez a kliens újrapublikálása és a böngésző teljes frissítése szükséges.
+
+## 2026-11-04 – BR-WASM-06, Visual Studio Publish workload/restore javítás
+
+A felhasználó képe szerint a Production publish `obj/publish/browser-wasm/project.assets.json` hiányt és NETSDK1147 wasm-tools hibát adott. Explicit `-r browser-wasm --self-contained true` parancssori reprodukcióban a workloadot a **BillingRequest.Contracts** kérte, nem a Blazor kliens. A VS globális RID/SelfContained paraméterei a megosztott DTO-projekt restore-gráfjára is átkerültek.
+
+Javítás: a kliens ProjectReference nem továbbítja ezeket a globális tulajdonságokat; a Contracts a saját SDK-importja előtt lokálisan üres RID-et és SelfContained=false értéket állít be. Ez a restore-gráf közvetlen projektértékelését is kezeli. A kliens továbbra is szabványos browser-wasm célú statikus Blazor; nem történt workloadtelepítés vagy technológiaváltás.
+
+Bizonyíték: reprodukció `tmp/vs-runtime-repro.log` NETSDK1147; javítás után ugyanaz az explicit RID-es Production publish sikeres (`tmp/vs-runtime-fixed.log`, `artifacts/vs-runtime-fixed`). VS-szerű ProjectToOverrideProjectExtensionsPath/ProjectExtensionsPathForSpecifiedProject paraméterekkel a hiányzó `obj/publish/browser-wasm/project.assets.json` létrejött, a helyi publish sikeres (`tmp/vs-assets-fixed.log`, `artifacts/vs-assets-fixed`). Teljes solution Release build 0 hiba/0 figyelmeztetés (`tmp/vs-publish-solution-build.log`). Minden publikálási cél és PublishUrl helyi repo alatti mappára felülírva a próbákhoz; hálózati írás nem történt.
+
+A Visual Studio Publish gomb tényleges újrafuttatása és a hálózati másolás még felhasználói/külső ellenőrzésre vár. A browser-wasm kijelzés önmagában nem hiba; a javítás a megosztott projektbe tévesen átadott fordítási beállításokat szünteti meg.
+
+
 ## 2026-11-04 – BR-CONFIG-INTRANET, egyesített integrációs konfiguráció
 
 A felhasználó kérésére a három integrációs titok az API egyetlen `appsettings.json` fájljába került: `ReferenceDataSync:Credential`, `DocumentCredential`, `IntranetConnectionString`. A két BC és az Intranet DPAPI-útvonalkulcs az API alapkonfigurációjából eltávolítva. Az Intranet adat a meglévő helyi DPAPI-forrásból átemelve, kimenetbe nem került. A korábbi `appsettings.Credentials.local.json` betöltése és forrásfájlja megszűnt; csomagba nem kerül.
