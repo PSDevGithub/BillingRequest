@@ -55,8 +55,12 @@ public sealed class StornoWorkflowTests
     public void StornoExportUsesCreditMemoAndOriginalDocumentNumber()
     {
         var input = DomainTests.Input();
+        input.Lines[0].UnitPrice = -10000;
         var invoice = new Invoice { Id = 42, FormType = InvoiceFormType.Storno, OriginalInvoiceNumber = "INV/42", Data = input, Totals = InvoicePolicy.Calculate(input) };
-        var row = NavisionExportPolicy.Rows(invoice, 1).First();
+        var rows = NavisionExportPolicy.Rows(invoice, 1);
+        var row = rows.First();
+        Assert.Equal("V-JÓV+", row[Array.IndexOf(NavisionExportPolicy.Columns, "No_Series")]);
+        Assert.Equal(["10000", "1000"], rows.Select(x => x[Array.IndexOf(NavisionExportPolicy.Columns, "Unit_Price")]));
         Assert.Equal("3", row[Array.IndexOf(NavisionExportPolicy.Columns, "Document_Type")]);
         Assert.Equal("INV/42", row[Array.IndexOf(NavisionExportPolicy.Columns, "OriginalDocumentNo")]);
         Assert.Equal("", row[Array.IndexOf(NavisionExportPolicy.Columns, "PeriodicalSettlement")]);

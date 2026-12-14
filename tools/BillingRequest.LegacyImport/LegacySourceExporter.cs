@@ -10,7 +10,6 @@ public sealed record LegacyExportResult(LegacyImportPackage Package, IReadOnlyLi
 
 public static class LegacySourceExporter
 {
-    private sealed record StoredLine(decimal Net, decimal Converted, decimal Vat);
 
     public static async Task<LegacyExportResult> ExportAsync(string connectionString, CancellationToken cancellationToken = default)
     {
@@ -20,7 +19,7 @@ public static class LegacySourceExporter
         var package = new LegacyImportPackage { PackageId = "legacy-full-" + DateTimeOffset.UtcNow.ToString("yyyyMMdd-HHmmss"), ExportedAt = DateTimeOffset.UtcNow, SourceFingerprint = before };
         var warnings = new List<string>();
         var invoices = new Dictionary<int, LegacyInvoiceRow>();
-        var storedLines = new Dictionary<int, List<StoredLine>>();
+        var storedLines = new Dictionary<int, List<LineAmounts>>();
         var adminTotals = new Dictionary<int, decimal>();
 
         await using (var command = connection.CreateCommand())
@@ -49,12 +48,12 @@ ServicePeriodComment,adminCostMerge,FormType FROM dbo.InvoiceHeader ORDER BY ID"
                     LanguageCode = reader.Text("Language_Code"), HeaderText = reader.Text("Other Information"), ServiceDescription = reader.Text("ServicePeriodComment"), VatNumber = reader.Text("VAT_No"), EuVatNumber = reader.Text("VAT_EU_no"),
                     VatPostingGroup = reader.Text("VAT_Posting_Group"), InvoiceDeadline = reader.Date("AlertDate"), InvoiceType = reader.Text("InvoiceType"), RecipientName = reader.Text("MailRecipient"), RecipientPerson = reader.Text("MailRecipientPerson"),
                     PostalCountry = reader.Text("MailCountry"), PostalCode = reader.Text("MailZipCode"), PostalCity = reader.Text("MailCity"), PostalAddress = reader.Text("MailAddress"), SendByPost = reader.Bool("SendByPost"), SendEmailCentrally = reader.Bool("SendEmailCentrally"),
-                    RecipientEmail = NormalizeRecipients(reader.Text("CentralDispatchEmails")), Comment = reader.Text("Comment"), AdminVatPercent = reader.Decimal("vatPercent", 27), AdminVatCode = reader.Text("Fixed_VatCode", reader.Text("Def_VatCode", "27")), AdminMergeGroup = Math.Clamp(reader.Int("adminCostMerge", 1), 1, 100), BlockedExport = reader.Bool("BlockedExport")
+                    RecipientEmail = NormalizeRecipients(reader.Text("CentralDispatchEmails")), Comment = reader.Text("Comment"), AdminVatPercent = reader.Decimal("vatPercent", 27), AdminVatCode = NonEmpty(reader.Text("Fixed_VatCode"), reader.Text("Def_VatCode", "27")), AdminMergeGroup = Math.Clamp(reader.Int("adminCostMerge", 1), 1, 100), BlockedExport = reader.Bool("BlockedExport")
                 };
                 var row = new LegacyInvoiceRow
                 {
                     LegacyId = id.ToString(CultureInfo.InvariantCulture), Number = id, Version = 1, Status = MapStatus(reader.Int("ID_status")), Archived = reader.Bool("OBSOLETE"), Posted = reader.Bool("Posted"), Input = input,
-                    Totals = new(due, performance, 0, 0, 0, 0, []), CalculationVersion = "Legacy-stored-v1", CreatedBy = reader.NullableInt("CREATED_BY")?.ToString(CultureInfo.InvariantCulture) ?? "legacy-system",
+                    Totals = new(due, performance, 0, 0, 0, 0, []), CalculationVersion = "Legacy-stored-v2", CreatedBy = reader.NullableInt("CREATED_BY")?.ToString(CultureInfo.InvariantCulture) ?? "legacy-system",
                     ExternalId = reader.Text("External_ID"), DocumentNumber = reader.Text("Document No_"), RuleLegacyId = reader.NullableInt("ID_RuleHeader")?.ToString(CultureInfo.InvariantCulture),
                     FormType = ParseFormType(reader.Text("FormType"))
                 };
@@ -94,9 +93,14 @@ GROUP BY h.ID,s.InvoiceReceivedByCustomer,s.OriginalInvoiceNr,s.ReasonOfTheModif
                 var headerId = reader.Int("HeaderId");
                 if (!invoices.TryGetValue(headerId, out var invoice)) continue;
                 var converted = reader.Decimal("ConvertedNetAmount");
-                var vat = MoneyRound(converted * reader.Decimal("vatPercent") / 100, invoice.Input.Currency);
-                invoice.Input.Lines.Add(new LineInput { Kind = MapLineKind(reader.Text("LineType")), JobNumber = NonEmpty(reader.Text("JobNumber"), "UNKNOWN"), BudgetCode = reader.Text("BudgetCode"), ResourceCode = reader.Int("ResourceCode"), Description = NonEmpty(reader.Text("Description"), "Legacy line " + reader.Int("ID")), Unit = NonEmpty(reader.Text("Measure"), "DB"), Quantity = reader.Decimal("Quantity", 1), UnitPrice = reader.Decimal("UnitPrice"), VatPercent = reader.Decimal("vatPercent"), AdminPercent = 0, VatCode = reader.Text("vatCode"), Currency = reader.Text("Inv_Currency"), ExchangeRate = reader.Decimal("Currency_Rate", 1), MergeGroup = reader.Int("Merge_") });
-                storedLines[headerId].Add(new(reader.Decimal("NetAmount"), converted, vat));
+                var net = reader.Decimal("NetAmount");
+                var percentText = reader.Text("AdminCostPercent");
+                var percent = percentText.Length == 0 ? 0 : decimal.Parse(percentText.Replace(',', '.'), NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture);
+                var admin = net == 0 ? 0 : MoneyRound(converted * percent / 100, invoice.Input.Currency);
+                var vat = MoneyRound(converted * reader.Decimal("vatPercent") / 100, invoice.Input.Currency)
+                    + MoneyRound(admin * invoice.Input.AdminVatPercent / 100, invoice.Input.Currency);
+                invoice.Input.Lines.Add(new LineInput { Kind = MapLineKind(reader.Text("LineType")), JobNumber = NonEmpty(reader.Text("JobNumber"), "UNKNOWN"), BudgetCode = reader.Text("BudgetCode"), ResourceCode = reader.Int("ResourceCode"), Description = NonEmpty(reader.Text("Description"), "Legacy line " + reader.Int("ID")), Unit = NonEmpty(reader.Text("Measure"), "DB"), Quantity = reader.Decimal("Quantity", 1), UnitPrice = reader.Decimal("UnitPrice"), VatPercent = reader.Decimal("vatPercent"), AdminPercent = percent, VatCode = reader.Text("vatCode"), Currency = reader.Text("Inv_Currency"), ExchangeRate = reader.Decimal("Currency_Rate", 1), MergeGroup = reader.Int("Merge_") });
+                storedLines[headerId].Add(new(net, converted, admin, vat, converted + admin + vat));
             }
         }
 
@@ -108,18 +112,21 @@ GROUP BY h.ID,s.InvoiceReceivedByCustomer,s.OriginalInvoiceNr,s.ReasonOfTheModif
             while (await reader.ReadAsync(cancellationToken))
             {
                 var headerId = reader.Int("HeaderId"); if (!invoices.TryGetValue(headerId, out var invoice)) continue;
-                var amount = reader.Decimal("ConvertedNetAmount", reader.Decimal("NetAmount"));
+                var amount = reader.Decimal("NetAmount");
                 invoice.Input.FixedAdminCosts.Add(new FixedAdminCostInput { JobNumber = reader.Text("JobNumber", "UNKNOWN"), BudgetCode = reader.Text("BudgetCode"), NetAmount = amount });
-                adminTotals[headerId] = adminTotals.GetValueOrDefault(headerId) + amount;
+                adminTotals[headerId] = adminTotals.GetValueOrDefault(headerId) + MoneyRound(amount, invoice.Input.Currency);
             }
         }
 
         foreach (var pair in invoices)
         {
             var invoice = pair.Value; var lines = storedLines[pair.Key];
-            var amounts = lines.Select(x => new LineAmounts(x.Net, x.Converted, 0, x.Vat, x.Converted + x.Vat)).ToArray();
-            var net = lines.Sum(x => x.Converted); var admin = adminTotals.GetValueOrDefault(pair.Key); var adminVat = MoneyRound(admin * invoice.Input.AdminVatPercent / 100, invoice.Input.Currency); var vat = lines.Sum(x => x.Vat) + adminVat;
-            invoice.Totals = new(invoice.Totals.DueDate, invoice.Totals.PerformanceDate, net, admin, vat, net + admin + vat, amounts);
+            var net = lines.Sum(x => x.ConvertedNet);
+            var fixedAdmin = adminTotals.GetValueOrDefault(pair.Key);
+            var admin = fixedAdmin + lines.Sum(x => x.AdminNet);
+            var vat = lines.Sum(x => x.Vat) + invoice.Input.FixedAdminCosts.Sum(cost =>
+                MoneyRound(MoneyRound(cost.NetAmount, invoice.Input.Currency) * invoice.Input.AdminVatPercent / 100, invoice.Input.Currency));
+            invoice.Totals = new(invoice.Totals.DueDate, invoice.Totals.PerformanceDate, net, admin, vat, net + admin + vat, lines);
         }
 
         await using (var command = connection.CreateCommand())

@@ -1,5 +1,16 @@
 # Ellenőrzési jegyzőkönyv
 
+## 2026-12-12 – BR-04 Navision-export
+
+A régi WCF a tételsorrendet megtartotta, a Merge mező fájlba írása ki volt kapcsolva. A százalékos díjakat tételenként kerekítette, majd a fix díjakkal együtt munkaszám és budget szerint összegezte. A díjsorok sorrendjét az első nem nulla hozzájárulás adta. Az utólag nullára kiegyenlített csoportnak volt díjsora. Az Angular CSV és XLSX ugyanebben a sorrendben írta ki az oszlopokat. [WCF](../../BillingRequestService/Server/SAjax.svc.cs#L3643) · [Angular](../../BillingRequestFormClient/src/app/request-list/request-list.component.ts#L845)
+
+- Release build 0 hibával és 0 figyelmeztetéssel. A teljes tesztprojekt 251/251 sikeres, a két Node-tesztfájlban 4/4 sikeres. A teszt API gazdafolyamata a fejlesztői SQLite-profilt választja. Parancsok: `dotnet build BillingRequest.sln -c Release --no-restore`, `dotnet test tests/BillingRequest.Tests -c Release --no-build --no-restore`, `node --test tests/export-downloads.test.mjs tools/static-client.test.mjs`.
+- Az API-próba mentett, jóváhagyott és beküldött számlából tölt le CSV-t és XLSX-et. Mindkét fájlban 62 oszlop és hat sor keletkezik. A három tétel Merge-sorozata 1, 1, 2. A B/X, B/Y és A/X díjsor összege rendre 10, 0 és 3 HUF. Az ellenőrzés kiterjed a sorrendre, leírásra, resource-ra, árra és a dimenziókra. Külön eset fedi az EUR félérték-kerekítést, a két nyelvet és a sztornó előjeleit. A meglévő próbák lefedik a többcéges visszagörgetést, újraexportot és az eredeti fájl megőrzését.
+- Az eredeti Angular karaktertábla szerint az „ő” bájtja 0x8B. A CSV-teszt a tényleges fájlbájtokat is ellenőrzi. Nem ábrázolható mezőnél az API XLSX-et ajánl. A WCF egységár-kerekítése miatt lehet eltérés a mennyiség és exportált egységár szorzata, illetve a mentett nettó között. A pénzügyi összevetéshez mindkettőt rögzíteni kell.
+- Helyi headless Edge 159.0.4402.55 a tényleges letöltőmodullal egy, majd egy kattintásból két külön fájlt kapott. A fájlnevek és bájtok egyeztek. Ez szintetikus fájlokkal végzett modulpróba. A teljes alkalmazás vállalati böngészőházirenddel végzett próbája nyitott. Naplók a projektben: `tmp/br04-release.log`, `tmp/br04-final-tests.log`, `tmp/br04-edge.log`.
+- A korábbi offline forráskivonat készítője a tétel adminszázalékát és admindíját nullázta. A v2 kivonat a forrásmezőkből képezi a díjakat. A még v1 számításverziójú számlákhoz az új export előbb forrásegyeztetést kér (422). Tényleges történeti visszatöltés és adatbázis-módosítás ebben a csomagban nem történt.
+- A tényleges Navision-tesztimport, külső bizonylatszám és könyvelt összeg egyeztetése jóváhagyott fogadó tesztkörnyezetet és azonos bemenethez tartozó referenciafájlt igényel. A dátumkezelés üzleti döntése (DEC-001), a fájlformátum vállalati elfogadása (DEC-014) és a történeti egyeztetés nyitott.
+
 ## 2026-11-04 – BR-WASM-07, Production profil alútvonal javítása
 
 A felhasználói DevTools-képen a `/BillingRequestTest/` HTML 200, a CSS/JS kérések 404 választ adnak; a látható script-URL-ekből hiányzik az alkalmazáselőtag. A jelenlegi Production profil ugyanabba a BillingRequestTest hálózati célba publikál, mint a Test, de `AppBasePath=/` értékkel. Javítva `/BillingRequestTest/` értékre; a fejlesztői index gyökérútvonala megmaradt. A MIME-hiba a sikertelen scriptkérés HTML-válaszának következménye.

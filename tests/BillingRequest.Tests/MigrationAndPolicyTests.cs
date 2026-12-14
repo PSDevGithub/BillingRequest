@@ -14,13 +14,14 @@ public sealed class MigrationAndPolicyTests
     [InlineData("one@example.invalid;invalid", false)]
     [InlineData("one@example.invalid\r\nBcc: hidden@example.invalid", false)]
     public void ValidatesEveryRecipientAndRejectsHeaderInjection(string recipients, bool expected) => Assert.Equal(expected, InvoicePolicy.ValidRecipients(recipients));
-    [Fact] public void ExportRejectsRoundingThatWouldChangeTheSavedNet()
+    [Fact] public void ExportUsesLegacyRoundedUnitPriceWithoutChangingSavedNet()
     {
         var input = DomainTests.Input(); input.Lines[0].UnitPrice = 0.5m; input.Lines[0].AdminPercent = 0;
         var invoice = new Invoice { Data = input, Totals = InvoicePolicy.Calculate(input) };
         Assert.Equal(1, invoice.Totals.Net);
-        var error = Assert.Throws<BusinessException>(() => NavisionExportPolicy.Rows(invoice, 1));
-        Assert.Contains("kerekítése", error.Message);
+        var row = Assert.Single(NavisionExportPolicy.Rows(invoice, 1));
+        Assert.Equal("0", row[Array.IndexOf(NavisionExportPolicy.Columns, "Unit_Price")]);
+        Assert.Equal(1, invoice.Totals.Net);
     }
     [Fact] public void DifferentLineCurrencyRequiresItsOwnRate()
     {

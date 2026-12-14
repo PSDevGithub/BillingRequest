@@ -50,7 +50,6 @@ public sealed partial class OperationsService
             var invoice = await Invoice(selection.Id, ct); BillingService.CheckVersion(invoice.Version, selection.Version);
             Require(invoice.Status == RequestStatus.Submitted && !invoice.Data.BlockedExport, "Csak beküldött, nem blokkolt igény exportálható.", 409);
             Require(invoice.Id > 0, "Hiányzó számlasorszám.", 409);
-            Require(!string.IsNullOrWhiteSpace(invoice.Data.CustomerDimension), "Az exporthoz az ügyfél 2. dimenziókódja szükséges.");
             Require(invoice.Data.Lines.All(x => x.ResourceCode > 0 || x.Kind is LineKind.Advance or LineKind.Admin or LineKind.Damages or LineKind.OutOfPocket), "Az exporthoz minden tétel resource kódja szükséges.");
             selected.Add(invoice);
         }
@@ -58,6 +57,7 @@ public sealed partial class OperationsService
         foreach (var customer in selected.GroupBy(x => (x.Company, x.Data.CustomerCode)))
             Require(customer.Select(x => (x.Data.SendEmailCentrally, x.Data.RecipientEmail, x.Data.PostalAddress, x.Data.SendByPost)).Distinct().Count() == 1, "Azonos ügyfélhez eltérő kézbesítési adatok tartoznak; az export blokkolva.", 409);
         var batches = new List<ExportBatchDto>();
+        var dimensions = new Dictionary<(string Company, string Customer), string?>();
         foreach (var company in selected.GroupBy(x => (x.Company, x.FormType)).OrderBy(x => x.Key.Company).ThenBy(x => x.Key.FormType))
         {
             var batch = new ExportBatch { CreatedAt = clock.GetUtcNow(), Actor = user.Id, InvoiceCount = company.Count() };
@@ -67,8 +67,17 @@ public sealed partial class OperationsService
             foreach (var invoice in company)
             {
                 invoice.ExternalId = $"{invoice.Id}_BILLREQ";
-                var hufRate = invoice.Currency == "HUF" ? 1 : CurrencyPolicy.CrossRate(await store.Rates(invoice.Company, ct), invoice.Currency, "HUF", invoice.Totals.PerformanceDate);
-                rows.AddRange(NavisionExportPolicy.Rows(invoice, hufRate));
+                var rateDate = invoice.Data.PeriodicSettlement ? DateOnly.FromDateTime(clock.GetLocalNow().DateTime) : invoice.Totals.PerformanceDate;
+                var hufRate = invoice.Currency == "HUF" ? 1 : CurrencyPolicy.CrossRate(await store.Rates(invoice.Company, ct), invoice.Currency, "HUF", rateDate);
+                var customerKey = (invoice.Company, invoice.Data.CustomerCode);
+                if (!dimensions.TryGetValue(customerKey, out var dimension))
+                {
+                    var customer = await store.FindMaster(MasterDataKind.Customer, invoice.Company, invoice.Data.CustomerCode, ct);
+                    dimensions[customerKey] = dimension = customer?.Data.CustomerDimension;
+                }
+                var exportDimension = dimension ?? invoice.Data.CustomerDimension;
+                Require(!string.IsNullOrWhiteSpace(exportDimension), "Az exporthoz az ügyfél 2. dimenziókódja szükséges.");
+                rows.AddRange(NavisionExportPolicy.Rows(invoice, hufRate, exportDimension));
                 invoice.ExportBatchId = batch.Id; invoice.Status = RequestStatus.Exported;
                 Audit(invoice, "Exported", $"Export létrehozva: {batch.FileName}");
             }
@@ -82,10 +91,24 @@ public sealed partial class OperationsService
     private static byte[] LegacyCsv(IReadOnlyList<IReadOnlyList<string>> rows)
     {
         Require(rows.SelectMany(x => x).All(x => !x.Contains(';') && !x.Contains('\r') && !x.Contains('\n')), "A régi CSV-formátumban pontosvessző vagy sortörés nem szerepelhet mezőben. Válassz XLSX-et.");
-        System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
-        var encoding = System.Text.Encoding.GetEncoding(1250, System.Text.EncoderFallback.ExceptionFallback, System.Text.DecoderFallback.ExceptionFallback);
-        try { return encoding.GetBytes(string.Join("\r\n", rows.Select(x => string.Join(';', x))) + "\r\n"); }
-        catch (System.Text.EncoderFallbackException) { throw new BusinessException("A CSV Windows-1250 karakterkészlete nem tudja ábrázolni valamelyik mezőt. Válassz XLSX-et."); }
+        // Angular GenerateCSV used a byte table, including a nonstandard byte for §.
+        const string letters = "áéíóöőúüűäÁÉÍÓÖŐÚÜŰÄ§";
+        ReadOnlySpan<byte> values = [0xa0, 0x82, 0xa1, 0xa2, 0x94, 0x8b, 0xa3, 0x81, 0xfb, 0x84,
+                                     0xb5, 0x90, 0xd6, 0xe0, 0x99, 0x8a, 0xe9, 0x9a, 0xeb, 0x8e, 0xa7];
+        var text = string.Join("\r\n", rows.Select(x => string.Join(';', x))) + "\r\n";
+        var bytes = new byte[text.Length];
+        for (var i = 0; i < text.Length; i++)
+        {
+            var ch = text[i];
+            if (ch is >= ' ' and <= '~' or '\r' or '\n') bytes[i] = (byte)ch;
+            else
+            {
+                var index = letters.IndexOf(ch);
+                Require(index >= 0, "A régi CSV karakterkészlete nem tudja ábrázolni valamelyik mezőt. Válassz XLSX-et.");
+                bytes[i] = values[index];
+            }
+        }
+        return bytes;
     }
     public async Task ImportLedger(IReadOnlyList<LedgerMatch> matches, CancellationToken ct)
     {

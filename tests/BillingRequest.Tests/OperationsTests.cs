@@ -13,6 +13,96 @@ namespace BillingRequest.Tests;
 
 public sealed class OperationsTests
 {
+    [Fact]
+    public void LegacySnapshotWithLostFeePercentagesRequiresReconciliation()
+    {
+        var input = DomainTests.Input();
+        input.Lines[0].MergeGroup = 1;
+        var invoice = new Invoice { CalculationVersion = "Legacy-stored-v1", Data = input, Totals = InvoicePolicy.Calculate(input) };
+        var error = Assert.Throws<BusinessException>(() => NavisionExportPolicy.Rows(invoice, 1));
+        Assert.Contains("eredeti adminisztrációs díjak", error.Message);
+        invoice.CalculationVersion = "Legacy-stored-v2";
+        Assert.Equal(2, NavisionExportPolicy.Rows(invoice, 1).Count);
+    }
+
+    [Theory]
+    [InlineData("", "2026. január - 2026. február", "Adminisztrációs díj")]
+    [InlineData("ENG", "January, 2026 - February, 2026", "Administration cost")]
+    public void PeriodicForeignCurrencyFeesUseInvoicePrecisionAndLanguage(string language, string period, string feeText)
+    {
+        var input = DomainTests.Input();
+        input.Currency = input.AgreementCurrency = "EUR";
+        input.LanguageCode = language;
+        input.PeriodicSettlement = true;
+        input.PeriodStart = new(2026, 1, 1);
+        input.PeriodEnd = new(2026, 2, 28);
+        input.Lines[0].MergeGroup = 1;
+        input.Lines[0].Quantity = 1;
+        input.Lines[0].UnitPrice = 2.50m;
+        input.FixedAdminCosts = [new() { JobNumber = input.Lines[0].JobNumber, NetAmount = 1.235m }];
+        var invoice = new Invoice { Data = input, Totals = InvoicePolicy.Calculate(input) };
+        var rows = NavisionExportPolicy.Rows(invoice, 400);
+        Assert.Equal(2, rows.Count);
+        Assert.Equal(period, rows[1][11]);
+        Assert.Equal(feeText, rows[1][38]);
+        Assert.Equal("1,36", rows[1][43]);
+    }
+
+    [Theory]
+    [InlineData("csv")]
+    [InlineData("xlsx")]
+    public async Task LegacyMergeGroupsKeepTheirRowsAndAppendFeesByJobAndBudget(string format)
+    {
+        using var factory = new ApiFactory();
+        using var client = factory.CreateClient();
+        var input = DomainTests.Input();
+        input.CustomerDimension = "CUSTOMER";
+        input.AdminMergeGroup = 1;
+        input.Lines =
+        [
+            new() { MergeGroup = 1, JobNumber = "A", BudgetCode = "X", Description = "Első", ResourceCode = 4, UnitPrice = 100 },
+            new() { MergeGroup = 1, JobNumber = "B", BudgetCode = "X", Description = "Második", ResourceCode = 7, UnitPrice = 150, AdminPercent = 5 },
+            new() { MergeGroup = 2, JobNumber = "B", BudgetCode = "Y", Description = "Harmadik", ResourceCode = 8, UnitPrice = 100, AdminPercent = 5 }
+        ];
+        input.FixedAdminCosts =
+        [
+            new() { JobNumber = "B", BudgetCode = "X", NetAmount = 2.5m },
+            new() { JobNumber = "B", BudgetCode = "Y", NetAmount = -5 },
+            new() { JobNumber = "A", BudgetCode = "X", NetAmount = 3 },
+            new() { JobNumber = "A", BudgetCode = "Z", NetAmount = 0 }
+        ];
+        var created = await client.PostAsJsonAsync("/api/invoices", input);
+        created.EnsureSuccessStatusCode();
+        var invoice = (await created.Content.ReadFromJsonAsync<InvoiceDto>())!;
+        invoice = await Advance(client, await Advance(client, invoice, RequestStatus.Approved), RequestStatus.Submitted);
+        var response = await client.PostAsJsonAsync("/api/exports", new ExportRequest([new(invoice.Id, invoice.Version)], format));
+        response.EnsureSuccessStatusCode();
+        var batch = (await response.Content.ReadFromJsonAsync<ExportBatchDto>())!;
+        var bytes = await client.GetByteArrayAsync($"/api/exports/{batch.Id}");
+        string[][] rows;
+        if (format == "csv")
+        {
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+            Assert.True(bytes.AsSpan().IndexOf(new byte[] { 0x45, 0x6c, 0x73, 0x8b }) >= 0);
+            rows = Encoding.GetEncoding(852).GetString(bytes).Split("\r\n", StringSplitOptions.RemoveEmptyEntries)
+                .Select(line => line.Split(';')).ToArray();
+        }
+        else
+        {
+            using var zip = new ZipArchive(new MemoryStream(bytes));
+            using var sheet = zip.GetEntry("xl/worksheets/sheet1.xml")!.Open();
+            XNamespace ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+            rows = XDocument.Load(sheet).Descendants(ns + "row")
+                .Select(row => row.Elements(ns + "c").Select(cell => cell.Value).ToArray()).ToArray();
+        }
+        Assert.All(rows, row => Assert.Equal(62, row.Length));
+        Assert.Equal(["Első", "Második", "Harmadik", "Adminisztrációs díj", "Adminisztrációs díj", "Adminisztrációs díj"], rows.Select(row => row[38]));
+        Assert.Equal(["04", "07", "08", "17", "17", "17"], rows.Select(row => row[37]));
+        Assert.Equal(["100", "150", "100", "10", "0", "3"], rows.Select(row => row[43]));
+        Assert.Equal(["A", "B", "B", "B", "B", "A"], rows.Select(row => row[48]));
+        Assert.Equal(["X", "X", "Y", "X", "Y", "X"], rows.Select(row => row[51]));
+    }
+
     [Fact] public async Task MultipleCompanyExportCreatesSeparateFilesWithOneCommit()
     {
         using var factory = new ApiFactory(); using var client = factory.CreateClient();

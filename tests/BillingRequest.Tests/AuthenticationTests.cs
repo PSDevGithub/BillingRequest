@@ -41,6 +41,7 @@ public sealed class AuthenticationTests
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
             builder.UseEnvironment("Development");
+            builder.UseSetting("BillingRequest:SettingsProfile", "Sqlite");
             builder.UseSetting("Authentication:Mode", "Bearer");
             builder.UseSetting("Authentication:Authority", Issuer);
             builder.UseSetting("Authentication:Audience", Audience);

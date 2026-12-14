@@ -1,5 +1,9 @@
 # BillingRequest munkasor és folytatási állapot
 
+## 2026-12-12 – BR-04 Navision-export
+
+A Merge-csoportos tételek, a munkaszám és budget szerinti adminisztrációs díjak, valamint a régi CSV bájtkódolása elkészült. A letöltött CSV és XLSX tartalmát API-tesztek ellenőrzik. A történeti v1 csomagokból hiányzó díjak rendezése, az IN-01 referenciafájl, a fogadóoldali tesztimport, a vállalati böngészőpróba és a pénzügyi elfogadás nyitott. [Bizonyíték](VERIFICATION.md)
+
 ## 2026-11-04 – BR-WASM-07, Production profil alútvonal javítása
 
 A felhasználói DevTools-képen a `/BillingRequestTest/` HTML 200, a CSS/JS kérések 404 választ adnak; a látható script-URL-ekből hiányzik az alkalmazáselőtag. A jelenlegi Production profil ugyanabba a BillingRequestTest hálózati célba publikál, mint a Test, de `AppBasePath=/` értékkel. Javítva `/BillingRequestTest/` értékre; a fejlesztői index gyökérútvonala megmaradt. A MIME-hiba a sikertelen scriptkérés HTML-válaszának következménye.
@@ -126,7 +130,7 @@ Ez egységesíti a Rule Editor kliens- és szervervalidációját, lezárja a c�
 | BR-01 | Funkcióleltár, egyezőségi tesztalap | Ellenőrzött; üzleti elfogadásra vár | 58 művelet és 191 SQL objektum besorolva; referenciaadat és 18 döntés nyitott |
 | BR-02 | Önálló szabályok és életciklus | Ellenőrzött | Üzleti átvétel a BR-14 része |
 | BR-03 | Pénzügyi és naptár-azonosság | Technikailag ellenőrzött; üzleti referencia kell | 133 zöld teszt; IN-01, DEC-007/008 nyitott |
-| BR-04 | Navision export teljes kompatibilitása | Tervezett | BR-03, tesztimport |
+| BR-04 | Navision export teljes kompatibilitása | Exportlogika megvalósítva és helyben tesztelve. Külső és üzleti elfogadásra vár. | 251 .NET-teszt, 4 Node-teszt, helyi Edge letöltés. Történeti díjegyeztetés, IN-01, DEC-001/014 és tesztimport nyitott. |
 | BR-05 | Számlaűrlap hiányzó munkafolyamatai | Technikailag ellenőrzött; üzleti és teljes böngészős elfogadás kell | 139 zöld teszt; dev2 smoke; DEC-003/004/006 és BR-07/11 UI-próba nyitott |
 | BR-06 | Riport, Pivot, tervezés | Technikailag automatizáltan ellenőrzött; külső és üzleti átvétel kell | 142 zöld teszt; tiszta Pivot; dev2 smoke; Excel desktop, IN-01 és BR-09/IN-04 nyitott |
 | BR-07 | Céges bejelentkezés és jogosultságok | Régi BillingRequest login implementálva; hitelesített felhasználói callback-próba kell | `inside2`/`billingui` redirect, 3 259 migrált profil, 34 explicit szerepkör-felülírás, szerveroldali tokentár; login/logout üzleti próba nyitott |

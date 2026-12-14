@@ -43,6 +43,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Development");
+        builder.UseSetting("BillingRequest:SettingsProfile", "Sqlite");
         builder.UseSetting("Generation:Enabled", "false");
         builder.ConfigureServices(services =>
         {
